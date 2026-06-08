@@ -1,0 +1,46 @@
+[
+  {
+    "id": "onboard-new-line",
+    "title": "接入一条新业务线",
+    "past": "自建爬虫 + 自建清洗 + 自建标签 + 自建权限 + 自建网关",
+    "future": "接 Data Service API + Tag Sense API + Auth Center 一处开通",
+    "saving": "不用从零搭基础设施",
+    "steps": [
+      { "stage": 7, "stageLabel": "客户", "action": "新业务调 API 网关" },
+      { "stage": 5, "stageLabel": "标签化", "action": "复用 Tag Sense 标签" },
+      { "stage": 4, "stageLabel": "标准化", "action": "复用 Data Service 数据" }
+    ]
+  },
+  {
+    "id": "new-data-source",
+    "title": "新增一个数据源（如：知乎）",
+    "past": "每个业务线各做一套",
+    "future": "在爬虫中台加一个容器，所有业务自动可用",
+    "saving": "一次开发，全平台复用",
+    "steps": [
+      { "stage": 2, "stageLabel": "采集", "action": "爬虫中台加新爬虫" },
+      { "stage": 3, "stageLabel": "调度", "action": "舆情调度自动派发" },
+      { "stage": 4, "stageLabel": "标准化", "action": "数据服务规范化" }
+    ]
+  },
+  {
+    "id": "new-tag-rule",
+    "title": "新增一条标签规则",
+    "past": "硬编码进业务代码、每次发版",
+    "future": "在 Tag Sense 配置一条规则，全平台即时生效",
+    "saving": "不再改业务代码",
+    "steps": [
+      { "stage": 5, "stageLabel": "标签化", "action": "Tag Sense 加规则" }
+    ]
+  },
+  {
+    "id": "permission-policy",
+    "title": "权限策略调整",
+    "past": "多个服务各处改",
+    "future": "Auth Center 一处改，全平台即时同步",
+    "saving": "一处改、全局生效",
+    "steps": [
+      { "stage": 3, "stageLabel": "鉴权", "action": "Auth Center 改策略" }
+    ]
+  }
+]
