@@ -16,7 +16,7 @@
 
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import type { ServiceRaw, TechItem } from './types.js';
+import type { ServiceRaw, TechItem, KeyFlow } from './types.js';
 
 // ============================================================
 // 标题 / 章节 / 段落工具
@@ -180,6 +180,14 @@ const TECH_KEYS = ['技术栈', '技术选型', '技术栈定义'];
 
 /** 依赖标题关键词 */
 const DEPENDENCY_KEYS = ['外部依赖', '上下游依赖', '依赖'];
+
+/**
+ * 关键流程标题关键词（按优先级排序；匹配时取 substring）
+ * - 5 个任务指定关键词：核心流程 / 关键流程 / 时序 / 业务流程 / 流程图
+ * - 额外补「流程」作为兜底：抓所有以"流程"结尾的子章节标题
+ *   （如「任务创建流程」「手动打标流程」），这些是真正带步骤的子流程
+ */
+const KEY_FLOW_KEYS = ['核心流程', '关键流程', '业务流程', '流程图', '时序', '流程'];
 
 /**
  * 在树中按关键词查找首个匹配的 SectionNode。
@@ -350,6 +358,55 @@ function stripInlineMd(s: string): string {
 }
 
 // ============================================================
+// 关键流程：标题包含 KEY_FLOW_KEYS，body 里的有序列表作为步骤
+// ============================================================
+
+/**
+ * 抽取 body 里的有序列表（1. 2. 3. ...），按出现顺序、去空、去重。
+ * 不会和 bullet 列表（- * +）冲突，只匹配纯有序列表。
+ */
+function extractOrderedSteps(body: string[]): string[] {
+  const out: string[] = [];
+  const seen = new Set<string>();
+  for (const raw of body) {
+    const m = raw.match(ORDERED_RE);
+    if (!m) continue;
+    const text = stripInlineMd(m[1]).replace(/\s+/g, ' ').trim();
+    if (!text) continue;
+    if (seen.has(text)) continue;
+    seen.add(text);
+    out.push(text);
+  }
+  return out;
+}
+
+/**
+ * 在 section 树中找所有「标题含 KEY_FLOW_KEYS」的节点（任意 level），每个
+ * 节点的 body 里的有序列表单独作为一个 KeyFlow。
+ * 步骤文案与原文档一致：原样提取 stripInlineMd 后的 1./2./3. 列表项。
+ * 解析失败时返回 []，不抛错。
+ */
+function extractKeyFlows(roots: SectionNode[]): KeyFlow[] {
+  const out: KeyFlow[] = [];
+  for (const root of roots) {
+    collectKeyFlows(root, out);
+  }
+  return out;
+}
+
+function collectKeyFlows(node: SectionNode, out: KeyFlow[]): void {
+  if (KEY_FLOW_KEYS.some((k) => node.title.includes(k))) {
+    const steps = extractOrderedSteps(node.body);
+    if (steps.length > 0) {
+      out.push({ name: node.title, steps });
+    }
+  }
+  for (const child of node.children) {
+    collectKeyFlows(child, out);
+  }
+}
+
+// ============================================================
 // 服务名清洗
 // ============================================================
 
@@ -434,6 +491,9 @@ export function parseFile(filePath: string): ServiceRaw {
   const depSection = findSection(roots, DEPENDENCY_KEYS);
   const dependsOn = depSection ? extractBulletList(flattenBody(depSection)) : [];
 
+  // ---- 关键流程（允许空） ----
+  const keyFlows = extractKeyFlows(roots);
+
   const fileId = path.basename(filePath, path.extname(filePath));
 
   return {
@@ -443,6 +503,7 @@ export function parseFile(filePath: string): ServiceRaw {
     capabilities,
     techStack,
     dependsOn,
+    keyFlows,
     sourcePath: filePath,
   };
 }

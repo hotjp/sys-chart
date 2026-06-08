@@ -137,6 +137,9 @@ function main() {
     if (isEmpty(out.dependsOn) && raw.dependsOn.length > 0) {
       out.dependsOn = raw.dependsOn;
     }
+    if (isEmpty(out.keyFlows) && raw.keyFlows && raw.keyFlows.length > 0) {
+      out.keyFlows = raw.keyFlows;
+    }
 
     // 防御：手填字段绝不被覆盖
     // （这里只对 out 做读后写，不读取 parser 输出；MANUAL_FIELDS 仅用于未来扩展校验）

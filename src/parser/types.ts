@@ -15,6 +15,14 @@ export interface TechItem {
   raw: string;
 }
 
+/** 单个关键流程：H3/H4 标题包含「流程 / 时序 / 流程图 / 业务流程 / 核心流程 / 关键流程」等关键词的章节，body 里的有序列表作为步骤 */
+export interface KeyFlow {
+  /** 流程名（section 标题原样保留） */
+  name: string;
+  /** 步骤列表（来自该 section body 里的 1. 2. 3. 有序列表） */
+  steps: string[];
+}
+
 /** 单篇 md 解析结果 */
 export interface ServiceRaw {
   /** 来源文件名（basename，无后缀），如 "tag-sense" */
@@ -29,6 +37,8 @@ export interface ServiceRaw {
   techStack: TechItem[];
   /** 依赖：依赖/外部依赖章节下的 bullet 列表（包含服务名和说明） */
   dependsOn: string[];
+  /** 关键流程：从「核心流程 / 关键流程 / 业务流程 / 流程图 / 时序」等关键词章节自动抽取的有序步骤 */
+  keyFlows: KeyFlow[];
   /** 源文件绝对路径（方便排错） */
   sourcePath: string;
 }

@@ -16,7 +16,25 @@
       "对外协议统一收口，客户端对接更简单"
     ],
     "positioning": "Gateway 是系统唯一的以下能力的执行者：",
-    "description": "Gateway 是系统唯一的以下能力的执行者："
+    "description": "Gateway 是系统唯一的以下能力的执行者：",
+    "keyFlows": [
+      {
+        "name": "Auth Interceptor 完整链路",
+        "steps": [
+          "CORS + XSS 安全头注入",
+          "白名单检查（命中则直接 proxy）",
+          "RateLimit（基于 ClientIP + path）",
+          "认证（二选一：X-API-Key → API Key 认证 / Authorization: Bearer → JWT 认证）",
+          "RBAC 鉴权（HTTP Method → Action 映射）",
+          "请求变换（Transform Rules）",
+          "Audit 日志记录（请求前）",
+          "向后端注入用户上下文 header",
+          "Circuit Breaker 检查",
+          "Connect Proxy 转发到后端",
+          "Audit 日志记录（响应后，含 latency、status）"
+        ]
+      }
+    ]
   },
   {
     "id": "auth-center",
@@ -131,6 +149,34 @@
       "内置规则引擎 + 外部规则服务双通路自动打标",
       "标签值版本管理（语义变更追踪，非名称变更）",
       "通过 Connect 协议对外提供 gRPC/HTTP 双模 API"
+    ],
+    "keyFlows": [
+      {
+        "name": "手动打标流程",
+        "steps": [
+          "校验 TagValue 存在且 ACTIVE",
+          "校验 TagType 适用范围 (entity_type 匹配)",
+          "调用 L2-Domain 创建 Tagging 实体，校验唯一约束（幂等）",
+          "通过 L1-Storage 持久化（事务内，同时写入 Outbox 事件）",
+          "刷新 Redis 缓存"
+        ]
+      },
+      {
+        "name": "自动打标流程（双通路）",
+        "steps": [
+          "查询所有 ACTIVE 且匹配 entity_type 的规则",
+          "并发执行所有规则匹配 (errgroup, 限制并发数)",
+          "收集所有匹配结果，按优先级取最高",
+          "调用 ApplyTag 完成打标（复用手动打标逻辑）"
+        ]
+      },
+      {
+        "name": "标签值更新流程",
+        "steps": [
+          "仅名称/描述/排序变更：原地 UPDATE，不递增 version，写入 changelog (change_type = NAME_CHANGE / DESC_CHANGE)",
+          "语义变更（is_semantic_change = true）：UPDATE + version 递增，写入 changelog (change_type = SEMANTIC_CHANGE) 并发布 TagValueUpdatedV1 事件（通过 Outbox）"
+        ]
+      }
     ]
   },
   {
@@ -230,6 +276,34 @@
         "category": "测试",
         "value": "testify + gomock",
         "raw": "| **测试** | `testify` + `gomock` | 断言、Mock | （断言、Mock）"
+      }
+    ],
+    "keyFlows": [
+      {
+        "name": "任务创建流程",
+        "steps": [
+          "请求验证：校验 tenantid、platform、tasktype 必填字段",
+          "Task 创建：插入 pending 状态的 Task 记录，生成唯一 ULID",
+          "规则匹配：根据 platform 和 task_type 查询适用的 XPathRule",
+          "智能拆分：",
+          "资源预分配：查询可用 ResourcePool，按 rotation_strategy 分配",
+          "Subtask 创建：创建 Subtask 记录，状态为 pending",
+          "入队：Subtask 批量写入调度队列",
+          "返回：返回 TaskID 和 Subtask 数量统计"
+        ]
+      },
+      {
+        "name": "任务执行流程",
+        "steps": [
+          "任务拉取：Scheduler 从队列拉取 pending 状态的 Subtask，按 priority 降序",
+          "派发：将 Subtask 通过 GRPC 派发给 SDK",
+          "执行：Crawler 执行数据采集，应用 XPathRule 解析页面",
+          "结果上报：SDK 接收 Crawler 执行结果，进行初步解析",
+          "结果校验：校验数据完整性，去重，格式化",
+          "持久化：结果写入数据库/数据仓库",
+          "状态更新：更新 Subtask 状态为 success/failed，更新 Task 统计计数",
+          "告警检查：检查是否触发告警规则"
+        ]
       }
     ]
   },
@@ -341,6 +415,33 @@
       "POST /api/v1/template-versions/{templateversionid}/validate",
       "POST /api/v1/template-versions/{templateversionid}/publish",
       "POST /api/v1/template-versions/{templateversionid}/archive"
+    ],
+    "keyFlows": [
+      {
+        "name": "任务建立到处置闭环",
+        "steps": [
+          "资源配置维护（模板管理、定向数据源）",
+          "创建任务",
+          "配置监测计划",
+          "下发采集请求到爬虫系统",
+          "原始数据回传与入库",
+          "AI 判断 / 人工修正 / 星标 / 补录",
+          "React Flow 编排工作流",
+          "Eino 编译并固化工作流版本",
+          "挂载任务级工作流实例并触发运行",
+          "报告导出"
+        ]
+      },
+      {
+        "name": "任务归档闭环",
+        "steps": [
+          "task.status = archived",
+          "监测计划全部停用",
+          "工作流实例全部停用",
+          "在途 Workflow / 报告 / 人工确认按 archive barrier 收口",
+          "历史数据继续可查"
+        ]
+      }
     ]
   },
   {
