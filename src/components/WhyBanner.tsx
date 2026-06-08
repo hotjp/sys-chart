@@ -59,7 +59,7 @@ interface WhyBannerProps {
 const TONE_STYLES: Record<
   WhyBannerTone,
   {
-    /** 浅色背景 */
+    /** 浅色背景（light + dark 两套并列） */
     bg: string;
     /** 左侧色条 */
     border: string;
@@ -68,17 +68,17 @@ const TONE_STYLES: Record<
   }
 > = {
   gold: {
-    bg: 'bg-concept-gold-soft',
+    bg: 'bg-amber-50 dark:bg-amber-900/30',
     border: 'border-l-concept-gold',
     accent: '#D4AF37', // concept.gold
   },
   blue: {
-    bg: 'bg-blue-50',
+    bg: 'bg-blue-50 dark:bg-blue-900/30',
     border: 'border-l-domain-data-asset',
     accent: '#3B82F6', // domain.data-asset
   },
   gray: {
-    bg: 'bg-slate-100',
+    bg: 'bg-slate-100 dark:bg-slate-800',
     border: 'border-l-slate-400',
     accent: '#94A3B8', // slate-400
   },
@@ -94,7 +94,7 @@ export function WhyBanner({ text, tone = 'gold', bullets, summary }: WhyBannerPr
       aria-label="切面价值话术"
       data-why-banner={tone}
       className={[
-        'rounded-node border border-l-4 shadow-node',
+        'rounded-node border border-slate-200 dark:border-slate-700 border-l-4 shadow-node',
         'px-5 py-4',
         styles.bg,
         styles.border,
@@ -102,14 +102,14 @@ export function WhyBanner({ text, tone = 'gold', bullets, summary }: WhyBannerPr
       style={{ borderLeftColor: styles.accent }}
     >
       <p
-        className="text-base leading-relaxed text-slate-800"
+        className="text-base leading-relaxed text-slate-800 dark:text-slate-100"
         data-why-banner-text="true"
       >
         {text}
       </p>
       {hasBullets && (
         <ul
-          className="mt-3 space-y-1.5 pl-5 text-base leading-relaxed text-slate-800 list-disc marker:text-slate-400"
+          className="mt-3 space-y-1.5 pl-5 text-base leading-relaxed text-slate-800 dark:text-slate-100 list-disc marker:text-slate-400 dark:marker:text-slate-500"
           data-why-banner-bullets="true"
         >
           {bullets!.map((item, idx) => (
@@ -121,7 +121,7 @@ export function WhyBanner({ text, tone = 'gold', bullets, summary }: WhyBannerPr
       )}
       {summary && (
         <p
-          className="mt-3 text-base leading-relaxed font-medium text-slate-800"
+          className="mt-3 text-base leading-relaxed font-medium text-slate-800 dark:text-slate-100"
           data-why-banner-summary="true"
         >
           {summary}
