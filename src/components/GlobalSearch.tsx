@@ -227,12 +227,12 @@ export function GlobalSearch({ shortcutHint }: GlobalSearchProps) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="fixed top-4 right-6 z-40 inline-flex items-center gap-2 rounded-md border border-slate-200 bg-white/90 px-3 py-1.5 text-xs text-slate-600 shadow-node backdrop-blur hover:bg-white hover:text-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+        className="fixed top-4 right-6 z-40 inline-flex items-center gap-2 rounded-md border border-slate-200 bg-white/90 dark:border-slate-700 dark:bg-slate-800/90 px-3 py-1.5 text-xs text-slate-600 dark:text-slate-300 shadow-node backdrop-blur hover:bg-white hover:text-slate-800 dark:hover:bg-slate-700 dark:hover:text-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
         aria-label="打开全局搜索"
         data-testid="global-search-trigger"
       >
-        <span aria-hidden="true" className="text-slate-400">搜索</span>
-        <kbd className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[10px] text-slate-500">
+        <span aria-hidden="true" className="text-slate-400 dark:text-slate-500">搜索</span>
+        <kbd className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[10px] text-slate-500 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-300">
           {showMac ? '⌘K' : 'Ctrl K'}
         </kbd>
       </button>
@@ -254,14 +254,14 @@ export function GlobalSearch({ shortcutHint }: GlobalSearchProps) {
 
           {/* 浮层本体：top-20 + 居中 + 600px 宽 */}
           <div
-            className="relative mt-20 w-[600px] max-w-[calc(100vw-2rem)] rounded-node border border-slate-200 bg-white shadow-node"
+            className="relative mt-20 w-[600px] max-w-[calc(100vw-2rem)] rounded-node border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800 shadow-node"
             onClick={(e) => e.stopPropagation()}
           >
             {/* 输入区 */}
-            <div className="flex items-center gap-2 border-b border-slate-100 px-4 py-3">
+            <div className="flex items-center gap-2 border-b border-slate-100 dark:border-slate-700 px-4 py-3">
               <span
                 aria-hidden="true"
-                className="text-slate-400 text-sm select-none"
+                className="text-slate-400 dark:text-slate-500 text-sm select-none"
               >
                 /
               </span>
@@ -272,13 +272,13 @@ export function GlobalSearch({ shortcutHint }: GlobalSearchProps) {
                 onChange={(e) => setQuery(e.target.value)}
                 onKeyDown={onInputKeyDown}
                 placeholder="搜索服务名、能力、技术栈…"
-                className="flex-1 bg-transparent text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none"
+                className="flex-1 bg-transparent text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none"
                 aria-label="搜索关键字"
                 data-testid="global-search-input"
                 autoComplete="off"
                 spellCheck={false}
               />
-              <kbd className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[10px] text-slate-500">
+              <kbd className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[10px] text-slate-500 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-300">
                 Esc
               </kbd>
             </div>
@@ -317,8 +317,8 @@ export function GlobalSearch({ shortcutHint }: GlobalSearchProps) {
                       className={[
                         'flex cursor-pointer items-center justify-between gap-3 px-4 py-2.5 text-sm',
                         isActive
-                          ? 'bg-amber-50 text-slate-900'
-                          : 'text-slate-700 hover:bg-slate-50',
+                          ? 'bg-amber-50 text-slate-900 dark:bg-amber-900/40 dark:text-slate-100'
+                          : 'text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-700',
                       ].join(' ')}
                     >
                       <div className="min-w-0 flex-1">
@@ -327,7 +327,7 @@ export function GlobalSearch({ shortcutHint }: GlobalSearchProps) {
                             p.hit ? (
                               <mark
                                 key={i}
-                                className="rounded bg-amber-200/70 px-0.5 text-slate-900"
+                                className="rounded bg-amber-200/70 px-0.5 text-slate-900 dark:bg-amber-300/30 dark:text-slate-100"
                               >
                                 {p.text}
                               </mark>
@@ -336,12 +336,12 @@ export function GlobalSearch({ shortcutHint }: GlobalSearchProps) {
                             )
                           )}
                         </div>
-                        <div className="truncate text-svc-en text-slate-500 leading-tight mt-0.5">
+                        <div className="truncate text-svc-en text-slate-500 dark:text-slate-400 leading-tight mt-0.5">
                           {enParts.map((p, i) =>
                             p.hit ? (
                               <mark
                                 key={i}
-                                className="rounded bg-amber-200/70 px-0.5 text-slate-700"
+                                className="rounded bg-amber-200/70 px-0.5 text-slate-700 dark:bg-amber-300/30 dark:text-slate-200"
                               >
                                 {p.text}
                               </mark>
@@ -352,7 +352,7 @@ export function GlobalSearch({ shortcutHint }: GlobalSearchProps) {
                         </div>
                       </div>
                       <div
-                        className="shrink-0 text-svc-meta text-slate-500 whitespace-nowrap"
+                        className="shrink-0 text-svc-meta text-slate-500 dark:text-slate-400 whitespace-nowrap"
                         aria-label="链阶段"
                       >
                         阶段{svc.chain_stage ?? '—'} {svc.chain_stage_label}
