@@ -31,7 +31,8 @@
 
 ## 交付物 (deliverables)
 
-<!-- 在此填写交付物文件路径 -->
+- `output/acceptance/v1-checklist.md`
+- `e2e/ceo-flow.spec.ts`
 
 
 

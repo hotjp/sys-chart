@@ -31,7 +31,9 @@ Phase 4 切面 4（业务域划分）+ 切面 5（架构总览）
 
 ## 交付物 (deliverables)
 
-<!-- 在此填写交付物文件路径 -->
+- `src/components/DomainMap.tsx`
+- `src/components/MermaidLayeredGraph.tsx`
+- `src/data/domains.json`
 
 
 

@@ -31,7 +31,8 @@ Phase 1 文档解析器：从 docs/*.md 自动抽取服务元数据
 
 ## 交付物 (deliverables)
 
-<!-- 在此填写交付物文件路径 -->
+- `scripts/parse-docs.mjs`
+- `src/data/services.json`（含自动+手填字段）
 
 
 

@@ -31,7 +31,9 @@ Web 桥工具检查与优化：端到端可视检查 + 交互验证 + 修复 + �
 
 ## 交付物 (deliverables)
 
-<!-- 在此填写交付物文件路径 -->
+- `.long-run-agent/webbridge/0*.md`（9 份报告）
+- `.long-run-agent/webbridge_issues.md`
+- `.long-run-agent/webbridge/08-regression.md`
 
 
 

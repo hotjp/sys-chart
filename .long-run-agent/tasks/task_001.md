@@ -31,7 +31,9 @@ Vite + React + Tailwind 初始化；拷 docs/*.md 到 src/raw-docs/；手填 ser
 
 ## 交付物 (deliverables)
 
-<!-- 在此填写交付物文件路径 -->
+- `package.json`
+- `src/data/services.json`
+- `src/raw-docs/`
 
 
 

@@ -31,7 +31,8 @@ watch docs/ 文件变化自动重跑解析器；新增服务时只需在 docs �
 
 ## 交付物 (deliverables)
 
-<!-- 在此填写交付物文件路径 -->
+- `vite-plugins/docs-watcher.ts`
+- `README.md`
 
 
 

@@ -31,7 +31,10 @@ Phase 5 打磨：跨切面穿越 + 暗色模式 + 全局搜索 + 首屏引导
 
 ## 交付物 (deliverables)
 
-<!-- 在此填写交付物文件路径 -->
+- `src/hooks/useTheme.ts`
+- `src/components/ThemeToggle.tsx`
+- `src/components/GlobalSearch.tsx`
+- `src/components/OnboardingCard.tsx`
 
 
 

@@ -31,7 +31,10 @@ Phase 2 核心主链路：数据流转 + 5 级下钻（最高优先级）
 
 ## 交付物 (deliverables)
 
-<!-- 在此填写交付物文件路径 -->
+- `src/components/DataFlowChain.tsx`
+- `src/components/ServiceDrillDrawer.tsx`
+- `src/components/FacetTabBar.tsx`
+- `src/hooks/useServiceState.ts`
 
 
 

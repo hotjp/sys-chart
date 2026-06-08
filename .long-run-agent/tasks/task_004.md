@@ -31,7 +31,9 @@ Phase 3 切面 2（多角色多场景）+ 切面 3（未来提效场景）
 
 ## 交付物 (deliverables)
 
-<!-- 在此填写交付物文件路径 -->
+- `src/components/RoleServiceMatrix.tsx`
+- `src/components/FutureEfficiencyCard.tsx`
+- `src/data/scenarios.json`
 
 
 
