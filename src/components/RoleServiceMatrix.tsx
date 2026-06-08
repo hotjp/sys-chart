@@ -33,6 +33,7 @@
 import services from '../data/services.json';
 import rolesData from '../data/roles.json';
 import { WhyBanner } from './WhyBanner';
+import { useHighlightedService } from '../hooks/useHighlightedService';
 
 interface ServiceLite {
   id: string;
@@ -142,9 +143,11 @@ function MatrixCell({
 
 function ServiceColumnHeader({
   service,
+  isHighlighted,
   onSelect,
 }: {
   service: ServiceLite;
+  isHighlighted: boolean;
   onSelect: (id: string) => void;
 }) {
   return (
@@ -152,7 +155,8 @@ function ServiceColumnHeader({
       type="button"
       onClick={() => onSelect(service.id)}
       data-service-header={service.id}
-      aria-label={`查看 ${service.name_zh} 服务详情`}
+      data-highlighted={isHighlighted ? 'true' : undefined}
+      aria-label={`查看 ${service.name_zh} 服务详情${isHighlighted ? ' · 当前选中' : ''}`}
       className={[
         'flex flex-col items-center justify-center',
         'h-14 px-2 rounded-md',
@@ -160,6 +164,10 @@ function ServiceColumnHeader({
         'hover:bg-slate-50 hover:border-slate-300',
         'focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-1',
         'transition-colors',
+        // 跨切面高亮（task_006_02）：金边外环标识当前选中服务列
+        isHighlighted
+          ? 'ring-2 ring-concept-gold ring-offset-2 ring-offset-canvas border-concept-gold'
+          : '',
       ].join(' ')}
     >
       <span className="text-svc-zh font-medium text-slate-800 leading-tight">
@@ -262,6 +270,9 @@ export function RoleServiceMatrix({
 }: {
   onServiceSelect: (id: string) => void;
 }) {
+  // 跨切面高亮：URL ?service=<id> → 当前选中服务列金边高亮（task_006_02）
+  const { highlightedId } = useHighlightedService();
+
   return (
     <section className="w-full" aria-label="角色×服务矩阵">
       {/* 顶部 Banner（DESIGN.md §5.2） */}
@@ -295,6 +306,7 @@ export function RoleServiceMatrix({
             <ServiceColumnHeader
               key={svc.id}
               service={svc}
+              isHighlighted={highlightedId === svc.id}
               onSelect={onServiceSelect}
             />
           ))}

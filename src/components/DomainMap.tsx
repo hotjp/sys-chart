@@ -21,6 +21,7 @@ import { Fragment } from 'react';
 import services from '../data/services.json';
 import domainsData from '../data/domains.json';
 import { WhyBanner } from './WhyBanner';
+import { useHighlightedService } from '../hooks/useHighlightedService';
 
 interface ServiceLite {
   id: string;
@@ -54,10 +55,12 @@ const domainConfig = domainsData as DomainsData;
 function DomainBlock({
   domain,
   servicesInBlock,
+  highlightedId,
   onServiceSelect,
 }: {
   domain: Domain;
   servicesInBlock: ServiceLite[];
+  highlightedId: string | null;
   onServiceSelect: (id: string) => void;
 }) {
   return (
@@ -92,37 +95,49 @@ function DomainBlock({
         {servicesInBlock.length === 0 ? (
           <li className="text-svc-meta text-slate-400">（暂无服务）</li>
         ) : (
-          servicesInBlock.map((svc) => (
-            <li key={svc.id}>
-              <button
-                type="button"
-                onClick={() => onServiceSelect(svc.id)}
-                data-domain-service={svc.id}
-                aria-label={`查看 ${svc.name_zh} 服务详情`}
-                className={[
-                  'w-full text-left',
-                  'flex items-baseline gap-2',
-                  'rounded-md px-2 py-1.5',
-                  'hover:bg-slate-50',
-                  'focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-1',
-                  'transition-colors',
-                ].join(' ')}
-              >
-                <span
-                  className="text-slate-400 leading-none select-none"
-                  aria-hidden="true"
+          servicesInBlock.map((svc) => {
+            const isHighlighted = highlightedId === svc.id;
+            return (
+              <li key={svc.id}>
+                <button
+                  type="button"
+                  onClick={() => onServiceSelect(svc.id)}
+                  data-domain-service={svc.id}
+                  data-highlighted={isHighlighted ? 'true' : undefined}
+                  aria-label={`查看 ${svc.name_zh} 服务详情${isHighlighted ? ' · 当前选中' : ''}`}
+                  className={[
+                    'w-full text-left',
+                    'flex items-baseline gap-2',
+                    'rounded-md px-2 py-1.5',
+                    'hover:bg-slate-50',
+                    'focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-1',
+                    'transition-colors',
+                    // 跨切面高亮（task_006_02）：金边外环 + 浅金底标识当前选中服务
+                    isHighlighted
+                      ? 'ring-2 ring-concept-gold ring-offset-2 ring-offset-canvas bg-amber-50/60'
+                      : '',
+                  ].join(' ')}
                 >
-                  •
-                </span>
-                <span className="text-sm font-medium text-slate-800 leading-tight">
-                  {svc.name_zh}
-                </span>
-                <span className="text-svc-meta text-slate-400 leading-tight">
-                  {svc.name_en}
-                </span>
-              </button>
-            </li>
-          ))
+                  <span
+                    className={
+                      isHighlighted
+                        ? 'text-concept-gold leading-none select-none'
+                        : 'text-slate-400 leading-none select-none'
+                    }
+                    aria-hidden="true"
+                  >
+                    {isHighlighted ? '★' : '•'}
+                  </span>
+                  <span className="text-sm font-medium text-slate-800 leading-tight">
+                    {svc.name_zh}
+                  </span>
+                  <span className="text-svc-meta text-slate-400 leading-tight">
+                    {svc.name_en}
+                  </span>
+                </button>
+              </li>
+            );
+          })
         )}
       </ul>
     </div>
@@ -138,6 +153,9 @@ export function DomainMap({
 }: {
   onServiceSelect: (id: string) => void;
 }) {
+  // 跨切面高亮：URL ?service=<id> → 当前选中服务 bullet 金边高亮（task_006_02）
+  const { highlightedId } = useHighlightedService();
+
   return (
     <section className="w-full" aria-label="业务域划分 · 5 大色块">
       {/* 顶部 Banner（DESIGN.md §7.2） */}
@@ -164,6 +182,7 @@ export function DomainMap({
                 <DomainBlock
                   domain={domain}
                   servicesInBlock={servicesInBlock}
+                  highlightedId={highlightedId}
                   onServiceSelect={onServiceSelect}
                 />
               </div>

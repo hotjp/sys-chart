@@ -28,6 +28,7 @@
 import services from '../data/services.json';
 import { LAYERS, SIDE_PANEL, type ArchitectureLayer } from '../data/architecture';
 import { WhyBanner } from './WhyBanner';
+import { useHighlightedService } from '../hooks/useHighlightedService';
 
 interface ServiceLite {
   id: string;
@@ -69,9 +70,11 @@ const domainAccentBg: Record<string, string> = {
 
 function LayerServiceCard({
   service,
+  isHighlighted,
   onSelect,
 }: {
   service: ServiceLite;
+  isHighlighted: boolean;
   onSelect: (id: string) => void;
 }) {
   const borderCls = domainBorderClass[service.domain] ?? 'border-slate-300';
@@ -81,7 +84,8 @@ function LayerServiceCard({
       type="button"
       onClick={() => onSelect(service.id)}
       data-arch-service={service.id}
-      aria-label={`查看 ${service.name_zh} 服务详情`}
+      data-highlighted={isHighlighted ? 'true' : undefined}
+      aria-label={`查看 ${service.name_zh} 服务详情${isHighlighted ? ' · 当前选中' : ''}`}
       className={[
         'rounded-node border-[1.5px]',
         borderCls,
@@ -91,6 +95,10 @@ function LayerServiceCard({
         'hover:shadow-md hover:border-slate-400',
         'focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-1',
         'transition-shadow cursor-pointer',
+        // 跨切面高亮（task_006_02）：金边外环标识当前选中服务
+        isHighlighted
+          ? 'ring-2 ring-concept-gold ring-offset-2 ring-offset-canvas border-concept-gold'
+          : '',
       ].join(' ')}
     >
       <div className="text-svc-zh font-medium text-slate-800 leading-tight">
@@ -135,9 +143,11 @@ function StorageChip({ label }: { label: string }) {
 
 function LayerRow({
   layer,
+  highlightedId,
   onSelect,
 }: {
   layer: ArchitectureLayer;
+  highlightedId: string | null;
   onSelect: (id: string) => void;
 }) {
   // L1 数据层：右区是存储 chip（不可点击）
@@ -218,6 +228,7 @@ function LayerRow({
                     <LayerServiceCard
                       key={id}
                       service={svc}
+                      isHighlighted={highlightedId === id}
                       onSelect={onSelect}
                     />
                   );
@@ -279,9 +290,11 @@ function LayerArrow({ hint }: { hint?: string }) {
 
 function SidePanelCard({
   service,
+  isHighlighted,
   onSelect,
 }: {
   service: ServiceLite;
+  isHighlighted: boolean;
   onSelect: (id: string) => void;
 }) {
   const borderCls = domainBorderClass[service.domain] ?? 'border-slate-300';
@@ -294,14 +307,19 @@ function SidePanelCard({
         borderCls,
         'bg-white shadow-node',
         'overflow-hidden w-[200px]',
+        // 跨切面高亮（task_006_02）：金边外环
+        isHighlighted
+          ? 'ring-2 ring-concept-gold ring-offset-2 ring-offset-canvas border-concept-gold'
+          : '',
       ].join(' ')}
       data-arch-side-panel={service.id}
+      data-highlighted={isHighlighted ? 'true' : undefined}
     >
       <div className={`h-1 w-full ${accentBg}`} aria-hidden="true" />
       <button
         type="button"
         onClick={() => onSelect(service.id)}
-        aria-label={`查看 ${service.name_zh} 服务详情`}
+        aria-label={`查看 ${service.name_zh} 服务详情${isHighlighted ? ' · 当前选中' : ''}`}
         className={[
           'block w-full text-left px-3 py-2.5',
           'hover:bg-slate-50',
@@ -352,6 +370,9 @@ export function MermaidLayeredGraph({
 }: {
   onServiceSelect: (id: string) => void;
 }) {
+  // 跨切面高亮：URL ?service=<id> → 当前选中服务卡片金边高亮（task_006_02）
+  const { highlightedId } = useHighlightedService();
+
   return (
     <section
       className="w-full relative"
@@ -370,7 +391,11 @@ export function MermaidLayeredGraph({
       >
         {LAYERS.map((layer, idx) => (
           <div key={layer.level}>
-            <LayerRow layer={layer} onSelect={onServiceSelect} />
+            <LayerRow
+              layer={layer}
+              highlightedId={highlightedId}
+              onSelect={onServiceSelect}
+            />
             {idx < LAYERS.length - 1 && (
               <LayerArrow
                 hint={
@@ -442,7 +467,11 @@ export function MermaidLayeredGraph({
           }
           return (
             <div key={id} className="mt-3">
-              <SidePanelCard service={svc} onSelect={onServiceSelect} />
+              <SidePanelCard
+                service={svc}
+                isHighlighted={highlightedId === svc.id}
+                onSelect={onServiceSelect}
+              />
             </div>
           );
         })}

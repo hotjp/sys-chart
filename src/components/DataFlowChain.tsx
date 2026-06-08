@@ -13,6 +13,11 @@
  *     客户终端方块外套浅灰虚线框表示"出口外"（已离开中台）
  *   - 段间以 SVG 箭头连接
  *
+ * 跨切面高亮（task_006_02 / DESIGN.md §9.1）：
+ *   - URL 中的 `?service=<id>` 通过 useHighlightedService 读取
+ *   - 该 id 对应的 ServiceCard 渲染时 isHighlighted=true → 外环金边
+ *   - 与 in_chain_concept 的"金框业务概念"叠加时仍可辨识
+ *
  * 服务卡片字号：中文名 16 / 英文名 12 / 阶段 10 / 业务域 10
  * （节点统一格式见 ./ServiceCard，遵循 DESIGN.md §12.3）
  */
@@ -29,6 +34,7 @@ import {
 } from '../data/chain';
 import { ServiceCard } from './ServiceCard';
 import { buildTooltip, type ServiceWithRole } from '../utils/tooltip';
+import { useHighlightedService } from '../hooks/useHighlightedService';
 
 const serviceList = services as ServiceWithRole[];
 const serviceById = new Map(serviceList.map((s) => [s.id, s]));
@@ -199,10 +205,12 @@ function GoldConceptConnector() {
 function StageColumn({
   stage,
   isGold,
+  highlightedId,
   onSelect,
 }: {
   stage: ChainStage;
   isGold: boolean;
+  highlightedId: string | null;
   onSelect: (id: string) => void;
 }) {
   const stageNumCls = isGold
@@ -246,6 +254,7 @@ function StageColumn({
                   key={id}
                   service={svc}
                   isGold={isGold}
+                  isHighlighted={highlightedId === id}
                   title={buildTooltip(svc, CHAIN, serviceList)}
                   onClick={onSelect}
                 />
@@ -281,6 +290,9 @@ export function DataFlowChain({
     CHAIN.map((stage) => [stage.stage, isGoldStage(stage, serviceList)]),
   );
 
+  // 跨切面高亮：URL ?service=<id> → 当前应被金边高亮的服务 id（task_006_02）
+  const { highlightedId } = useHighlightedService();
+
   return (
     <section className="w-full" aria-label="数据流转 7 段链路">
       {/* 顶部 Banner（DESIGN.md §3.3） */}
@@ -305,6 +317,7 @@ export function DataFlowChain({
             <StageColumn
               stage={stage}
               isGold={stageGoldMap.get(stage.stage) ?? false}
+              highlightedId={highlightedId}
               onSelect={onSelectService}
             />
             {idx < CHAIN.length - 1 && (
