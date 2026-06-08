@@ -104,7 +104,20 @@ function App() {
           <DomainMap onServiceSelect={handleSelectService} />
         </>
       ) : facet === 'arch' ? (
-        <MermaidLayeredGraph onServiceSelect={handleSelectService} />
+        <>
+          <WhyBanner
+            tone="gray"
+            text="为什么分层？分层的本质是'改一处不影响其他'——"
+            bullets={[
+              '入口要换协议？只动 L5',
+              '权限策略要调整？只动 L3',
+              '新业务上线？只在 L4 加一个服务',
+              '存储要升级？只动 L1',
+            ]}
+            summary="每一层都能独立演进、独立扩容、独立替换。"
+          />
+          <MermaidLayeredGraph onServiceSelect={handleSelectService} />
+        </>
       ) : facet === 'value' ? (
         <section
           id="facet-panel-value"
