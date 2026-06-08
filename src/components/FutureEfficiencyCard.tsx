@@ -62,13 +62,14 @@ interface FutureEfficiencyCardProps {
  */
 function stageChipCls(interactive: boolean): string {
   const base =
-    'inline-flex items-center gap-1 rounded-full border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-700';
+    'inline-flex items-center gap-1 rounded-full border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-700 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200';
   if (!interactive) {
     return base;
   }
   return (
     base +
-    ' cursor-pointer transition-colors hover:border-amber-400 hover:bg-amber-50 hover:text-amber-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400'
+    ' cursor-pointer transition-colors hover:border-amber-400 hover:bg-amber-50 hover:text-amber-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400' +
+    ' dark:hover:border-amber-500 dark:hover:bg-amber-900/30 dark:hover:text-amber-200'
   );
 }
 
@@ -98,13 +99,13 @@ export function FutureEfficiencyCard({
 
   return (
     <article
-      className="rounded-node border border-slate-200 bg-white shadow-node p-5"
+      className="rounded-node border border-slate-200 bg-white dark:bg-slate-800 dark:border-slate-700 shadow-node p-5"
       data-scenario-id={scenario.id}
       data-scenario-expanded={expanded ? 'true' : 'false'}
     >
       {/* ─── 标题行 ──────────────────────────────────────────── */}
       <header className="mb-4 flex items-start justify-between gap-3">
-        <h3 className="text-base font-semibold text-slate-800 leading-snug">
+        <h3 className="text-base font-semibold text-slate-800 dark:text-slate-100 leading-snug">
           {scenario.title}
         </h3>
         {/* 折叠/展开开关：仅在有 steps 时显示，避免无意义的按钮 */}
@@ -114,7 +115,7 @@ export function FutureEfficiencyCard({
             onClick={toggle}
             aria-expanded={expanded}
             aria-controls={`scenario-steps-${scenario.id}`}
-            className="shrink-0 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[12px] text-slate-600 hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+            className="shrink-0 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[12px] text-slate-600 hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200 dark:hover:border-slate-500 dark:hover:bg-slate-600"
           >
             {expanded ? '收起' : '展开流程'}
           </button>
@@ -129,20 +130,20 @@ export function FutureEfficiencyCard({
       >
         {/* 左栏：过去（灰底） */}
         <div
-          className="rounded-md bg-slate-50 px-4 py-3"
+          className="rounded-md bg-slate-50 dark:bg-slate-900/40 px-4 py-3"
           data-scenario-col="past"
         >
-          <div className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
+          <div className="text-[11px] font-medium uppercase tracking-wider text-slate-400 dark:text-slate-500">
             过去怎么干
           </div>
-          <p className="mt-1.5 text-[13px] leading-relaxed text-slate-600">
+          <p className="mt-1.5 text-[13px] leading-relaxed text-slate-600 dark:text-slate-300">
             {scenario.past}
           </p>
         </div>
 
         {/* 中间箭头（视觉锚点：过去 → 未来） */}
         <div
-          className="flex items-center justify-center text-slate-400"
+          className="flex items-center justify-center text-slate-400 dark:text-slate-500"
           aria-hidden="true"
         >
           <span className="text-lg font-semibold">→</span>
@@ -150,16 +151,16 @@ export function FutureEfficiencyCard({
 
         {/* 右栏：未来（浅金底，呼应"舆情判断"主概念色系） */}
         <div
-          className="rounded-md bg-concept-gold-soft px-4 py-3"
+          className="rounded-md bg-concept-gold-soft dark:bg-amber-900/30 px-4 py-3"
           data-scenario-col="future"
         >
           <div
-            className="text-[11px] font-medium uppercase tracking-wider"
+            className="text-[11px] font-medium uppercase tracking-wider dark:text-amber-300"
             style={{ color: '#B8860B' }}
           >
             未来怎么干
           </div>
-          <p className="mt-1.5 text-[13px] leading-relaxed text-slate-800">
+          <p className="mt-1.5 text-[13px] leading-relaxed text-slate-800 dark:text-slate-100">
             {scenario.future}
           </p>
         </div>
@@ -167,13 +168,13 @@ export function FutureEfficiencyCard({
 
       {/* ─── 关键节省：底部一行（DESIGN.md §6.1） ───────────────── */}
       <div
-        className="mt-4 flex items-baseline gap-2 border-t border-slate-100 pt-3"
+        className="mt-4 flex items-baseline gap-2 border-t border-slate-100 dark:border-slate-700 pt-3"
         data-scenario-saving
       >
-        <span className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
+        <span className="text-[11px] font-medium uppercase tracking-wider text-slate-400 dark:text-slate-500">
           关键节省
         </span>
-        <span className="text-[13px] font-medium text-slate-700">
+        <span className="text-[13px] font-medium text-slate-700 dark:text-slate-200">
           {scenario.saving}
         </span>
       </div>
@@ -182,18 +183,18 @@ export function FutureEfficiencyCard({
       {hasSteps && expanded && (
         <section
           id={`scenario-steps-${scenario.id}`}
-          className="mt-4 border-t border-slate-100 pt-4"
+          className="mt-4 border-t border-slate-100 dark:border-slate-700 pt-4"
           data-scenario-steps
           aria-label={`${scenario.title} · 完整流程对比`}
         >
-          <div className="mb-2 text-[11px] font-medium uppercase tracking-wider text-slate-400">
+          <div className="mb-2 text-[11px] font-medium uppercase tracking-wider text-slate-400 dark:text-slate-500">
             完整流程对比 · 点阶段名跳到链路
           </div>
           <ol className="space-y-2">
             {scenario.steps!.map((step, idx) => (
               <li
                 key={`${step.stage}-${idx}`}
-                className="flex items-start gap-3 rounded-md border border-slate-100 bg-white px-3 py-2"
+                className="flex items-start gap-3 rounded-md border border-slate-100 bg-white dark:border-slate-700 dark:bg-slate-900/40 px-3 py-2"
               >
                 {/* 阶段 chip：可点击跳到切面 1 链路对应阶段
                     （DESIGN.md §6.3："每一步点开可看到是切面 1 数据流的哪一阶段"） */}
@@ -207,10 +208,10 @@ export function FutureEfficiencyCard({
                     data-scenario-step-chip
                     data-stage={step.stage}
                   >
-                    <span className="text-slate-400">阶段</span>
-                    <span className="text-slate-700">{step.stage}</span>
-                    <span className="text-slate-500">·</span>
-                    <span className="text-slate-700">{step.stageLabel}</span>
+                    <span className="text-slate-400 dark:text-slate-500">阶段</span>
+                    <span className="text-slate-700 dark:text-slate-200">{step.stage}</span>
+                    <span className="text-slate-500 dark:text-slate-400">·</span>
+                    <span className="text-slate-700 dark:text-slate-200">{step.stageLabel}</span>
                     {/* 跳切面提示箭头：让 CEO 一眼看出"点了会跳" */}
                     <span aria-hidden="true" className="ml-0.5 text-amber-500">
                       ↗
@@ -223,14 +224,14 @@ export function FutureEfficiencyCard({
                     data-scenario-step-chip
                     data-stage={step.stage}
                   >
-                    <span className="text-slate-400">阶段</span>
-                    <span className="text-slate-700">{step.stage}</span>
-                    <span className="text-slate-500">·</span>
-                    <span className="text-slate-700">{step.stageLabel}</span>
+                    <span className="text-slate-400 dark:text-slate-500">阶段</span>
+                    <span className="text-slate-700 dark:text-slate-200">{step.stage}</span>
+                    <span className="text-slate-500 dark:text-slate-400">·</span>
+                    <span className="text-slate-700 dark:text-slate-200">{step.stageLabel}</span>
                   </span>
                 )}
                 {/* 动作描述 */}
-                <p className="flex-1 text-[13px] leading-relaxed text-slate-700">
+                <p className="flex-1 text-[13px] leading-relaxed text-slate-700 dark:text-slate-200">
                   {step.action}
                 </p>
               </li>
@@ -243,7 +244,7 @@ export function FutureEfficiencyCard({
       {hasSteps && !expanded && null}
       {!hasSteps && (
         <p
-          className="mt-4 border-t border-slate-100 pt-3 text-[12px] text-slate-400"
+          className="mt-4 border-t border-slate-100 dark:border-slate-700 pt-3 text-[12px] text-slate-400 dark:text-slate-500"
           data-scenario-empty
         >
           暂无完整流程对比
