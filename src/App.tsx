@@ -8,6 +8,20 @@ import {
   ServiceDrillDrawer,
   type DrillService,
 } from './components/ServiceDrillDrawer';
+import {
+  FutureEfficiencyCard,
+  type Scenario,
+} from './components/FutureEfficiencyCard';
+
+// 切面 3「未来提效」数据：task_004_05 落地；不存在时降级为 []
+// （防御写法：正常情况下 Vite 静态 JSON 导入会在文件缺失时编译失败，
+//  此处假定 scenarios.json 已被落地或后续补齐——若暂时为空数组，
+//  App.tsx 会渲染"暂无场景"提示占位）
+import scenariosData from './data/scenarios.json';
+
+const scenarios: Scenario[] = Array.isArray(scenariosData)
+  ? (scenariosData as Scenario[])
+  : [];
 
 interface Service {
   id: string;
@@ -71,6 +85,54 @@ function App() {
         </>
       ) : facet === 'roles' ? (
         <RoleServiceMatrix onServiceSelect={handleSelectService} />
+      ) : facet === 'value' ? (
+        <section
+          id="facet-panel-value"
+          role="tabpanel"
+          aria-label="切面 3 · 未来提效场景"
+          data-facet-panel="value"
+        >
+          <WhyBanner
+            tone="gold"
+            text="这就是中台的价值——搭的时候慢一点，用的时候所有人都快。过去是「每个新需求从零搭」，未来是「每个新需求接一组 API」。"
+          />
+          {scenarios.length > 0 ? (
+            <div
+              className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2"
+              data-facet-value-grid
+            >
+              {scenarios.map((s) => (
+                <FutureEfficiencyCard
+                  key={s.id}
+                  scenario={s}
+                  onStageClick={() => {
+                    /* 阶段 chip 点击：当前在切面 3 上点击，回切到切面 1 链路对应阶段
+                       （完整的滚动到阶段的逻辑在后续切面 1 强化任务中接入，
+                        此处先切 facet，保留 service+level） */
+                    setFacet('chain');
+                  }}
+                />
+              ))}
+            </div>
+          ) : (
+            <div
+              className="mt-6 rounded-node border border-dashed border-slate-300 bg-white shadow-node px-6 py-10 text-center"
+              role="status"
+              aria-label="未来提效场景加载中"
+              data-facet-value-empty
+            >
+              <p className="text-svc-zh font-medium text-slate-700">
+                4 张提效卡加载中…
+              </p>
+              <p className="text-svc-en text-slate-500 mt-2">
+                暂无场景 · scenarios.json 待 task_004_05 落地
+              </p>
+              <p className="text-svc-meta text-slate-400 mt-3">
+                卡片组件已就绪：白底 + 左右两栏对比 + 关键节省 + 展开流程
+              </p>
+            </div>
+          )}
+        </section>
       ) : (
         <div
           className="rounded-node border border-dashed border-slate-300 bg-white shadow-node px-6 py-10 text-center"
