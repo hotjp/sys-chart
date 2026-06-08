@@ -296,11 +296,11 @@ export function DataFlowChain({
   return (
     <section className="w-full" aria-label="数据流转 7 段链路">
       {/* 顶部 Banner（DESIGN.md §3.3） */}
-      <div className="mb-6 rounded-node bg-white border border-slate-200 px-5 py-4 shadow-node">
-        <div className="text-base font-semibold text-slate-800">
+      <div className="mb-6 rounded-node bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-5 py-4 shadow-node">
+        <div className="text-base font-semibold text-slate-800 dark:text-slate-100">
           整个中台就干一件事：让数据从中游走到下游时，变得越来越值钱。
         </div>
-        <p className="text-sm text-slate-500 mt-1.5 leading-relaxed">
+        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">
           原始 → 采集 → 调度 → 标准化 → 标签化 → 业务应用 → 客户，
           每走一步就多一份价值。
           <span className="text-concept-gold font-medium">
