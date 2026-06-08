@@ -27,9 +27,10 @@ import {
   isGoldStage,
   type ChainStage,
 } from '../data/chain';
-import { ServiceCard, type Service } from './ServiceCard';
+import { ServiceCard } from './ServiceCard';
+import { buildTooltip, type ServiceWithRole } from '../utils/tooltip';
 
-const serviceList = services as Service[];
+const serviceList = services as ServiceWithRole[];
 const serviceById = new Map(serviceList.map((s) => [s.id, s]));
 
 // ─────────────────────────────────────────────────────────────────
@@ -245,6 +246,7 @@ function StageColumn({
                   key={id}
                   service={svc}
                   isGold={isGold}
+                  title={buildTooltip(svc, CHAIN, serviceList)}
                   onClick={onSelect}
                 />
               );

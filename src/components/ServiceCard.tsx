@@ -46,6 +46,8 @@ interface ServiceCardProps {
   isGold?: boolean;
   /** 是否为客户终点（如 API 网关作为出口通道时） */
   isCustomer?: boolean;
+  /** L0 悬停 tooltip 文案（DESIGN.md §4.2，原生 HTML title） */
+  title?: string;
   /** 点击节点（父级通常用来开 Drawer / 高亮联动） */
   onClick?: (id: string) => void;
 }
@@ -77,6 +79,7 @@ export function ServiceCard({
   service,
   isGold: isGoldProp,
   isCustomer = false,
+  title,
   onClick,
 }: ServiceCardProps) {
   const isGold = isGoldProp ?? deriveIsGold(service);
@@ -122,6 +125,7 @@ export function ServiceCard({
       className={`rounded-node ${containerCls} shadow-node px-3 py-2.5 w-full ${
         onClick ? 'cursor-pointer hover:shadow-md transition-shadow' : ''
       } focus:outline-none focus:ring-2 focus:ring-slate-400`}
+      title={title}
       data-service-id={service.id}
       data-gold={isGold ? 'true' : undefined}
       data-customer={isCustomer ? 'true' : undefined}
