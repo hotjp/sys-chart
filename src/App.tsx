@@ -95,7 +95,13 @@ function App() {
       ) : facet === 'roles' ? (
         <RoleServiceMatrix onServiceSelect={handleSelectService} />
       ) : facet === 'domain' ? (
-        <DomainMap onServiceSelect={handleSelectService} />
+        <>
+          <WhyBanner
+            tone="gray"
+            text="9 个服务不是拍脑袋拆的，是按业务域组织的——5 个域、5 个团队、5 条业务线，互不拖后腿。谁要改什么、影响范围多大，看图就知道。"
+          />
+          <DomainMap onServiceSelect={handleSelectService} />
+        </>
       ) : facet === 'value' ? (
         <section
           id="facet-panel-value"
