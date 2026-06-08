@@ -89,11 +89,13 @@ function LayerServiceCard({
       className={[
         'rounded-node border-[1.5px]',
         borderCls,
-        'bg-white shadow-node',
+        'bg-white dark:bg-slate-800 shadow-node',
         'px-3 py-2.5 w-full min-w-[140px]',
         'text-left',
         'hover:shadow-md hover:border-slate-400',
+        'dark:hover:border-slate-500',
         'focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-1',
+        'dark:focus-visible:ring-offset-slate-900',
         'transition-shadow cursor-pointer',
         // 跨切面高亮（task_006_02）：金边外环标识当前选中服务
         isHighlighted
@@ -101,13 +103,13 @@ function LayerServiceCard({
           : '',
       ].join(' ')}
     >
-      <div className="text-svc-zh font-medium text-slate-800 leading-tight">
+      <div className="text-svc-zh font-medium text-slate-800 dark:text-slate-100 leading-tight">
         {service.name_zh}
       </div>
-      <div className="text-svc-en text-slate-500 leading-tight mt-0.5">
+      <div className="text-svc-en text-slate-500 dark:text-slate-400 leading-tight mt-0.5">
         {service.name_en}
       </div>
-      <div className="text-svc-meta text-slate-400 leading-tight mt-1.5">
+      <div className="text-svc-meta text-slate-400 dark:text-slate-500 leading-tight mt-1.5">
         · {service.domain_label}
       </div>
     </button>
@@ -158,7 +160,7 @@ function LayerRow({
     <div
       data-arch-layer={layer.level}
       className={[
-        'rounded-node border border-slate-200 bg-white shadow-node',
+        'rounded-node border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-node',
         'overflow-hidden',
       ].join(' ')}
     >
@@ -305,7 +307,7 @@ function SidePanelCard({
       className={[
         'rounded-node border-[1.5px]',
         borderCls,
-        'bg-white shadow-node',
+        'bg-white dark:bg-slate-800 shadow-node',
         'overflow-hidden w-[200px]',
         // 跨切面高亮（task_006_02）：金边外环
         isHighlighted
@@ -322,18 +324,19 @@ function SidePanelCard({
         aria-label={`查看 ${service.name_zh} 服务详情${isHighlighted ? ' · 当前选中' : ''}`}
         className={[
           'block w-full text-left px-3 py-2.5',
-          'hover:bg-slate-50',
+          'hover:bg-slate-50 dark:hover:bg-slate-700',
           'focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-1',
+          'dark:focus-visible:ring-offset-slate-900',
           'transition-colors',
         ].join(' ')}
       >
-        <div className="text-svc-zh font-medium text-slate-800 leading-tight">
+        <div className="text-svc-zh font-medium text-slate-800 dark:text-slate-100 leading-tight">
           {service.name_zh}
         </div>
-        <div className="text-svc-en text-slate-500 leading-tight mt-0.5">
+        <div className="text-svc-en text-slate-500 dark:text-slate-400 leading-tight mt-0.5">
           {service.name_en}
         </div>
-        <div className="text-svc-meta text-slate-400 leading-tight mt-1.5">
+        <div className="text-svc-meta text-slate-400 dark:text-slate-500 leading-tight mt-1.5">
           · 侧栏 · {service.domain_label}
         </div>
       </button>
