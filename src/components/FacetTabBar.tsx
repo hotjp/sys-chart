@@ -49,7 +49,7 @@ export function FacetTabBar({ facet, setFacet }: FacetTabBarProps) {
     <nav
       role="tablist"
       aria-label="5 切面 Tab 导航"
-      className="mb-6 flex flex-wrap gap-1 border-b border-slate-200"
+      className="mb-6 flex flex-wrap gap-1 border-b border-slate-200 dark:border-slate-700"
     >
       {FACETS.map((f) => {
         const isActive = facet === f.key;
@@ -67,9 +67,10 @@ export function FacetTabBar({ facet, setFacet }: FacetTabBarProps) {
             className={[
               'relative px-4 py-2.5 text-sm font-medium rounded-t-md transition-colors',
               'focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-1',
+              'dark:focus-visible:ring-offset-slate-900',
               isActive
-                ? 'bg-slate-800 text-white'
-                : 'bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-800',
+                ? 'bg-slate-800 text-white dark:bg-slate-700'
+                : 'bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-800 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-slate-100',
             ].join(' ')}
           >
             <span className="flex items-baseline gap-1.5">
