@@ -98,7 +98,7 @@ function App() {
           <p className="text-svc-en text-slate-500 dark:text-slate-400 mt-1">
             服务列表占位 · 共 {serviceCount} 个服务
           </p>
-          <p className="text-svc-en text-slate-400 dark:text-slate-500 mt-1">
+          <p className="text-svc-en text-slate-500 dark:text-slate-300 mt-1">
             URL state · service=<span data-testid="url-service">{service ?? '∅'}</span>{' '}
             · level=<span data-testid="url-level">{level}</span> · facet=
             <span data-testid="url-facet">{facet}</span>
@@ -174,18 +174,18 @@ function App() {
             </div>
           ) : (
             <div
-              className="mt-6 rounded-node border border-dashed border-slate-300 bg-white shadow-node px-6 py-10 text-center"
+              className="mt-6 rounded-node border border-dashed border-slate-300 bg-white dark:bg-slate-800 dark:border-slate-600 shadow-node px-6 py-10 text-center"
               role="status"
               aria-label="未来提效场景加载中"
               data-facet-value-empty
             >
-              <p className="text-svc-zh font-medium text-slate-700">
+              <p className="text-svc-zh font-medium text-slate-700 dark:text-slate-200">
                 4 张提效卡加载中…
               </p>
-              <p className="text-svc-en text-slate-500 mt-2">
+              <p className="text-svc-en text-slate-500 dark:text-slate-400 mt-2">
                 暂无场景 · scenarios.json 待 task_004_05 落地
               </p>
-              <p className="text-svc-meta text-slate-400 mt-3">
+              <p className="text-svc-meta text-slate-400 dark:text-slate-500 mt-3">
                 卡片组件已就绪：白底 + 左右两栏对比 + 关键节省 + 展开流程
               </p>
             </div>
@@ -193,18 +193,18 @@ function App() {
         </section>
       ) : (
         <div
-          className="rounded-node border border-dashed border-slate-300 bg-white shadow-node px-6 py-10 text-center"
+          className="rounded-node border border-dashed border-slate-300 bg-white dark:bg-slate-800 dark:border-slate-600 shadow-node px-6 py-10 text-center"
           role="status"
           aria-label={`切面 ${facet} 建设中`}
           data-facet={facet}
         >
-          <p className="text-svc-zh font-medium text-slate-700">
+          <p className="text-svc-zh font-medium text-slate-700 dark:text-slate-200">
             切面 {facet} · 建设中
           </p>
-          <p className="text-svc-en text-slate-500 mt-2">
+          <p className="text-svc-en text-slate-500 dark:text-slate-400 mt-2">
             该切面的可视化将由后续任务（task_003_12 ~ task_003_15）按 Phase 3/4 节奏补齐。
           </p>
-          <p className="text-svc-meta text-slate-400 mt-3">
+          <p className="text-svc-meta text-slate-400 dark:text-slate-500 mt-3">
             当前仍可使用顶部 Tab 切回「数据流转」或点选服务触发 Drawer。
           </p>
         </div>
