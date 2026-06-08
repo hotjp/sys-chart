@@ -14,7 +14,9 @@
       "加新客户端只动网关一层，后端服务不用改",
       "所有请求的访问日志、安全审计在一处集中",
       "对外协议统一收口，客户端对接更简单"
-    ]
+    ],
+    "positioning": "Gateway 是系统唯一的以下能力的执行者：",
+    "description": "Gateway 是系统唯一的以下能力的执行者："
   },
   {
     "id": "auth-center",
@@ -32,6 +34,60 @@
       "权限规则改一次，全平台所有服务立即生效",
       "用户一次登录，所有服务通行，不用重复登录",
       "新业务接入只需在权限中心登记一次，立即可用"
+    ],
+    "positioning": "auth-center 是企业级统一鉴权中心，采用 Go + Gin + GORM + MySQL 技术栈开发，满足等保三级安全标准。",
+    "description": "auth-center 是企业级统一鉴权中心，采用 Go + Gin + GORM + MySQL 技术栈开发，满足等保三级安全标准。",
+    "techStack": [
+      {
+        "category": "API 协议",
+        "value": "Gin + Swagger",
+        "raw": "| API 协议 | Gin + Swagger | Connect-go (gRPC + HTTP 双模) | （Connect-go (gRPC + HTTP 双模)）"
+      },
+      {
+        "category": "Protobuf",
+        "value": "-",
+        "raw": "| Protobuf | - | buf + protoc-gen-go | （buf + protoc-gen-go）"
+      },
+      {
+        "category": "ORM",
+        "value": "GORM",
+        "raw": "| ORM | GORM | ent | （ent）"
+      },
+      {
+        "category": "数据库",
+        "value": "MySQL",
+        "raw": "| 数据库 | MySQL | PostgreSQL | （PostgreSQL）"
+      },
+      {
+        "category": "ID 生成",
+        "value": "uint (自增)",
+        "raw": "| ID 生成 | uint (自增) | ULID (全局唯一、时序) | （ULID (全局唯一、时序)）"
+      },
+      {
+        "category": "配置管理",
+        "value": "Viper",
+        "raw": "| 配置管理 | Viper | koanf | （koanf）"
+      },
+      {
+        "category": "日志",
+        "value": "rs/zerolog",
+        "raw": "| 日志 | rs/zerolog | log/slog (标准库) | （log/slog (标准库)）"
+      },
+      {
+        "category": "API 文档",
+        "value": "Swagger",
+        "raw": "| API 文档 | Swagger | buf 生成 TS 客户端 | （buf 生成 TS 客户端）"
+      },
+      {
+        "category": "链路追踪",
+        "value": "-",
+        "raw": "| 链路追踪 | - | OpenTelemetry | （OpenTelemetry）"
+      },
+      {
+        "category": "迁移工具",
+        "value": "手工 SQL",
+        "raw": "| 迁移工具 | 手工 SQL | ent/migrate | （ent/migrate）"
+      }
     ]
   },
   {
@@ -66,6 +122,15 @@
       "不用维护打标逻辑",
       "标签数据一处维护，全平台同步",
       "新增一条标签规则即可全平台即时生效，不用改业务代码"
+    ],
+    "positioning": "Tag Sense 是一个独立的标签管理后端服务，为新媒体舆情场景提供标签全生命周期管理与打标能力。本系统作为标签权威源（Source of Truth），负责标签定义、维护、打标、查询，不管理舆情数据本身。",
+    "description": "Tag Sense 是一个独立的标签管理后端服务，为新媒体舆情场景提供标签全生命周期管理与打标能力。本系统作为标签权威源（Source of Truth），负责标签定义、维护、打标、查询，不管理舆情数据本身。",
+    "capabilities": [
+      "标签类型/标签组/标签值的三级管理",
+      "对任意外部实体的通用打标（舆情、艺人、品牌等）",
+      "内置规则引擎 + 外部规则服务双通路自动打标",
+      "标签值版本管理（语义变更追踪，非名称变更）",
+      "通过 Connect 协议对外提供 gRPC/HTTP 双模 API"
     ]
   },
   {
@@ -83,7 +148,9 @@
       "不用每个业务单独写清洗和标准化代码",
       "接入一个新数据源只动中台，业务侧零改动",
       "原始数据格式出现变更，业务侧完全不受影响"
-    ]
+    ],
+    "positioning": "data-service 是数据中台面向业务前台的稳定 API 门面，底层复用既有规则驱动数据引擎。它不管理爬虫任务调度、不做舆情分析看板、不提供收藏夹和跟踪策略编排；系统负责接入上游原始数据、标准化、执行规则、保存标签结果、抽检反馈和投递下游，同时补齐内容列表、详情、流式变化、AI 预检、标签结果回传和标签字典查询。",
+    "description": "data-service 是数据中台面向业务前台的稳定 API 门面，底层复用既有规则驱动数据引擎。它不管理爬虫任务调度、不做舆情分析看板、不提供收藏夹和跟踪策略编排；系统负责接入上游原始数据、标准化、执行规则、保存标签结果、抽检反馈和投递下游，同时补齐内容列表、详情、流式变化、AI 预检、标签结果回传和标签字典查询。"
   },
   {
     "id": "crawler-platform",
@@ -100,6 +167,70 @@
       "加一个新数据源只加一个爬虫，全平台立即可用",
       "不用维护爬虫运行环境、监控、扩容这些底层事情",
       "爬虫出问题有统一告警和日志，不用每个业务自己盯"
+    ],
+    "positioning": "爬虫中台是舆情数据中台的核心执行引擎，向上对接业务中台的任务需求，向下管理分布在 Docker 容器中的 Python 爬虫集群，负责任务调度、爬虫生命周期管理、监控与追溯。",
+    "description": "爬虫中台是舆情数据中台的核心执行引擎，向上对接业务中台的任务需求，向下管理分布在 Docker 容器中的 Python 爬虫集群，负责任务调度、爬虫生命周期管理、监控与追溯。",
+    "techStack": [
+      {
+        "category": "API 协议",
+        "value": "connect-go",
+        "raw": "| **API 协议** | `connect-go` | 同时支持 gRPC（二进制）和 HTTP+JSON | （同时支持 gRPC（二进制）和 HTTP+JSON）"
+      },
+      {
+        "category": "Protobuf",
+        "value": "buf + protoc-gen-go",
+        "raw": "| **Protobuf** | `buf` + `protoc-gen-go` | API 定义、代码生成 | （API 定义、代码生成）"
+      },
+      {
+        "category": "ORM",
+        "value": "ent (底层 pgx/v5)",
+        "raw": "| **ORM** | `ent` (底层 `pgx/v5`) | 类型安全查询、自动迁移 | （类型安全查询、自动迁移）"
+      },
+      {
+        "category": "ID 生成",
+        "value": "oklog/ulid",
+        "raw": "| **ID 生成** | `oklog/ulid` | 全局唯一、按时间排序 | （全局唯一、按时间排序）"
+      },
+      {
+        "category": "HTTP",
+        "value": "net/http (标准库)",
+        "raw": "| **HTTP** | `net/http` (标准库) | connect-go 底层 | （connect-go 底层）"
+      },
+      {
+        "category": "配置",
+        "value": "koanf",
+        "raw": "| **配置** | `koanf` | 显式依赖注入，YAML + env | （显式依赖注入，YAML + env）"
+      },
+      {
+        "category": "日志",
+        "value": "log/slog (标准库)",
+        "raw": "| **日志** | `log/slog` (标准库) | 结构化 JSON 日志 | （结构化 JSON 日志）"
+      },
+      {
+        "category": "链路追踪",
+        "value": "opentelemetry-go",
+        "raw": "| **链路追踪** | `opentelemetry-go` | OTLP exporter | （OTLP exporter）"
+      },
+      {
+        "category": "Metrics",
+        "value": "opentelemetry-go + Prometheus",
+        "raw": "| **Metrics** | `opentelemetry-go` + Prometheus | 请求延迟、错误率 | （请求延迟、错误率）"
+      },
+      {
+        "category": "数据库迁移",
+        "value": "golang-migrate",
+        "raw": "| **数据库迁移** | `golang-migrate` | 版本化 SQL 迁移 | （版本化 SQL 迁移）"
+      },
+      {
+        "category": "Redis",
+        "value": "go-redis/v9",
+        "raw": "| **Redis** | `go-redis/v9` | 缓存、事件流、限流 | （缓存、事件流、限流）"
+      },
+      {
+        "category": "测试",
+        "value": "testify + gomock",
+        "raw": "| **测试** | `testify` + `gomock` | 断言、Mock | （断言、Mock）"
+      }
     ]
   },
   {
@@ -117,6 +248,60 @@
       "任务失败有自动重试，状态可追溯",
       "加一个新数据源只配任务，不用改业务代码",
       "任务执行结果自动回传给业务方，不用人工跟进"
+    ],
+    "positioning": "Scheduler 是采集任务的控制面：对外提供 POST /api/v1/tasks 接口接收上游任务，内部通过适配层转换为 Job/Run 模型，经 CronEngine 定时触发后通过 Redis 队列分发给 Worker 执行，并通过 HTTP 回调向上游报告运行状态。",
+    "description": "Scheduler 是采集任务的控制面：对外提供 POST /api/v1/tasks 接口接收上游任务，内部通过适配层转换为 Job/Run 模型，经 CronEngine 定时触发后通过 Redis 队列分发给 Worker 执行，并通过 HTTP 回调向上游报告运行状态。",
+    "techStack": [
+      {
+        "category": "层次",
+        "value": "技术",
+        "raw": "| 层次 | 技术 |"
+      },
+      {
+        "category": "调度服务",
+        "value": "Go 1.25 + ent ORM",
+        "raw": "| 调度服务 | Go 1.25 + ent ORM |"
+      },
+      {
+        "category": "Worker 进程",
+        "value": "Python 3.11 + Scrapy",
+        "raw": "| Worker 进程 | Python 3.11 + Scrapy |"
+      },
+      {
+        "category": "数据库",
+        "value": "PostgreSQL 16（Job/Run 持久化）",
+        "raw": "| 数据库 | PostgreSQL 16（Job/Run 持久化） |"
+      },
+      {
+        "category": "队列",
+        "value": "Redis 7（任务分发，BLPOP 消费）",
+        "raw": "| 队列 | Redis 7（任务分发，BLPOP 消费） |"
+      },
+      {
+        "category": "消息",
+        "value": "Kafka（采集结果输出）",
+        "raw": "| 消息 | Kafka（采集结果输出） |"
+      },
+      {
+        "category": "存储",
+        "value": "MongoDB 7（采集数据）、阿里云 OSS（图片）",
+        "raw": "| 存储 | MongoDB 7（采集数据）、阿里云 OSS（图片） |"
+      },
+      {
+        "category": "通信",
+        "value": "gRPC（SM ↔ Worker）、HTTP（上下游接口）",
+        "raw": "| 通信 | gRPC（SM ↔ Worker）、HTTP（上下游接口） |"
+      },
+      {
+        "category": "定时调度",
+        "value": "CronEngine（进程内 cron，支持 time_range 多时段）",
+        "raw": "| 定时调度 | CronEngine（进程内 cron，支持 time_range 多时段） |"
+      },
+      {
+        "category": "容器化",
+        "value": "Docker Compose",
+        "raw": "| 容器化 | Docker Compose |"
+      }
     ]
   },
   {
@@ -134,6 +319,28 @@
       "任务、内容、报告、运营工具有现成的工作流",
       "直接接前面中台已经做好的能力，运营专注业务操作",
       "舆情判断的人工修正环节有现成的管理界面"
+    ],
+    "positioning": "本文是一期后端开发的执行文档，目标不是重复产品说明，而是把后端需要先落地并冻结的内容收敛成一份可执行规范，确保：",
+    "description": "本文是一期后端开发的执行文档，目标不是重复产品说明，而是把后端需要先落地并冻结的内容收敛成一份可执行规范，确保：",
+    "capabilities": [
+      "输入规范模板 input",
+      "输出格式模板 output",
+      "反馈内容模板 feedback",
+      "draft",
+      "published",
+      "archived",
+      "任务只能引用已发布 input 模板版本。",
+      "报告只能引用已发布 output 模板版本。",
+      "工作流反馈动作只能引用已发布 feedback 模板版本。",
+      "已被任务、报告、工作流实例引用的模板版本不允许删除，只能归档。",
+      "GET /api/v1/templates?template_type=input|output|feedback",
+      "POST /api/v1/templates",
+      "GET /api/v1/templates/{template_id}/versions",
+      "POST /api/v1/templates/{template_id}/versions",
+      "PUT /api/v1/template-versions/{templateversionid}",
+      "POST /api/v1/template-versions/{templateversionid}/validate",
+      "POST /api/v1/template-versions/{templateversionid}/publish",
+      "POST /api/v1/template-versions/{templateversionid}/archive"
     ]
   },
   {
@@ -151,6 +358,8 @@
       "AI 模式和工作流模式两种用法自由切换",
       "一次配置动作流程，可重复执行、可批量下发",
       "舆情判断完成后的自动处置可直接调用，不用人工盯"
-    ]
+    ],
+    "positioning": "基于 ADB 的 Android 手机自动化框架，通过视觉语言模型（VLM）实现 AI 驱动的手机操作，同时支持预定义坐标的盲操作工作流。",
+    "description": "基于 ADB 的 Android 手机自动化框架，通过视觉语言模型（VLM）实现 AI 驱动的手机操作，同时支持预定义坐标的盲操作工作流。"
   }
 ]
