@@ -1,0 +1,92 @@
+[
+  {
+    "id": "api-gateway",
+    "name_zh": "API 网关",
+    "name_en": "API Gateway",
+    "chain_stage": 7,
+    "chain_stage_label": "客户",
+    "domain": "infrastructure",
+    "domain_label": "基础设施域",
+    "in_chain_concept": null
+  },
+  {
+    "id": "auth-center",
+    "name_zh": "鉴权中心",
+    "name_en": "Auth Center",
+    "chain_stage": null,
+    "chain_stage_label": "全程伴随",
+    "domain": "infrastructure",
+    "domain_label": "基础设施域",
+    "in_chain_concept": null
+  },
+  {
+    "id": "auth-admin-console",
+    "name_zh": "鉴权管理后台",
+    "name_en": "Auth Admin Console",
+    "chain_stage": null,
+    "chain_stage_label": "全程伴随",
+    "domain": "platform",
+    "domain_label": "平台管理域",
+    "in_chain_concept": null
+  },
+  {
+    "id": "tag-sense",
+    "name_zh": "标签感知",
+    "name_en": "Tag Sense",
+    "chain_stage": 5,
+    "chain_stage_label": "标签化",
+    "domain": "data-asset",
+    "domain_label": "数据资产域",
+    "in_chain_concept": "舆情判断"
+  },
+  {
+    "id": "data-service",
+    "name_zh": "数据服务",
+    "name_en": "Data Service",
+    "chain_stage": 4,
+    "chain_stage_label": "标准化",
+    "domain": "data-asset",
+    "domain_label": "数据资产域",
+    "in_chain_concept": null
+  },
+  {
+    "id": "crawler-platform",
+    "name_zh": "爬虫中台",
+    "name_en": "Crawler Platform",
+    "chain_stage": 2,
+    "chain_stage_label": "采集",
+    "domain": "data-collection",
+    "domain_label": "数据采集域",
+    "in_chain_concept": null
+  },
+  {
+    "id": "public-opinion-scheduler",
+    "name_zh": "舆情调度",
+    "name_en": "Public Opinion Scheduler",
+    "chain_stage": 3,
+    "chain_stage_label": "调度",
+    "domain": "data-collection",
+    "domain_label": "数据采集域",
+    "in_chain_concept": null
+  },
+  {
+    "id": "opinion-service",
+    "name_zh": "舆情运营平台",
+    "name_en": "Opinion Service",
+    "chain_stage": 6,
+    "chain_stage_label": "业务应用",
+    "domain": "business-app",
+    "domain_label": "业务应用域",
+    "in_chain_concept": "舆情判断"
+  },
+  {
+    "id": "phone-control",
+    "name_zh": "手机控制",
+    "name_en": "Phone Control",
+    "chain_stage": null,
+    "chain_stage_label": "平行工具型",
+    "domain": "business-app",
+    "domain_label": "业务应用域",
+    "in_chain_concept": null
+  }
+]
