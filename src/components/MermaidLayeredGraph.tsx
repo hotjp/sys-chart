@@ -387,6 +387,40 @@ export function MermaidLayeredGraph({
         ))}
       </div>
 
+      {/* 双视角说明 callout（DESIGN.md §8.3）
+          解释为什么 API 网关在 3.1 数据流里是"出口"，在 8.1 架构里是"入口"——
+          技术上是同一道门，业务上来回都用。 */}
+      <details
+        data-arch-dual-view-callout
+        className="mt-6 max-w-[920px] rounded-node border border-amber-200 bg-amber-50/40 shadow-node overflow-hidden"
+      >
+        <summary className="cursor-pointer select-none px-4 py-3 text-sm font-medium text-amber-900 hover:bg-amber-50/80 transition-colors list-none flex items-center gap-2">
+          <span
+            aria-hidden="true"
+            className="inline-block w-4 h-4 text-amber-600"
+          >
+            ▸
+          </span>
+          为什么 API 网关在 3.1 数据流里是出口，在 8.1 架构里是入口？
+        </summary>
+        <div className="px-4 pb-4 text-sm text-slate-700 leading-relaxed space-y-2 border-t border-amber-200/60 pt-3">
+          <p>两个视角都对：</p>
+          <ul className="list-disc list-inside space-y-1.5 ml-2 marker:text-amber-500">
+            <li>
+              <span className="font-medium">技术视角（8.1）：</span>API 网关是
+              L5 入口层——所有外部请求的统一入口（包括客户查询、内部调用）。
+            </li>
+            <li>
+              <span className="font-medium">业务视角（3.1）：</span>API 网关在数据流的"客户"阶段——处理完的业务数据从这里送给客户终端，作为"出口通道"。
+            </li>
+          </ul>
+          <p className="text-slate-600">
+            一句话：技术上同一道门，业务上来回都用。CEO
+            看不同切面时看到的位置不同，是视角差异，不是设计矛盾。
+          </p>
+        </div>
+      </details>
+
       {/* 侧栏（absolute 浮右侧） */}
       <aside
         className="hidden xl:flex absolute top-0 right-0 flex-col items-stretch"
