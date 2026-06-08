@@ -1,0 +1,66 @@
+{
+  "roles": [
+    { "id": "operator", "name_zh": "舆情运营", "name_en": "Operator" },
+    { "id": "admin", "name_zh": "平台管理员", "name_en": "Platform Admin" },
+    { "id": "analyst", "name_zh": "数据分析", "name_en": "Data Analyst" },
+    { "id": "business", "name_zh": "业务方", "name_en": "Business" },
+    { "id": "developer", "name_zh": "开发者", "name_en": "Developer" }
+  ],
+  "matrix": {
+    "operator": {
+      "api-gateway": "o",
+      "auth-center": "o",
+      "data-service": "d",
+      "tag-sense": "d",
+      "opinion-service": "d",
+      "public-opinion-scheduler": "d",
+      "crawler-platform": "d",
+      "auth-admin-console": "n",
+      "phone-control": "n"
+    },
+    "admin": {
+      "api-gateway": "d",
+      "auth-center": "d",
+      "data-service": "n",
+      "tag-sense": "n",
+      "opinion-service": "n",
+      "public-opinion-scheduler": "n",
+      "crawler-platform": "n",
+      "auth-admin-console": "d",
+      "phone-control": "n"
+    },
+    "analyst": {
+      "api-gateway": "d",
+      "auth-center": "o",
+      "data-service": "d",
+      "tag-sense": "d",
+      "opinion-service": "d",
+      "public-opinion-scheduler": "n",
+      "crawler-platform": "n",
+      "auth-admin-console": "n",
+      "phone-control": "n"
+    },
+    "business": {
+      "api-gateway": "d",
+      "auth-center": "o",
+      "data-service": "d",
+      "tag-sense": "d",
+      "opinion-service": "d",
+      "public-opinion-scheduler": "d",
+      "crawler-platform": "d",
+      "auth-admin-console": "n",
+      "phone-control": "n"
+    },
+    "developer": {
+      "api-gateway": "d",
+      "auth-center": "d",
+      "data-service": "d",
+      "tag-sense": "d",
+      "opinion-service": "o",
+      "public-opinion-scheduler": "d",
+      "crawler-platform": "d",
+      "auth-admin-console": "o",
+      "phone-control": "d"
+    }
+  }
+}

@@ -2,6 +2,7 @@ import services from './data/services.json';
 import { useServiceState } from './hooks/useServiceState';
 import { DataFlowChain } from './components/DataFlowChain';
 import { FacetTabBar } from './components/FacetTabBar';
+import { RoleServiceMatrix } from './components/RoleServiceMatrix';
 import { WhyBanner } from './components/WhyBanner';
 import {
   ServiceDrillDrawer,
@@ -59,7 +60,7 @@ function App() {
       {/* 切面切换：保留 service + level（FacetTabBar 内部已接 setFacet） */}
       <FacetTabBar facet={facet} setFacet={setFacet} />
 
-      {/* 主画布：切面 1 默认渲染 DataFlowChain（7 段链路）；其他切面暂留占位卡片 */}
+      {/* 主画布：切面 1 默认渲染 DataFlowChain（7 段链路）；切面 2 渲染 RoleServiceMatrix；其他切面暂留占位卡片 */}
       {facet === 'chain' ? (
         <>
           <WhyBanner
@@ -68,31 +69,25 @@ function App() {
           />
           <DataFlowChain onSelectService={handleSelectService} />
         </>
+      ) : facet === 'roles' ? (
+        <RoleServiceMatrix onServiceSelect={handleSelectService} />
       ) : (
-        <>
-          {facet === 'roles' && (
-            <WhyBanner
-              tone="blue"
-              text="一套平台，5 类角色各取所需。舆情运营发任务、看舆情；平台管理员管账号；分析师查数据；业务方调 API；开发者接中台。角色天然隔离，权限一处配置。"
-            />
-          )}
-          <div
-            className="rounded-node border border-dashed border-slate-300 bg-white shadow-node px-6 py-10 text-center"
-            role="status"
-            aria-label={`切面 ${facet} 建设中`}
-            data-facet={facet}
-          >
-            <p className="text-svc-zh font-medium text-slate-700">
-              切面 {facet} · 建设中
-            </p>
-            <p className="text-svc-en text-slate-500 mt-2">
-              该切面的可视化将由后续任务（task_003_12 ~ task_003_15）按 Phase 3/4 节奏补齐。
-            </p>
-            <p className="text-svc-meta text-slate-400 mt-3">
-              当前仍可使用顶部 Tab 切回「数据流转」或点选服务触发 Drawer。
-            </p>
-          </div>
-        </>
+        <div
+          className="rounded-node border border-dashed border-slate-300 bg-white shadow-node px-6 py-10 text-center"
+          role="status"
+          aria-label={`切面 ${facet} 建设中`}
+          data-facet={facet}
+        >
+          <p className="text-svc-zh font-medium text-slate-700">
+            切面 {facet} · 建设中
+          </p>
+          <p className="text-svc-en text-slate-500 mt-2">
+            该切面的可视化将由后续任务（task_003_12 ~ task_003_15）按 Phase 3/4 节奏补齐。
+          </p>
+          <p className="text-svc-meta text-slate-400 mt-3">
+            当前仍可使用顶部 Tab 切回「数据流转」或点选服务触发 Drawer。
+          </p>
+        </div>
       )}
       {service && (
         <ServiceDrillDrawer
