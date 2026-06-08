@@ -28,6 +28,15 @@
  * 渐进披露 level 语义：
  *   level >= 2 → L2 展开
  *   level >= 3 → L3 展开（L2 也保持展开）
+ *
+ * 本任务（task_003_14）补下钻层级色阶与圆点视觉（DESIGN.md §4.5）：
+ *   - L1 浅色区块  bg-canvas       (#F8FAFC)
+ *   - L2 中色区块  bg-slate-200    (#E2E8F0)
+ *   - L3 深色区块  bg-slate-900    (#1E293B) + text-slate-100
+ *   - L1/L2/L3 区块头 + 入口按钮：DrillLevelDot 渲染圆点
+ *       currentLevel >= level → 实心圆（当前层级）
+ *       currentLevel <  level → 空心圆（未展开）
+ *   - L4 入口按钮不显示圆点（无 level 状态，触发新 Tab 跳文档）
  */
 
 import { Fragment } from 'react';
@@ -244,7 +253,8 @@ export function ServiceDrillDrawer({
           data-level="1"
         >
           <div className="flex items-center gap-2 mb-3">
-            <span className="inline-block h-2 w-2 rounded-full bg-slate-700" />
+            {/* L1 始终为当前层级 → 实心圆点（DESIGN.md §4.5） */}
+            <DrillLevelDot level={1} currentLevel={Math.max(1, level)} tone="dark" />
             <span className="text-sm font-semibold text-slate-700">
               L1 业务
             </span>
@@ -319,7 +329,8 @@ export function ServiceDrillDrawer({
             data-level="2"
           >
             <div className="flex items-center gap-2 mb-3">
-              <span className="inline-block h-2 w-2 rounded-full bg-slate-700" />
+              {/* L2 仅在 level >= 2 渲染区块；进入时 currentLevel >= 2 → 实心圆点 */}
+              <DrillLevelDot level={2} currentLevel={level} tone="dark" />
               <span className="text-sm font-semibold text-slate-700">
                 L2 关系
               </span>
@@ -359,7 +370,8 @@ export function ServiceDrillDrawer({
             data-level="3"
           >
             <div className="flex items-center gap-2 mb-3 font-sans">
-              <span className="inline-block h-2 w-2 rounded-full bg-slate-300" />
+              {/* L3 深色背景上用 light tone；level >= 3 时实心圆点 */}
+              <DrillLevelDot level={3} currentLevel={level} tone="light" />
               <span className="text-sm font-semibold text-slate-100">
                 L3 技术
               </span>
@@ -484,6 +496,7 @@ export function ServiceDrillDrawer({
           <div className="rounded-node border border-slate-200 bg-white p-3 flex flex-col gap-2">
             <DrillEntryButton
               level={2}
+              currentLevel={level}
               title={l2Expanded ? '收起 L2 关系' : '看它在数据流里怎么连'}
               subtitle="L2 关系 · 上下游依赖"
               active={l2Expanded}
@@ -492,6 +505,7 @@ export function ServiceDrillDrawer({
             />
             <DrillEntryButton
               level={3}
+              currentLevel={level}
               title={l3Expanded ? '收起 L3 技术' : '看技术细节'}
               subtitle="L3 技术 · 栈 / 时序 / 端口"
               active={l3Expanded}
@@ -500,6 +514,7 @@ export function ServiceDrillDrawer({
             />
             <DrillEntryButton
               level={4}
+              currentLevel={level}
               title="看原始设计文档"
               subtitle={l4Subtitle}
               active={false}
@@ -747,6 +762,8 @@ function L2RelationView({ position }: { position: ChainPosition }) {
 
 interface DrillEntryButtonProps {
   level: DrillLevel;
+  /** 当前 URL level 状态（用于 DrillLevelDot 的实/空心判定）。 */
+  currentLevel: DrillLevel;
   title: string;
   subtitle: string;
   active: boolean;
@@ -758,6 +775,7 @@ interface DrillEntryButtonProps {
 
 function DrillEntryButton({
   level,
+  currentLevel,
   title,
   subtitle,
   active,
@@ -777,6 +795,9 @@ function DrillEntryButton({
   const fallbackTitle = disabled ? `L${level} 入口（不可用）` : `展开 L${level}`;
   const htmlTitle = tooltip ?? fallbackTitle;
 
+  // L4 是文档跳转入口，没有 level 状态，按 DESIGN.md §4.5 不渲染圆点
+  const showDot = level <= 3;
+
   return (
     <button
       type="button"
@@ -786,9 +807,52 @@ function DrillEntryButton({
       className={`${baseCls} ${stateCls}`}
       aria-label={`${title}${disabled ? '（不可用）' : ''}`}
     >
-      <span className="text-sm font-medium text-slate-700">{title}</span>
-      <span className="text-svc-meta text-slate-400 mt-0.5">{subtitle}</span>
+      <span className="flex items-center gap-2">
+        {showDot && (
+          <DrillLevelDot level={level} currentLevel={currentLevel} tone="dark" />
+        )}
+        <span className="text-sm font-medium text-slate-700">{title}</span>
+      </span>
+      <span className="text-svc-meta text-slate-400 mt-0.5 pl-4">{subtitle}</span>
     </button>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────────
+// DrillLevelDot — 下钻层级圆点指示器（DESIGN.md §4.5）
+//
+// API：level=N, currentLevel=M
+//   - currentLevel >= level → 实心圆（当前层级；bg-slate-700 / bg-slate-300）
+//   - currentLevel <  level → 空心圆（未展开；border + bg-transparent）
+//
+// tone:
+//   - 'dark'  → 深色圆点（用于 L1/L2 浅色/中色背景；也用于白底入口按钮）
+//   - 'light' → 浅色圆点（用于 L3 深色背景）
+// ─────────────────────────────────────────────────────────────────
+
+interface DrillLevelDotProps {
+  level: number;
+  currentLevel: number;
+  tone?: 'dark' | 'light';
+}
+
+function DrillLevelDot({ level, currentLevel, tone = 'dark' }: DrillLevelDotProps) {
+  const isCurrent = currentLevel >= level;
+  // 静态 class 拼接：Tailwind JIT 需要完整字面量
+  const cls = isCurrent
+    ? tone === 'dark'
+      ? 'bg-slate-700'
+      : 'bg-slate-300'
+    : tone === 'dark'
+    ? 'bg-transparent border border-slate-700'
+    : 'bg-transparent border border-slate-300';
+  return (
+    <span
+      className={`inline-block h-2 w-2 rounded-full shrink-0 ${cls}`}
+      data-dot-level={level}
+      data-dot-state={isCurrent ? 'current' : 'pending'}
+      aria-hidden="true"
+    />
   );
 }
 
