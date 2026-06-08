@@ -13,6 +13,7 @@ import {
   type Scenario,
 } from './components/FutureEfficiencyCard';
 import { DomainMap } from './components/DomainMap';
+import { MermaidLayeredGraph } from './components/MermaidLayeredGraph';
 
 // 切面 3「未来提效」数据：task_004_05 落地；不存在时降级为 []
 // （防御写法：正常情况下 Vite 静态 JSON 导入会在文件缺失时编译失败，
@@ -102,6 +103,8 @@ function App() {
           />
           <DomainMap onServiceSelect={handleSelectService} />
         </>
+      ) : facet === 'arch' ? (
+        <MermaidLayeredGraph onServiceSelect={handleSelectService} />
       ) : facet === 'value' ? (
         <section
           id="facet-panel-value"
