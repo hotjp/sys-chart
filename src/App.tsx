@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import services from './data/services.json';
 import { useServiceState } from './hooks/useServiceState';
+import { useTheme } from './hooks/useTheme';
+import { ThemeToggle } from './components/ThemeToggle';
 import { DataFlowChain } from './components/DataFlowChain';
 import { FacetTabBar } from './components/FacetTabBar';
 import { RoleServiceMatrix } from './components/RoleServiceMatrix';
@@ -60,6 +62,11 @@ function App() {
     setOnboarded(isOnboarded());
   }, []);
 
+  // 暗色模式（task_006_03）：
+  // - mount 时 useTheme 内部从 localStorage 读 → 立即把 <html> class 同步好
+  // - 这里只解构出 toggle，让 Header 的 ThemeToggle 拿到同一份 state
+  const { theme, toggleTheme } = useTheme();
+
   // 点击服务节点：写入 service + level=1（Drawer 默认 L1 业务）
   // 同时透传给 DataFlowChain 作为节点点击回调
   const handleSelectService = (id: string) => {
@@ -83,18 +90,25 @@ function App() {
     <div className="min-h-full px-8 py-10">
       {/* 全局搜索：Cmd+K / Ctrl+K 唤起（task_006_04） */}
       <GlobalSearch />
-      <header className="mb-8">
-        <h1 className="text-2xl font-semibold text-slate-800">
-          sys-chart 骨架 v0
-        </h1>
-        <p className="text-svc-en text-slate-500 mt-1">
-          服务列表占位 · 共 {serviceCount} 个服务
-        </p>
-        <p className="text-svc-en text-slate-400 mt-1">
-          URL state · service=<span data-testid="url-service">{service ?? '∅'}</span>{' '}
-          · level=<span data-testid="url-level">{level}</span> · facet=
-          <span data-testid="url-facet">{facet}</span>
-        </p>
+      <header className="mb-8 flex items-start justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-semibold text-slate-800 dark:text-slate-100">
+            sys-chart 骨架 v0
+          </h1>
+          <p className="text-svc-en text-slate-500 dark:text-slate-400 mt-1">
+            服务列表占位 · 共 {serviceCount} 个服务
+          </p>
+          <p className="text-svc-en text-slate-400 dark:text-slate-500 mt-1">
+            URL state · service=<span data-testid="url-service">{service ?? '∅'}</span>{' '}
+            · level=<span data-testid="url-level">{level}</span> · facet=
+            <span data-testid="url-facet">{facet}</span>
+            <span className="ml-3" data-testid="theme-state">
+              theme=<span data-theme={theme}>{theme}</span>
+            </span>
+          </p>
+        </div>
+        {/* 暗色模式开关：Header 右上角（task_006_03） */}
+        <ThemeToggle theme={theme} onToggle={toggleTheme} />
       </header>
 
       {/* 切面切换：保留 service + level（FacetTabBar 内部已接 setFacet） */}
