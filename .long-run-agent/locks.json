@@ -1,3 +1,18 @@
 {
-  "locks": {}
+  "locks": {
+    "task_007_01": {
+      "session_id": "task_007_01_202606081650_6e4a",
+      "task_id": "task_007_01",
+      "status": "claimed",
+      "claimed_at": "2026-06-08T16:50:27.785498",
+      "last_heartbeat": "2026-06-08T16:50:30.275577",
+      "checkpoint": {
+        "note": "[task_007_01] DONE — Vite docs/ watch 插件 + chokidar 自动重跑解析器。dev server 启动后 6 秒内 services.json 自动更新 + HMR 刷新。git commit 104eca3。",
+        "completed": [],
+        "remaining": [],
+        "files_changed": [],
+        "timestamp": "2026-06-08T16:50:30.275572"
+      }
+    }
+  }
 }
