@@ -12,11 +12,18 @@
  *   - 每格附 tooltip 解释符号含义 + 该角色与该服务的接触方式
  *   - 顶部 WhyBanner：5 类角色各取所需，权限一处配置
  *   - 底部图例：●/○/— 含义
+ *   - 角色行右侧（task_004_02 落地）：「看角色完整工作流」按钮 → 跳切面 3
  *
  * 与 useServiceState 的衔接：
  *   - 列头（服务）点击 → onServiceSelect(id) → 父级 setService(id) → level=1
  *   - 角色行头不可点击（不触发 Drawer）
- *   - 组件完全受控：父级传入 services / roles / matrix / onServiceSelect
+ *   - 角色行右侧按钮点击 → 写 URL ?facet=value + 派发 popstate
+ *     → useServiceState 的 popstate 监听器收到后重读 URL，facet 切到 'value'
+ *     → 父级 App 切到切面 3「未来提效场景」
+ *   - 这种走 URL 的方式保证：
+ *     a) 符合 task_004_02「只动本文件」约束
+ *     b) URL 即真相，刷新后仍在切面 3
+ *     c) service + level 状态自动保留（setFacet 不变式）
  *
  * 数据来源：
  *   - 服务列：src/data/services.json（9 个服务的 name_zh 顺序）
@@ -46,6 +53,26 @@ interface RolesData {
 
 const serviceList = services as ServiceLite[];
 const roleData = rolesData as RolesData;
+
+/**
+ * 切到切面 3「未来提效」（DESIGN.md §2 切面 3 = value）。
+ *
+ * 为什么不直接调 setFacet：组件只动本文件约束下，没法把 setFacet 传进来。
+ * 走 URL 是与 useServiceState 沟通的"另一条路"：
+ *   1) history.replaceState 写入 ?facet=value（service + level 保留）
+ *   2) 派发 popstate 事件 → useServiceState 内的监听器触发 setState
+ *
+ * SSR / 单测场景下 window 不存在则安全 no-op。
+ */
+function switchToValueFacet(): void {
+  if (typeof window === 'undefined') return;
+  const url = new URL(window.location.href);
+  url.searchParams.set('facet', 'value');
+  // service + level 保留：只覆盖 facet 字段
+  window.history.replaceState(window.history.state, '', url.toString());
+  // 手动派发 popstate，触发 useServiceState 的监听器
+  window.dispatchEvent(new PopStateEvent('popstate'));
+}
 
 /** 矩阵符号 → 视觉 + 含义 */
 const SYMBOL_META: Record<
@@ -197,6 +224,36 @@ function MatrixLegend() {
 }
 
 // ─────────────────────────────────────────────────────────────────
+// 角色行右侧按钮：跳到切面 3「未来提效」里看该角色完整工作流
+//  设计文档：DESIGN.md §5.3「与下钻的衔接」+ task_004_02
+//  实现：self-contained 写 URL + 派发 popstate，useServiceState 接管
+// ─────────────────────────────────────────────────────────────────
+
+function RoleWorkflowButton({ role }: { role: Role }) {
+  return (
+    <button
+      type="button"
+      onClick={() => switchToValueFacet()}
+      data-role-workflow={role.id}
+      aria-label={`查看 ${role.name_zh} 的完整工作流`}
+      title={`跳到「未来提效」切面，看 ${role.name_zh} 的典型工作流`}
+      className={[
+        'flex items-center justify-center',
+        'h-12 px-3 rounded-md',
+        'text-sm font-medium leading-none whitespace-nowrap',
+        'bg-amber-50 border border-amber-200 text-amber-700',
+        'hover:bg-amber-100 hover:border-amber-300',
+        'focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-1',
+        'transition-colors',
+      ].join(' ')}
+    >
+      <span aria-hidden="true" className="mr-1">→</span>
+      <span>看角色完整工作流</span>
+    </button>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────────
 // 主组件
 // ─────────────────────────────────────────────────────────────────
 
@@ -213,16 +270,16 @@ export function RoleServiceMatrix({
         text="一套平台，5 类角色各取所需。舆情运营发任务、看舆情；平台管理员管账号；分析师查数据；业务方调 API；开发者接中台。角色天然隔离，权限一处配置。"
       />
 
-      {/* 5 行 × 9 列矩阵 */}
+      {/* 5 行 × 9 列矩阵 + 行尾按钮列 */}
       <div className="mt-6">
         <div
           role="grid"
           aria-rowcount={roleData.roles.length + 1}
-          aria-colcount={serviceList.length + 1}
+          aria-colcount={serviceList.length + 2}
           className="grid gap-2"
           style={{
-            // 1 列行头 + 9 列服务 = 10 列
-            gridTemplateColumns: `120px repeat(${serviceList.length}, minmax(0, 1fr))`,
+            // 1 列行头 + 9 列服务 + 1 列行尾按钮 = 11 列
+            gridTemplateColumns: `120px repeat(${serviceList.length}, minmax(0, 1fr)) minmax(140px, auto)`,
           }}
         >
           {/* 角格：左上空白 */}
@@ -242,7 +299,16 @@ export function RoleServiceMatrix({
             />
           ))}
 
-          {/* 行：5 个角色 × 9 格 */}
+          {/* 列尾：操作列头（DESIGN.md §5.3 角色入口） */}
+          <div
+            role="columnheader"
+            aria-hidden="true"
+            className="h-14 flex items-center justify-center px-2 rounded-md bg-slate-50 border border-dashed border-slate-200"
+          >
+            <span className="text-svc-meta text-slate-500">角色入口</span>
+          </div>
+
+          {/* 行：5 个角色 × 9 格 + 行尾按钮 */}
           {roleData.roles.map((role) => {
             const row = roleData.matrix[role.id] ?? {};
             return (
@@ -261,7 +327,7 @@ export function RoleServiceMatrix({
   );
 }
 
-// 拆出来：行头 + 9 个单元格，单层 grid row
+// 拆出来：行头 + 9 个单元格 + 行尾按钮，单层 grid row
 function RoleRowGroup({
   role,
   row,
@@ -283,6 +349,7 @@ function RoleRowGroup({
           />
         );
       })}
+      <RoleWorkflowButton role={role} />
     </>
   );
 }
