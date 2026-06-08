@@ -50,6 +50,10 @@ import {
   type ChainPositionNode,
 } from '../data/chain';
 import { ChainBreadcrumb } from './ChainBreadcrumb';
+import {
+  getCrossFacetLinks,
+  type CrossFacetLink,
+} from '../utils/crossFacet';
 
 export interface DrillService {
   id: string;
@@ -99,6 +103,12 @@ interface ServiceDrillDrawerProps {
   onChangeLevel: (level: DrillLevel) => void;
   /** 关闭 Drawer（清空 service，回到 L0）。 */
   onClose: () => void;
+  /**
+   * 切换切面（跨切面穿越链接点击时调用；task_006_01 落地）。
+   * 可选：未传时"在别的视图里看它"区块隐藏，保持向后兼容。
+   * 调用方在 useServiceState 内部只换 facet 字段、保留 service + level。
+   */
+  onChangeFacet?: (facet: FacetKey) => void;
 }
 
 const STAGE_TOTAL = 7;
@@ -147,6 +157,7 @@ export function ServiceDrillDrawer({
   facet,
   onChangeLevel,
   onClose,
+  onChangeFacet,
 }: ServiceDrillDrawerProps) {
   if (!service) return null;
 
@@ -210,6 +221,13 @@ export function ServiceDrillDrawer({
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
+  // 跨切面穿越链接（DESIGN.md §9.1）：列出 5 切面对当前 service 的可用性
+  // - 当前 facet 高亮（金色），不可点
+  // - available=true：可点，点击 → onChangeFacet(key)（useServiceState 自动保留 service+level）
+  // - available=false：置灰 + hover 提示"未涉及"
+  const crossFacetLinks: CrossFacetLink[] = getCrossFacetLinks(service);
+  const showCrossFacet = !!onChangeFacet;
+
   return (
     <aside
       className="fixed top-0 right-0 h-full w-[480px] max-w-[90vw] bg-white shadow-2xl border-l border-slate-200 z-50 flex flex-col"
@@ -243,6 +261,39 @@ export function ServiceDrillDrawer({
           ✕
         </button>
       </header>
+
+      {/* 跨切面穿越链接（DESIGN.md §9.1）：Drawer 顶部"在别的视图里看它" */}
+      {showCrossFacet && (
+        <section
+          className="px-6 py-4 border-b border-slate-200 bg-canvas shrink-0"
+          aria-label="跨切面穿越"
+          data-section="cross-facet"
+        >
+          <div className="flex items-center gap-2 mb-2.5">
+            <span
+              className="inline-block h-1.5 w-1.5 rounded-full bg-concept-gold shrink-0"
+              aria-hidden="true"
+            />
+            <span className="text-xs font-semibold text-slate-600 tracking-wide">
+              在别的视图里看它
+            </span>
+            <span className="text-svc-meta text-slate-400 ml-1">
+              · 5 切面
+            </span>
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {crossFacetLinks.map((link) => (
+              <CrossFacetChip
+                key={link.facet}
+                link={link}
+                isCurrent={link.facet === facet}
+                serviceName={service.name_zh}
+                onSelect={onChangeFacet}
+              />
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* 主体：L1 业务视图（默认）+ L2 关系视图（展开） */}
       <div className="flex-1 overflow-y-auto">
@@ -853,6 +904,92 @@ function DrillLevelDot({ level, currentLevel, tone = 'dark' }: DrillLevelDotProp
       data-dot-state={isCurrent ? 'current' : 'pending'}
       aria-hidden="true"
     />
+  );
+}
+
+// ─────────────────────────────────────────────────────────────────
+// CrossFacetChip — 跨切面穿越链接按钮（DESIGN.md §9.1）
+//
+// 三种状态（按视觉优先级）：
+//   1) 当前切面：金色高亮（border + text 用 concept-gold），不可点
+//   2) 可用：白底 + 描边，hover 变深
+//   3) 未涉及：浅灰底 + 描边，opacity 0.5，hover 提示"未涉及"
+//
+// 点击行为：调用 onSelect(facet) → 父级 setFacet → URL ?facet= 同步
+//           useServiceState 内部只换 facet，service + level 保持不变
+// ─────────────────────────────────────────────────────────────────
+
+interface CrossFacetChipProps {
+  link: CrossFacetLink;
+  isCurrent: boolean;
+  /** 当前服务名（用于 aria-label）。 */
+  serviceName: string;
+  onSelect: ((facet: FacetKey) => void) | undefined;
+}
+
+function CrossFacetChip({ link, isCurrent, serviceName, onSelect }: CrossFacetChipProps) {
+  const label = `在「${link.label}」里看它`;
+
+  // 当前切面：高亮（金色边框 + 浅金底）
+  if (isCurrent) {
+    return (
+      <span
+        aria-current="true"
+        data-cross-facet={link.facet}
+        data-cross-facet-state="current"
+        className={[
+          'inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium',
+          'border border-concept-gold bg-amber-50 text-amber-700',
+          'select-none',
+        ].join(' ')}
+        title={`当前视图：切面「${link.label}」`}
+      >
+        <span aria-hidden="true">★</span>
+        <span>{label}</span>
+      </span>
+    );
+  }
+
+  // 未涉及：置灰 + 不可点
+  if (!link.available) {
+    return (
+      <span
+        aria-disabled="true"
+        data-cross-facet={link.facet}
+        data-cross-facet-state="unavailable"
+        className={[
+          'inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs',
+          'border border-dashed border-slate-300 bg-slate-50 text-slate-400',
+          'opacity-60 cursor-not-allowed select-none',
+        ].join(' ')}
+        title={`该服务在「${link.label}」切面未涉及`}
+      >
+        <span>{label}</span>
+        <span aria-hidden="true" className="text-slate-400">· 未涉及</span>
+      </span>
+    );
+  }
+
+  // 可用：白底 + 描边，可点
+  return (
+    <button
+      type="button"
+      onClick={() => onSelect?.(link.facet)}
+      data-cross-facet={link.facet}
+      data-cross-facet-state="available"
+      aria-label={`切到「${link.label}」切面查看 ${serviceName}`}
+      title={`切到「${link.label}」切面`}
+      className={[
+        'inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium',
+        'border border-slate-300 bg-white text-slate-700',
+        'hover:border-slate-500 hover:bg-slate-50 hover:text-slate-800',
+        'focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-1',
+        'transition-colors cursor-pointer',
+      ].join(' ')}
+    >
+      <span>{label}</span>
+      <span aria-hidden="true" className="text-slate-400">→</span>
+    </button>
   );
 }
 

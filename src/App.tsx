@@ -185,6 +185,7 @@ function App() {
           level={level}
           facet={facet}
           onChangeLevel={setLevel}
+          onChangeFacet={setFacet}
           onClose={() => setService(null)}
         />
       )}
