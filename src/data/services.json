@@ -7,7 +7,14 @@
     "chain_stage_label": "客户",
     "domain": "infrastructure",
     "domain_label": "基础设施域",
-    "in_chain_concept": null
+    "in_chain_concept": null,
+    "role_in_midplatform": "系统统一出入口。所有客户端（App、Web、第三方）调用任何一个中台服务，都先经过这里。它负责把外部请求安全地转交给内部服务。接新客户端时不用动后端业务，只动这一层。",
+    "access_value": [
+      "不用每个业务服务重复做权限校验和流量控制",
+      "加新客户端只动网关一层，后端服务不用改",
+      "所有请求的访问日志、安全审计在一处集中",
+      "对外协议统一收口，客户端对接更简单"
+    ]
   },
   {
     "id": "auth-center",
@@ -17,7 +24,15 @@
     "chain_stage_label": "全程伴随",
     "domain": "infrastructure",
     "domain_label": "基础设施域",
-    "in_chain_concept": null
+    "in_chain_concept": null,
+    "role_in_midplatform": "统一身份和权限中心。整套中台共用一套账号体系，账号、角色、权限规则都在这里管。新业务接入时不用自己建用户系统，所有服务的'谁在用、能不能用'由这里统一回答。",
+    "access_value": [
+      "不用自己搭一套账号、登录、注册体系",
+      "不用在每个业务里重复做登录和权限判断",
+      "权限规则改一次，全平台所有服务立即生效",
+      "用户一次登录，所有服务通行，不用重复登录",
+      "新业务接入只需在权限中心登记一次，立即可用"
+    ]
   },
   {
     "id": "auth-admin-console",
@@ -27,7 +42,14 @@
     "chain_stage_label": "全程伴随",
     "domain": "platform",
     "domain_label": "平台管理域",
-    "in_chain_concept": null
+    "in_chain_concept": null,
+    "role_in_midplatform": "账号和权限的可视化管理界面。给平台管理员用的，开账号、配角色、查权限——不需要懂技术也能操作，是权限中心的'操作台'。",
+    "access_value": [
+      "不用自己开发账号管理界面",
+      "平台管理员可自己开账号、配角色、调权限",
+      "谁有什么权限清晰可查，权限变更全程留痕",
+      "审计和合规需要时，一处可查所有账号和操作"
+    ]
   },
   {
     "id": "tag-sense",
@@ -37,7 +59,14 @@
     "chain_stage_label": "标签化",
     "domain": "data-asset",
     "domain_label": "数据资产域",
-    "in_chain_concept": "舆情判断"
+    "in_chain_concept": "舆情判断",
+    "role_in_midplatform": "全平台标签权威源。所有的标签定义、自动打标、标签查询都在这里完成，每条内容被贴上可消费的标签。和舆情运营平台一起，构成'舆情判断'的核心环节。",
+    "access_value": [
+      "不用自建标签体系",
+      "不用维护打标逻辑",
+      "标签数据一处维护，全平台同步",
+      "新增一条标签规则即可全平台即时生效，不用改业务代码"
+    ]
   },
   {
     "id": "data-service",
@@ -47,7 +76,14 @@
     "chain_stage_label": "标准化",
     "domain": "data-asset",
     "domain_label": "数据资产域",
-    "in_chain_concept": null
+    "in_chain_concept": null,
+    "role_in_midplatform": "把爬回来的原始数据变成全平台通用的标准化数据。给业务方提供一个稳定的数据接口——用同样的方式拿到所有平台的数据，不用关心数据是哪里来的、什么格式。",
+    "access_value": [
+      "不用自己处理每种数据源的格式差异",
+      "不用每个业务单独写清洗和标准化代码",
+      "接入一个新数据源只动中台，业务侧零改动",
+      "原始数据格式出现变更，业务侧完全不受影响"
+    ]
   },
   {
     "id": "crawler-platform",
@@ -57,7 +93,14 @@
     "chain_stage_label": "采集",
     "domain": "data-collection",
     "domain_label": "数据采集域",
-    "in_chain_concept": null
+    "in_chain_concept": null,
+    "role_in_midplatform": "数据采集的执行引擎。把外部平台（微博、抖音、小红书、豆瓣）的内容统一拉回来，统一管理爬虫的运行、监控、扩容。加新数据源只需要加一个爬虫，全平台都能用。",
+    "access_value": [
+      "不用每个业务自己写爬虫",
+      "加一个新数据源只加一个爬虫，全平台立即可用",
+      "不用维护爬虫运行环境、监控、扩容这些底层事情",
+      "爬虫出问题有统一告警和日志，不用每个业务自己盯"
+    ]
   },
   {
     "id": "public-opinion-scheduler",
@@ -67,7 +110,14 @@
     "chain_stage_label": "调度",
     "domain": "data-collection",
     "domain_label": "数据采集域",
-    "in_chain_concept": null
+    "in_chain_concept": null,
+    "role_in_midplatform": "采集任务的调度中心。业务方发起任务后，这里负责定时、分发、跟踪、回调——任务跑到哪一步、是否完成、结果是什么，全程可查。",
+    "access_value": [
+      "不用自己写定时任务和任务队列",
+      "任务失败有自动重试，状态可追溯",
+      "加一个新数据源只配任务，不用改业务代码",
+      "任务执行结果自动回传给业务方，不用人工跟进"
+    ]
   },
   {
     "id": "opinion-service",
@@ -77,7 +127,14 @@
     "chain_stage_label": "业务应用",
     "domain": "business-app",
     "domain_label": "业务应用域",
-    "in_chain_concept": "舆情判断"
+    "in_chain_concept": "舆情判断",
+    "role_in_midplatform": "舆情运营平台后端。给运营人员用的工作台，处理任务配置、监测计划、内容入库、人工修正、报告导出。和标签感知一起，构成'舆情判断'的最后一步。",
+    "access_value": [
+      "不用自己开发舆情运营后台",
+      "任务、内容、报告、运营工具有现成的工作流",
+      "直接接前面中台已经做好的能力，运营专注业务操作",
+      "舆情判断的人工修正环节有现成的管理界面"
+    ]
   },
   {
     "id": "phone-control",
@@ -87,6 +144,13 @@
     "chain_stage_label": "平行工具型",
     "domain": "business-app",
     "domain_label": "业务应用域",
-    "in_chain_concept": null
+    "in_chain_concept": null,
+    "role_in_midplatform": "平行工具型服务。手机控制的执行端，在舆情判断完成后，业务方调它去做具体动作（自动回复、自动操作手机等）。它不是数据消费者，是动作执行者。",
+    "access_value": [
+      "不用自己封装手机操作指令",
+      "AI 模式和工作流模式两种用法自由切换",
+      "一次配置动作流程，可重复执行、可批量下发",
+      "舆情判断完成后的自动处置可直接调用，不用人工盯"
+    ]
   }
 ]
