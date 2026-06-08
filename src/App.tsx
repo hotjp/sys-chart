@@ -1,27 +1,9 @@
 import services from './data/services.json';
 import { useServiceState } from './hooks/useServiceState';
 import { DataFlowChain } from './components/DataFlowChain';
+import { FacetTabBar } from './components/FacetTabBar';
 
-interface Service {
-  id: string;
-  name_zh: string;
-  name_en: string;
-  chain_stage: number | null;
-  chain_stage_label: string;
-  domain: string;
-  domain_label: string;
-  in_chain_concept: string | null;
-}
-
-const serviceList = services as Service[];
-
-const domainDotClass: Record<string, string> = {
-  'infrastructure': 'bg-domain-infra',
-  'data-asset': 'bg-domain-data-asset',
-  'data-collection': 'bg-domain-data-collect',
-  'business-app': 'bg-domain-biz-app',
-  'platform': 'bg-domain-platform',
-};
+const serviceCount = (services as unknown[]).length;
 
 function App() {
   // URL 状态：?service=<id>&level=0~4&facet=chain|roles|value|domain|arch
@@ -29,6 +11,7 @@ function App() {
     useServiceState();
 
   // 点击服务节点：写入 service + level=1（Drawer 默认 L1 业务）
+  // 同时透传给 DataFlowChain 作为节点点击回调
   const handleSelectService = (id: string) => {
     setService(id);
   };
@@ -40,7 +23,7 @@ function App() {
           sys-chart 骨架 v0
         </h1>
         <p className="text-svc-en text-slate-500 mt-1">
-          服务列表占位 · 共 {serviceList.length} 个服务
+          服务列表占位 · 共 {serviceCount} 个服务
         </p>
         <p className="text-svc-en text-slate-400 mt-1">
           URL state · service=<span data-testid="url-service">{service ?? '∅'}</span>{' '}
@@ -49,82 +32,29 @@ function App() {
         </p>
       </header>
 
-      {/* 切面切换（占位）：保留 service + level */}
-      <nav className="mb-6 flex gap-2">
-        {(
-          [
-            { key: 'chain', label: '数据流转' },
-            { key: 'roles', label: '多角色' },
-            { key: 'value', label: '未来提效' },
-            { key: 'domain', label: '业务域' },
-            { key: 'arch', label: '架构总览' },
-          ] as const
-        ).map((f) => (
-          <button
-            key={f.key}
-            type="button"
-            onClick={() => setFacet(f.key)}
-            className={`px-3 py-1.5 rounded text-sm border transition-colors ${
-              facet === f.key
-                ? 'bg-slate-800 text-white border-slate-800'
-                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
-            }`}
-            aria-pressed={facet === f.key}
-          >
-            {f.label}
-          </button>
-        ))}
-      </nav>
+      {/* 切面切换：保留 service + level（FacetTabBar 内部已接 setFacet） */}
+      <FacetTabBar facet={facet} setFacet={setFacet} />
 
-      {/* 主画布：切面 1 默认渲染 DataFlowChain（7 段链路）；其他切面暂留占位列表 */}
+      {/* 主画布：切面 1 默认渲染 DataFlowChain（7 段链路）；其他切面暂留占位卡片 */}
       {facet === 'chain' ? (
-        <DataFlowChain />
+        <DataFlowChain onSelectService={handleSelectService} />
       ) : (
-        <ul className="rounded-node border border-slate-200 bg-white shadow-node divide-y divide-slate-100">
-          {serviceList.map((svc) => {
-            const isActive = svc.id === service;
-            return (
-              <li
-                key={svc.id}
-                className={`flex items-center gap-4 px-5 py-3 cursor-pointer transition-colors ${
-                  isActive ? 'bg-amber-50' : 'hover:bg-slate-50'
-                }`}
-                onClick={() => handleSelectService(svc.id)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    handleSelectService(svc.id);
-                  }
-                }}
-                aria-current={isActive ? 'true' : undefined}
-              >
-                <span
-                  className={`inline-block h-2.5 w-2.5 rounded-full shrink-0 ${
-                    domainDotClass[svc.domain] ?? 'bg-slate-300'
-                  }`}
-                  aria-hidden="true"
-                />
-                <span className="text-svc-zh font-medium text-slate-800 w-40 shrink-0">
-                  {svc.name_zh}
-                </span>
-                <span className="text-svc-en text-slate-500 w-56 shrink-0">
-                  {svc.name_en}
-                </span>
-                <span className="text-svc-en text-slate-600 w-32 shrink-0">
-                  链阶段：
-                  {svc.chain_stage !== null
-                    ? `L${svc.chain_stage} ${svc.chain_stage_label}`
-                    : svc.chain_stage_label}
-                </span>
-                <span className="text-svc-en text-slate-500">
-                  {svc.domain_label}
-                </span>
-              </li>
-            );
-          })}
-        </ul>
+        <div
+          className="rounded-node border border-dashed border-slate-300 bg-white shadow-node px-6 py-10 text-center"
+          role="status"
+          aria-label={`切面 ${facet} 建设中`}
+          data-facet={facet}
+        >
+          <p className="text-svc-zh font-medium text-slate-700">
+            切面 {facet} · 建设中
+          </p>
+          <p className="text-svc-en text-slate-500 mt-2">
+            该切面的可视化将由后续任务（task_003_12 ~ task_003_15）按 Phase 3/4 节奏补齐。
+          </p>
+          <p className="text-svc-meta text-slate-400 mt-3">
+            当前仍可使用顶部 Tab 切回「数据流转」或点选服务触发 Drawer。
+          </p>
+        </div>
       )}
       {service && (
         <aside
