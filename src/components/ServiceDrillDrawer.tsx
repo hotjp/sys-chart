@@ -14,13 +14,22 @@
  *       上方"上游 / （当前） / 下游"标签
  *       中间连线带 (dataState) 数据形态过渡文字
  *       底部"收起 L2"按钮折叠回 L1
- *   - L3 / L4 入口按钮（占位，下一 task 接）
+ *   - L3 区块（深色 bg-slate-900 text-slate-100，等宽字体 font-mono，13~14px）：
+ *       技术栈：techStack 按 类别 + 值 渲染列表
+ *       关键流程：keyFlows 数组的 steps 渲染有序列表
+ *       端口：HTTP / Metrics / Pprof 三个数字，等宽字体
+ *       底部"收起 L3"按钮折叠回 L2
+ *   - L4 入口按钮（占位，保持 disabled，下一 task 接）
  *
- * 本任务（task_003_06）交付 L1 + L2，L3 / L4 入口按钮仍占位。
+ * 本任务（task_003_07）交付 L1 + L2 + L3，L4 入口按钮仍占位。
+ *
+ * 渐进披露 level 语义：
+ *   level >= 2 → L2 展开
+ *   level >= 3 → L3 展开（L2 也保持展开）
  */
 
 import { Fragment } from 'react';
-import type { DrillLevel } from '../hooks/useServiceState';
+import type { DrillLevel, FacetKey } from '../hooks/useServiceState';
 import services from '../data/services.json';
 import {
   CHAIN,
@@ -29,6 +38,7 @@ import {
   type ChainPosition,
   type ChainPositionNode,
 } from '../data/chain';
+import { ChainBreadcrumb } from './ChainBreadcrumb';
 
 export interface DrillService {
   id: string;
@@ -41,6 +51,30 @@ export interface DrillService {
   in_chain_concept: string | null;
   role_in_midplatform: string;
   access_value: string[];
+  // L3 技术视图字段（来自 services.json，可选；DESIGN.md §10.1）
+  techStack?: TechStackItem[];
+  keyFlows?: KeyFlow[];
+  ports?: ServicePorts;
+}
+
+/** 技术栈条目（来自 src/parser/types.ts TechItem） */
+export interface TechStackItem {
+  category: string;
+  value: string;
+  raw?: string;
+}
+
+/** 关键流程（DESIGN.md §10.1 key_flows） */
+export interface KeyFlow {
+  name: string;
+  steps: string[];
+}
+
+/** 端口（DESIGN.md §10.1 ports） */
+export interface ServicePorts {
+  http?: number;
+  metrics?: number;
+  pprof?: number;
 }
 
 interface ServiceDrillDrawerProps {
@@ -48,6 +82,8 @@ interface ServiceDrillDrawerProps {
   service: DrillService | null;
   /** 当前下钻层级（保留以备 L2/L3/L4 接入）。 */
   level: DrillLevel;
+  /** 当前切面（用于面包屑第一段展示）。 */
+  facet: FacetKey;
   /** 切换下钻层级（L2/L3/L4 启用后接入）。 */
   onChangeLevel: (level: DrillLevel) => void;
   /** 关闭 Drawer（清空 service，回到 L0）。 */
@@ -73,6 +109,7 @@ function resolveNodeName(node: ChainPositionNode): string {
 export function ServiceDrillDrawer({
   service,
   level,
+  facet,
   onChangeLevel,
   onClose,
 }: ServiceDrillDrawerProps) {
@@ -85,17 +122,38 @@ export function ServiceDrillDrawer({
       }）`
     : `${service.chain_stage_label}`;
 
+  // 面包屑用：阶段段文本（chain_stage 阶段化前缀）；非链路服务走 chain_stage_label 兜底
+  const breadcrumbStageLabel = hasChainStage
+    ? `阶段${service.chain_stage} ${service.chain_stage_label}`
+    : service.chain_stage_label;
+
   // L2 关系视图数据：不在 CHAIN 中的服务返回 null
   const position: ChainPosition | null = hasChainStage
     ? getChainPosition(service.id, CHAIN)
     : null;
 
-  const l2Expanded = level === 2;
+  // 渐进披露：level >= 2 → L2 展开；level >= 3 → L3 展开（L2 也保持展开）
+  const l2Expanded = level >= 2;
+  const l3Expanded = level >= 3;
 
-  // L2 入口按钮：切换 level 2 <-> 1
+  // L2 入口按钮：在 L2/L3 → 1（收起），在 L1 → 2（展开）
   const toggleL2 = () => {
     onChangeLevel(l2Expanded ? 1 : 2);
   };
+
+  // L3 入口按钮：展开时回退到 L2（保留 L2 展开），未展开时跳到 L3
+  const toggleL3 = () => {
+    onChangeLevel(l3Expanded ? 2 : 3);
+  };
+
+  // L3 技术视图数据可用性（DESIGN.md §10.1）
+  const techStack = service.techStack ?? [];
+  const keyFlows = service.keyFlows ?? [];
+  const ports = service.ports;
+  const hasTechStack = techStack.length > 0;
+  const hasKeyFlows = keyFlows.length > 0;
+  const hasPorts = !!ports && (ports.http != null || ports.metrics != null || ports.pprof != null);
+  const hasAnyL3 = hasTechStack || hasKeyFlows || hasPorts;
 
   return (
     <aside
@@ -104,6 +162,15 @@ export function ServiceDrillDrawer({
       aria-label={`${service.name_zh} 下钻 Drawer`}
       data-service-id={service.id}
     >
+      {/* 顶部面包屑：切面 / 阶段 / 服务 / 层级（DESIGN.md §4.4 + §9.1） */}
+      <ChainBreadcrumb
+        facet={facet}
+        stageLabel={breadcrumbStageLabel}
+        serviceName={service.name_zh}
+        level={level}
+        onClose={onClose}
+      />
+
       {/* 顶部：服务名 + 关闭 */}
       <header className="flex items-start justify-between px-6 py-5 border-b border-slate-200 shrink-0">
         <div className="min-w-0 pr-4">
@@ -237,6 +304,132 @@ export function ServiceDrillDrawer({
           </section>
         )}
 
+        {/* L3 技术区块：深色背景 + 等宽字体（仅展开时渲染） */}
+        {l3Expanded && (
+          <section
+            id="l3-tech"
+            className="bg-slate-900 text-slate-100 px-6 py-5 border-t border-slate-700 font-mono text-[13px] leading-relaxed"
+            aria-label="L3 技术"
+            data-level="3"
+          >
+            <div className="flex items-center gap-2 mb-3 font-sans">
+              <span className="inline-block h-2 w-2 rounded-full bg-slate-300" />
+              <span className="text-sm font-semibold text-slate-100">
+                L3 技术
+              </span>
+              <span className="text-svc-meta text-slate-400 ml-1">
+                · 已展开
+              </span>
+            </div>
+
+            {hasAnyL3 ? (
+              <div className="space-y-4" data-testid="l3-tech">
+                {/* 技术栈：按 类别 + 值 渲染列表 */}
+                {hasTechStack && (
+                  <div data-section="tech-stack">
+                    <div className="text-slate-300 mb-2 font-semibold">
+                      技术栈：
+                    </div>
+                    <ul className="space-y-1 ml-1">
+                      {techStack.map((item, idx) => (
+                        <li
+                          key={`${item.category}-${idx}`}
+                          className="flex items-baseline gap-2"
+                        >
+                          <span className="text-slate-500 shrink-0">•</span>
+                          <span className="text-slate-400 shrink-0">
+                            {item.category}
+                          </span>
+                          <span className="text-slate-500 shrink-0">：</span>
+                          <span className="text-slate-100 break-all">
+                            {item.value || '-'}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {/* 关键流程：keyFlows 数组的 steps 渲染有序列表 */}
+                {hasKeyFlows && (
+                  <div data-section="key-flows">
+                    <div className="text-slate-300 mb-2 font-semibold">
+                      关键流程：
+                    </div>
+                    <div className="space-y-3 ml-1">
+                      {keyFlows.map((flow, fIdx) => (
+                        <div key={`${flow.name}-${fIdx}`}>
+                          <div className="text-slate-200 mb-1">
+                            {flow.name}
+                          </div>
+                          <ol className="list-decimal ml-6 space-y-0.5 text-slate-300 marker:text-slate-500">
+                            {flow.steps.map((step, sIdx) => (
+                              <li key={sIdx} className="break-words">
+                                {step}
+                              </li>
+                            ))}
+                          </ol>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* 端口：HTTP / Metrics / Pprof 三个数字 */}
+                {hasPorts && ports && (
+                  <div data-section="ports">
+                    <div className="text-slate-300 mb-2 font-semibold">
+                      端口：
+                    </div>
+                    <div className="flex flex-wrap gap-x-4 gap-y-1 ml-1">
+                      {ports.http != null && (
+                        <span data-port="http">
+                          <span className="text-slate-400">HTTP</span>
+                          <span className="text-slate-500"> </span>
+                          <span className="text-emerald-300">{ports.http}</span>
+                        </span>
+                      )}
+                      {ports.metrics != null && (
+                        <span data-port="metrics">
+                          <span className="text-slate-400">/ Metrics</span>
+                          <span className="text-slate-500"> </span>
+                          <span className="text-emerald-300">
+                            {ports.metrics}
+                          </span>
+                        </span>
+                      )}
+                      {ports.pprof != null && (
+                        <span data-port="pprof">
+                          <span className="text-slate-400">/ Pprof</span>
+                          <span className="text-slate-500"> </span>
+                          <span className="text-emerald-300">
+                            {ports.pprof}
+                          </span>
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <p className="text-slate-400 font-sans text-sm">
+                该服务暂未录入技术栈、关键流程或端口信息。
+              </p>
+            )}
+
+            <div className="mt-5 flex flex-wrap gap-2 font-sans">
+              <button
+                type="button"
+                onClick={toggleL3}
+                className="text-sm px-3 py-1.5 rounded border border-slate-500 bg-slate-800 text-slate-100 hover:bg-slate-700 transition-colors"
+                aria-label="收起 L3"
+              >
+                ▲ 收起 L3
+              </button>
+            </div>
+          </section>
+        )}
+
         {/* 底部：L2 / L3 / L4 入口按钮 */}
         <section
           className="px-6 py-5 border-t border-slate-200"
@@ -253,11 +446,11 @@ export function ServiceDrillDrawer({
             />
             <DrillEntryButton
               level={3}
-              title="看技术细节"
+              title={l3Expanded ? '收起 L3 技术' : '看技术细节'}
               subtitle="L3 技术 · 栈 / 时序 / 端口"
-              active={level === 3}
-              disabled
-              onClick={() => onChangeLevel(3)}
+              active={l3Expanded}
+              disabled={false}
+              onClick={toggleL3}
             />
             <DrillEntryButton
               level={4}
@@ -269,7 +462,7 @@ export function ServiceDrillDrawer({
             />
           </div>
           <p className="text-svc-meta text-slate-400 mt-3 text-center">
-            L3 / L4 展开中，下一波任务接入
+            L4 文档入口下一波任务接入
           </p>
         </section>
       </div>

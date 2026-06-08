@@ -90,6 +90,7 @@ function App() {
         <ServiceDrillDrawer
           service={activeService}
           level={level}
+          facet={facet}
           onChangeLevel={setLevel}
           onClose={() => setService(null)}
         />
