@@ -230,7 +230,7 @@ export function ServiceDrillDrawer({
 
   return (
     <aside
-      className="fixed top-0 right-0 h-full w-[480px] max-w-[90vw] bg-white shadow-2xl border-l border-slate-200 z-50 flex flex-col"
+      className="fixed top-0 right-0 h-full w-[480px] max-w-[90vw] bg-white dark:bg-slate-800 shadow-2xl border-l border-slate-200 dark:border-slate-700 z-50 flex flex-col"
       role="complementary"
       aria-label={`${service.name_zh} 下钻 Drawer`}
       data-service-id={service.id}
@@ -245,17 +245,17 @@ export function ServiceDrillDrawer({
       />
 
       {/* 顶部：服务名 + 关闭 */}
-      <header className="flex items-start justify-between px-6 py-5 border-b border-slate-200 shrink-0">
+      <header className="flex items-start justify-between px-6 py-5 border-b border-slate-200 dark:border-slate-700 shrink-0">
         <div className="min-w-0 pr-4">
-          <h2 className="text-lg font-semibold text-slate-800 leading-tight truncate">
+          <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-100 leading-tight truncate">
             {service.name_zh}
           </h2>
-          <p className="text-svc-en text-slate-500 mt-0.5">{service.name_en}</p>
+          <p className="text-svc-en text-slate-500 dark:text-slate-400 mt-0.5">{service.name_en}</p>
         </div>
         <button
           type="button"
           onClick={onClose}
-          className="text-slate-400 hover:text-slate-700 text-xl leading-none shrink-0"
+          className="text-slate-400 hover:text-slate-700 dark:text-slate-500 dark:hover:text-slate-200 text-xl leading-none shrink-0"
           aria-label="关闭 Drawer"
         >
           ✕
@@ -265,7 +265,7 @@ export function ServiceDrillDrawer({
       {/* 跨切面穿越链接（DESIGN.md §9.1）：Drawer 顶部"在别的视图里看它" */}
       {showCrossFacet && (
         <section
-          className="px-6 py-4 border-b border-slate-200 bg-canvas shrink-0"
+          className="px-6 py-4 border-b border-slate-200 dark:border-slate-700 bg-canvas dark:bg-slate-900/40 shrink-0"
           aria-label="跨切面穿越"
           data-section="cross-facet"
         >
@@ -274,10 +274,10 @@ export function ServiceDrillDrawer({
               className="inline-block h-1.5 w-1.5 rounded-full bg-concept-gold shrink-0"
               aria-hidden="true"
             />
-            <span className="text-xs font-semibold text-slate-600 tracking-wide">
+            <span className="text-xs font-semibold text-slate-600 dark:text-slate-300 tracking-wide">
               在别的视图里看它
             </span>
-            <span className="text-svc-meta text-slate-400 ml-1">
+            <span className="text-svc-meta text-slate-400 dark:text-slate-500 ml-1">
               · 5 切面
             </span>
           </div>
@@ -299,31 +299,31 @@ export function ServiceDrillDrawer({
       <div className="flex-1 overflow-y-auto">
         {/* L1 区块：浅色背景 */}
         <section
-          className="bg-canvas px-6 py-5"
+          className="bg-canvas dark:bg-slate-900/40 px-6 py-5"
           aria-label="L1 业务"
           data-level="1"
         >
           <div className="flex items-center gap-2 mb-3">
             {/* L1 始终为当前层级 → 实心圆点（DESIGN.md §4.5） */}
             <DrillLevelDot level={1} currentLevel={Math.max(1, level)} tone="dark" />
-            <span className="text-sm font-semibold text-slate-700">
+            <span className="text-sm font-semibold text-slate-700 dark:text-slate-200">
               L1 业务
             </span>
-            <span className="text-svc-meta text-slate-400 ml-1">
+            <span className="text-svc-meta text-slate-400 dark:text-slate-500 ml-1">
               · 默认显示
             </span>
           </div>
 
-          <div className="space-y-3 text-[15px] leading-relaxed text-slate-700">
+          <div className="space-y-3 text-[15px] leading-relaxed text-slate-700 dark:text-slate-200">
             {/* 📍 所属链路阶段 */}
             <div>
               <span aria-hidden="true" className="mr-1.5">
                 📍
               </span>
-              <span className="font-medium text-slate-800">
+              <span className="font-medium text-slate-800 dark:text-slate-100">
                 所属链路阶段：
               </span>
-              <span className="text-slate-700">{stageText}</span>
+              <span className="text-slate-700 dark:text-slate-200">{stageText}</span>
             </div>
 
             {/* 🏷️ 所属业务域 */}
@@ -331,8 +331,8 @@ export function ServiceDrillDrawer({
               <span aria-hidden="true" className="mr-1.5">
                 🏷️
               </span>
-              <span className="font-medium text-slate-800">所属业务域：</span>
-              <span className="text-slate-700">{service.domain_label}</span>
+              <span className="font-medium text-slate-800 dark:text-slate-100">所属业务域：</span>
+              <span className="text-slate-700 dark:text-slate-200">{service.domain_label}</span>
             </div>
 
             {/* 🎯 中台角色 */}
@@ -340,8 +340,8 @@ export function ServiceDrillDrawer({
               <span aria-hidden="true" className="mr-1.5">
                 🎯
               </span>
-              <span className="font-medium text-slate-800">中台角色：</span>
-              <span className="text-slate-700">
+              <span className="font-medium text-slate-800 dark:text-slate-100">中台角色：</span>
+              <span className="text-slate-700 dark:text-slate-200">
                 {service.role_in_midplatform}
               </span>
             </div>
@@ -352,18 +352,18 @@ export function ServiceDrillDrawer({
                 <span aria-hidden="true" className="mr-1.5">
                   ✨
                 </span>
-                <span className="font-medium text-slate-800">
+                <span className="font-medium text-slate-800 dark:text-slate-100">
                   接入它能省什么：
                 </span>
               </div>
               {service.access_value && service.access_value.length > 0 ? (
-                <ul className="mt-2 ml-6 space-y-1 list-disc text-slate-700">
+                <ul className="mt-2 ml-6 space-y-1 list-disc text-slate-700 dark:text-slate-200">
                   {service.access_value.map((item, idx) => (
                     <li key={idx}>{item}</li>
                   ))}
                 </ul>
               ) : (
-                <p className="mt-2 ml-6 text-slate-400 text-sm">
+                <p className="mt-2 ml-6 text-slate-400 dark:text-slate-500 text-sm">
                   （暂无整理的接入价值点）
                 </p>
               )}
@@ -375,17 +375,17 @@ export function ServiceDrillDrawer({
         {l2Expanded && (
           <section
             id="l2-relations"
-            className="bg-slate-200 px-6 py-5 border-t border-slate-300"
+            className="bg-slate-200 dark:bg-slate-700 px-6 py-5 border-t border-slate-300 dark:border-slate-600"
             aria-label="L2 关系"
             data-level="2"
           >
             <div className="flex items-center gap-2 mb-3">
               {/* L2 仅在 level >= 2 渲染区块；进入时 currentLevel >= 2 → 实心圆点 */}
               <DrillLevelDot level={2} currentLevel={level} tone="dark" />
-              <span className="text-sm font-semibold text-slate-700">
+              <span className="text-sm font-semibold text-slate-700 dark:text-slate-100">
                 L2 关系
               </span>
-              <span className="text-svc-meta text-slate-500 ml-1">
+              <span className="text-svc-meta text-slate-500 dark:text-slate-300 ml-1">
                 · 已展开
               </span>
             </div>
@@ -393,7 +393,7 @@ export function ServiceDrillDrawer({
             {position ? (
               <L2RelationView position={position} />
             ) : (
-              <p className="text-sm text-slate-600 leading-relaxed">
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 该服务不在 7 段数据流链路中（chain_stage 为空），
                 没有上下游关系可以展示。
               </p>
@@ -403,7 +403,7 @@ export function ServiceDrillDrawer({
               <button
                 type="button"
                 onClick={toggleL2}
-                className="text-sm px-3 py-1.5 rounded border border-slate-400 bg-white text-slate-700 hover:bg-slate-50 transition-colors"
+                className="text-sm px-3 py-1.5 rounded border border-slate-400 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-500 dark:bg-slate-600 dark:text-slate-100 dark:hover:bg-slate-500 transition-colors"
                 aria-label="收起 L2"
               >
                 ▲ 收起 L2
@@ -541,10 +541,10 @@ export function ServiceDrillDrawer({
 
         {/* 底部：L2 / L3 / L4 入口按钮 */}
         <section
-          className="px-6 py-5 border-t border-slate-200"
+          className="px-6 py-5 border-t border-slate-200 dark:border-slate-700"
           aria-label="下钻入口"
         >
-          <div className="rounded-node border border-slate-200 bg-white p-3 flex flex-col gap-2">
+          <div className="rounded-node border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/40 p-3 flex flex-col gap-2">
             <DrillEntryButton
               level={2}
               currentLevel={level}
@@ -599,31 +599,31 @@ function L2NodeCard({ node, isCurrent = false, roleLabel }: L2NodeCardProps) {
   return (
     <div
       className={[
-        'rounded border px-2.5 py-1.5 min-w-[88px] text-center bg-white',
+        'rounded border px-2.5 py-1.5 min-w-[88px] text-center bg-white dark:bg-slate-800',
         isCurrent
-          ? 'border-slate-700 ring-2 ring-slate-700/30'
+          ? 'border-slate-700 ring-2 ring-slate-700/30 dark:border-slate-300 dark:ring-slate-300/30'
           : isGold
-          ? 'border-concept-gold bg-concept-gold-soft'
+          ? 'border-concept-gold bg-concept-gold-soft dark:bg-amber-900/40'
           : node.isExternal
-          ? 'border-dashed border-slate-400 bg-slate-50'
-          : 'border-slate-300',
+          ? 'border-dashed border-slate-400 bg-slate-50 dark:border-slate-500 dark:bg-slate-700'
+          : 'border-slate-300 dark:border-slate-600',
       ].join(' ')}
       data-stage={node.stage}
       data-role={isCurrent ? 'current' : node.isExternal ? 'external' : 'service'}
     >
       {roleLabel && (
-        <div className="text-svc-meta text-slate-500 leading-tight">
+        <div className="text-svc-meta text-slate-500 dark:text-slate-400 leading-tight">
           {roleLabel}
         </div>
       )}
-      <div className="text-svc-zh font-semibold text-slate-800 leading-tight truncate">
+      <div className="text-svc-zh font-semibold text-slate-800 dark:text-slate-100 leading-tight truncate">
         {name}
       </div>
-      <div className="text-svc-meta text-slate-500 leading-tight mt-0.5">
+      <div className="text-svc-meta text-slate-500 dark:text-slate-400 leading-tight mt-0.5">
         阶段{node.stage} · {node.stageLabel}
       </div>
       {enName && (
-        <div className="text-[10px] text-slate-400 leading-tight mt-0.5 truncate">
+        <div className="text-[10px] text-slate-400 dark:text-slate-500 leading-tight mt-0.5 truncate">
           {enName}
         </div>
       )}
@@ -665,11 +665,11 @@ function L2NodeColumn({
 }) {
   if (nodes.length === 0) {
     return (
-      <div className="rounded border border-dashed border-slate-400 bg-slate-50 px-2.5 py-2 min-w-[88px] text-center">
-        <div className="text-svc-meta text-slate-500 leading-tight">
+      <div className="rounded border border-dashed border-slate-400 bg-slate-50 dark:border-slate-500 dark:bg-slate-700 px-2.5 py-2 min-w-[88px] text-center">
+        <div className="text-svc-meta text-slate-500 dark:text-slate-400 leading-tight">
           {columnLabel}
         </div>
-        <div className="text-svc-zh text-slate-500 leading-tight mt-1">
+        <div className="text-svc-zh text-slate-500 dark:text-slate-400 leading-tight mt-1">
           （无）
         </div>
       </div>
@@ -684,10 +684,10 @@ function L2NodeColumn({
   // 多节点：纵向堆叠
   return (
     <div
-      className="rounded border border-slate-300 bg-white px-2 py-1.5 min-w-[100px]"
+      className="rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2 py-1.5 min-w-[100px]"
       data-column-kind={nodes[0].isExternal ? 'external' : 'service'}
     >
-      <div className="text-svc-meta text-slate-500 leading-tight text-center">
+      <div className="text-svc-meta text-slate-500 dark:text-slate-400 leading-tight text-center">
         {columnLabel}
       </div>
       <div className="mt-1 flex flex-col gap-1">
@@ -697,15 +697,15 @@ function L2NodeColumn({
             className={[
               'rounded px-2 py-1 text-center',
               n.isExternal
-                ? 'border border-dashed border-slate-400 bg-slate-50'
-                : 'border border-slate-300 bg-white',
+                ? 'border border-dashed border-slate-400 bg-slate-50 dark:border-slate-500 dark:bg-slate-700'
+                : 'border border-slate-300 bg-white dark:border-slate-600 dark:bg-slate-800',
             ].join(' ')}
             data-stage={n.stage}
           >
-            <div className="text-[13px] font-medium text-slate-800 leading-tight">
+            <div className="text-[13px] font-medium text-slate-800 dark:text-slate-100 leading-tight">
               {resolveNodeName(n)}
             </div>
-            <div className="text-svc-meta text-slate-500 leading-tight mt-0.5">
+            <div className="text-svc-meta text-slate-500 dark:text-slate-400 leading-tight mt-0.5">
               阶段{n.stage} · {n.stageLabel}
             </div>
           </div>
@@ -754,7 +754,7 @@ function L2RelationView({ position }: { position: ChainPosition }) {
       : '下游';
 
   return (
-    <div className="text-sm leading-relaxed text-slate-700" data-testid="l2-relations">
+    <div className="text-sm leading-relaxed text-slate-700 dark:text-slate-200" data-testid="l2-relations">
       {/* 横向三段：上游列 → 当前卡 → 下游列 */}
       <div className="flex items-center gap-1 flex-wrap">
         <L2NodeColumn
@@ -764,13 +764,13 @@ function L2RelationView({ position }: { position: ChainPosition }) {
         {incomingDataState ? (
           <RelationArrow label={incomingDataState} />
         ) : (
-          <div className="text-svc-meta text-slate-400 px-1">（起点）</div>
+          <div className="text-svc-meta text-slate-400 dark:text-slate-500 px-1">（起点）</div>
         )}
         <L2NodeCard node={position.current} isCurrent roleLabel="（当前）" />
         {outgoingDataState ? (
           <RelationArrow label={outgoingDataState} />
         ) : (
-          <div className="text-svc-meta text-slate-400 px-1">（终点）</div>
+          <div className="text-svc-meta text-slate-400 dark:text-slate-500 px-1">（终点）</div>
         )}
         <L2NodeColumn
           nodes={position.downstream}
@@ -779,13 +779,13 @@ function L2RelationView({ position }: { position: ChainPosition }) {
       </div>
 
       {/* 底部说明：上 / 下游聚合标签 */}
-      <div className="mt-3 text-svc-meta text-slate-600 space-y-1">
+      <div className="mt-3 text-svc-meta text-slate-600 dark:text-slate-300 space-y-1">
         {position.upstream.length > 0 && (
           <div>
-            <span className="text-slate-500">上游：</span>
+            <span className="text-slate-500 dark:text-slate-400">上游：</span>
             {position.upstream.map((n, idx) => (
               <Fragment key={n.id}>
-                {idx > 0 && <span className="text-slate-400"> · </span>}
+                {idx > 0 && <span className="text-slate-400 dark:text-slate-500"> · </span>}
                 <span>
                   {resolveNodeName(n)}（阶段{n.stage} {n.stageLabel}）
                 </span>
@@ -795,10 +795,10 @@ function L2RelationView({ position }: { position: ChainPosition }) {
         )}
         {position.downstream.length > 0 && (
           <div>
-            <span className="text-slate-500">下游：</span>
+            <span className="text-slate-500 dark:text-slate-400">下游：</span>
             {position.downstream.map((n, idx) => (
               <Fragment key={n.id}>
-                {idx > 0 && <span className="text-slate-400"> · </span>}
+                {idx > 0 && <span className="text-slate-400 dark:text-slate-500"> · </span>}
                 <span>
                   {resolveNodeName(n)}（阶段{n.stage} {n.stageLabel}）
                 </span>
@@ -837,10 +837,10 @@ function DrillEntryButton({
   const baseCls =
     'flex flex-col items-start text-left px-3 py-2 rounded border transition-colors';
   const stateCls = disabled
-    ? 'border-slate-200 bg-white opacity-70 cursor-not-allowed'
+    ? 'border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800 opacity-70 cursor-not-allowed'
     : active
-    ? 'border-slate-700 bg-slate-50 cursor-pointer'
-    : 'border-slate-200 bg-white hover:border-slate-400 hover:bg-slate-50 cursor-pointer';
+    ? 'border-slate-700 bg-slate-50 dark:border-slate-300 dark:bg-slate-700 cursor-pointer'
+    : 'border-slate-200 bg-white hover:border-slate-400 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:hover:border-slate-500 dark:hover:bg-slate-700 cursor-pointer';
 
   // 自定义 tooltip 优先；缺省时按 L{n} 入口占位/展开 兜底
   const fallbackTitle = disabled ? `L${level} 入口（不可用）` : `展开 L${level}`;
@@ -862,9 +862,9 @@ function DrillEntryButton({
         {showDot && (
           <DrillLevelDot level={level} currentLevel={currentLevel} tone="dark" />
         )}
-        <span className="text-sm font-medium text-slate-700">{title}</span>
+        <span className="text-sm font-medium text-slate-700 dark:text-slate-200">{title}</span>
       </span>
-      <span className="text-svc-meta text-slate-400 mt-0.5 pl-4">{subtitle}</span>
+      <span className="text-svc-meta text-slate-400 dark:text-slate-500 mt-0.5 pl-4">{subtitle}</span>
     </button>
   );
 }
@@ -940,6 +940,7 @@ function CrossFacetChip({ link, isCurrent, serviceName, onSelect }: CrossFacetCh
         className={[
           'inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium',
           'border border-concept-gold bg-amber-50 text-amber-700',
+          'dark:bg-amber-900/40 dark:text-amber-200',
           'select-none',
         ].join(' ')}
         title={`当前视图：切面「${link.label}」`}
@@ -960,12 +961,13 @@ function CrossFacetChip({ link, isCurrent, serviceName, onSelect }: CrossFacetCh
         className={[
           'inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs',
           'border border-dashed border-slate-300 bg-slate-50 text-slate-400',
+          'dark:border-slate-600 dark:bg-slate-800 dark:text-slate-500',
           'opacity-60 cursor-not-allowed select-none',
         ].join(' ')}
         title={`该服务在「${link.label}」切面未涉及`}
       >
         <span>{label}</span>
-        <span aria-hidden="true" className="text-slate-400">· 未涉及</span>
+        <span aria-hidden="true" className="text-slate-400 dark:text-slate-500">· 未涉及</span>
       </span>
     );
   }
@@ -982,13 +984,16 @@ function CrossFacetChip({ link, isCurrent, serviceName, onSelect }: CrossFacetCh
       className={[
         'inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium',
         'border border-slate-300 bg-white text-slate-700',
+        'dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200',
         'hover:border-slate-500 hover:bg-slate-50 hover:text-slate-800',
+        'dark:hover:border-slate-400 dark:hover:bg-slate-700 dark:hover:text-slate-100',
         'focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-1',
+        'dark:focus-visible:ring-offset-slate-900',
         'transition-colors cursor-pointer',
       ].join(' ')}
     >
       <span>{label}</span>
-      <span aria-hidden="true" className="text-slate-400">→</span>
+      <span aria-hidden="true" className="text-slate-400 dark:text-slate-500">→</span>
     </button>
   );
 }
