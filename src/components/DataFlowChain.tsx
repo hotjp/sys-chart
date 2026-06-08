@@ -45,11 +45,11 @@ const serviceById = new Map(serviceList.map((s) => [s.id, s]));
 
 function ExternalSourceCard({ sources }: { sources: string[] }) {
   return (
-    <div className="rounded-node border border-dashed border-slate-300 bg-slate-100 shadow-node px-3 py-2.5 w-full">
-      <div className="text-svc-zh font-medium text-slate-600 leading-tight">
+    <div className="rounded-node border border-dashed border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 shadow-node px-3 py-2.5 w-full">
+      <div className="text-svc-zh font-medium text-slate-600 dark:text-slate-200 leading-tight">
         外部数据源
       </div>
-      <div className="text-svc-en text-slate-400 leading-tight mt-0.5">
+      <div className="text-svc-en text-slate-400 dark:text-slate-400 leading-tight mt-0.5">
         External Platforms
       </div>
       <div className="text-svc-meta text-slate-500 leading-tight mt-1.5 space-y-0.5">
@@ -100,14 +100,14 @@ function CustomerExitArrow() {
 
 function CustomerTerminalCard() {
   return (
-    <div className="rounded-node border border-slate-400 bg-slate-200 shadow-node px-3 py-2.5 w-full">
-      <div className="text-svc-zh font-semibold text-slate-700 leading-tight">
+    <div className="rounded-node border border-slate-400 dark:border-slate-500 bg-slate-200 dark:bg-slate-700 shadow-node px-3 py-2.5 w-full">
+      <div className="text-svc-zh font-semibold text-slate-700 dark:text-slate-100 leading-tight">
         客户终端
       </div>
-      <div className="text-svc-en text-slate-500 leading-tight mt-0.5">
+      <div className="text-svc-en text-slate-500 dark:text-slate-300 leading-tight mt-0.5">
         Customer
       </div>
-      <div className="text-svc-meta text-slate-600 leading-tight mt-1.5">
+      <div className="text-svc-meta text-slate-600 dark:text-slate-400 leading-tight mt-1.5">
         App · Web · 第三方
       </div>
     </div>
@@ -118,7 +118,7 @@ function CustomerTerminalCard() {
 function CustomerTerminalBlock() {
   return (
     <div
-      className="rounded-node border-[1.5px] border-dashed border-slate-300 bg-slate-50/60 px-2.5 py-2 w-full"
+      className="rounded-node border-[1.5px] border-dashed border-slate-300 dark:border-slate-600 bg-slate-50/60 dark:bg-slate-900/40 px-2.5 py-2 w-full"
       data-role="customer-exit-frame"
       aria-label="客户终点 出口外"
     >
@@ -165,10 +165,9 @@ function GoldConceptConnector() {
       aria-label={`${GOLD_CONCEPT_NAME} 业务概念连线`}
     >
       <div
-        className="flex items-center gap-1 rounded-full border-[1.5px] px-2.5 py-1 shadow-node transition-colors"
+        className="flex items-center gap-1 rounded-full border-[1.5px] bg-amber-100 dark:bg-amber-900/40 px-2.5 py-1 shadow-node transition-colors"
         style={{
           borderColor: GOLD_CONCEPT_COLORS.gold,
-          backgroundColor: GOLD_CONCEPT_COLORS.softBg,
         }}
       >
         <span
