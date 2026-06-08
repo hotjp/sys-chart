@@ -2,8 +2,26 @@ import services from './data/services.json';
 import { useServiceState } from './hooks/useServiceState';
 import { DataFlowChain } from './components/DataFlowChain';
 import { FacetTabBar } from './components/FacetTabBar';
+import {
+  ServiceDrillDrawer,
+  type DrillService,
+} from './components/ServiceDrillDrawer';
 
-const serviceCount = (services as unknown[]).length;
+interface Service {
+  id: string;
+  name_zh: string;
+  name_en: string;
+  chain_stage: number | null;
+  chain_stage_label: string;
+  domain: string;
+  domain_label: string;
+  in_chain_concept: string | null;
+  role_in_midplatform: string;
+  access_value: string[];
+}
+
+const serviceList = services as Service[];
+const serviceCount = serviceList.length;
 
 function App() {
   // URL 状态：?service=<id>&level=0~4&facet=chain|roles|value|domain|arch
@@ -15,6 +33,11 @@ function App() {
   const handleSelectService = (id: string) => {
     setService(id);
   };
+
+  // 当前选中的服务（完整对象，传给 Drawer；为 null 时 Drawer 隐藏）
+  const activeService: DrillService | null = service
+    ? serviceList.find((s) => s.id === service) ?? null
+    : null;
 
   return (
     <div className="min-h-full px-8 py-10">
@@ -57,50 +80,12 @@ function App() {
         </div>
       )}
       {service && (
-        <aside
-          className="fixed top-0 right-0 h-full w-96 bg-white shadow-2xl border-l border-slate-200 p-6 z-50"
-          role="complementary"
-          aria-label={`${service} 下钻 Drawer`}
-        >
-          <div className="flex items-start justify-between mb-4">
-            <div>
-              <p className="text-svc-en text-slate-400">当前服务</p>
-              <h2 className="text-lg font-semibold text-slate-800">{service}</h2>
-              <p className="text-svc-en text-slate-500 mt-1">
-                切面 {facet} · L{level}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setService(null)}
-              className="text-slate-400 hover:text-slate-700"
-              aria-label="关闭 Drawer"
-            >
-              ✕
-            </button>
-          </div>
-
-          <div className="space-y-2">
-            <p className="text-sm text-slate-600">下钻层级（写入 URL level=）</p>
-            <div className="flex gap-2">
-              {[0, 1, 2, 3, 4].map((lvl) => (
-                <button
-                  key={lvl}
-                  type="button"
-                  onClick={() => setLevel(lvl as 0 | 1 | 2 | 3 | 4)}
-                  className={`px-3 py-1 rounded text-sm border ${
-                    level === lvl
-                      ? 'bg-slate-800 text-white border-slate-800'
-                      : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
-                  }`}
-                  aria-pressed={level === lvl}
-                >
-                  L{lvl}
-                </button>
-              ))}
-            </div>
-          </div>
-        </aside>
+        <ServiceDrillDrawer
+          service={activeService}
+          level={level}
+          onChangeLevel={setLevel}
+          onClose={() => setService(null)}
+        />
       )}
     </div>
   );
