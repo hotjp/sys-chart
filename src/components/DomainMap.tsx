@@ -65,7 +65,7 @@ function DomainBlock({
 }) {
   return (
     <div
-      className="flex-1 min-w-[180px] rounded-node overflow-hidden border border-slate-200 shadow-node bg-white"
+      className="flex-1 min-w-[180px] rounded-node overflow-hidden border border-slate-200 dark:border-slate-700 shadow-node bg-white dark:bg-slate-800"
       data-domain={domain.id}
       aria-label={`${domain.label} · ${domain.tagline}`}
     >
@@ -93,7 +93,7 @@ function DomainBlock({
       {/* 服务 bullet 列表 */}
       <ul className="px-4 py-3 space-y-1.5" data-domain-services={domain.id}>
         {servicesInBlock.length === 0 ? (
-          <li className="text-svc-meta text-slate-400">（暂无服务）</li>
+          <li className="text-svc-meta text-slate-400 dark:text-slate-500">（暂无服务）</li>
         ) : (
           servicesInBlock.map((svc) => {
             const isHighlighted = highlightedId === svc.id;
@@ -110,11 +110,13 @@ function DomainBlock({
                     'flex items-baseline gap-2',
                     'rounded-md px-2 py-1.5',
                     'hover:bg-slate-50',
+                    'dark:hover:bg-slate-700',
                     'focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-1',
+                    'dark:focus-visible:ring-offset-slate-900',
                     'transition-colors',
                     // 跨切面高亮（task_006_02）：金边外环 + 浅金底标识当前选中服务
                     isHighlighted
-                      ? 'ring-2 ring-concept-gold ring-offset-2 ring-offset-canvas bg-amber-50/60'
+                      ? 'ring-2 ring-concept-gold ring-offset-2 ring-offset-canvas bg-amber-50/60 dark:bg-amber-900/40'
                       : '',
                   ].join(' ')}
                 >
@@ -122,16 +124,16 @@ function DomainBlock({
                     className={
                       isHighlighted
                         ? 'text-concept-gold leading-none select-none'
-                        : 'text-slate-400 leading-none select-none'
+                        : 'text-slate-400 dark:text-slate-500 leading-none select-none'
                     }
                     aria-hidden="true"
                   >
                     {isHighlighted ? '★' : '•'}
                   </span>
-                  <span className="text-sm font-medium text-slate-800 leading-tight">
+                  <span className="text-sm font-medium text-slate-800 dark:text-slate-100 leading-tight">
                     {svc.name_zh}
                   </span>
-                  <span className="text-svc-meta text-slate-400 leading-tight">
+                  <span className="text-svc-meta text-slate-400 dark:text-slate-500 leading-tight">
                     {svc.name_en}
                   </span>
                 </button>
