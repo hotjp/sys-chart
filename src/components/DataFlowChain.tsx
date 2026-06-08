@@ -1,0 +1,251 @@
+/**
+ * DataFlowChain — 切面 1「数据流转」7 段链路视图
+ *
+ * 与 DESIGN.md §3.1 / §3.2 / §12.3 一致：
+ *   - 横排 7 列，每列顶部为阶段编号 [1]~[7] + 阶段名
+ *   - 中部为承载服务卡片（或外部数据源卡片 / 客户终端方块）
+ *   - 底部为该阶段数据形态
+ *   - 阶段 1 灰底虚线（外部，非中台服务）
+ *   - 阶段 5 + 6 双金框（"舆情判断"业务概念，金 #D4AF37 / 浅金 #FEF3C7）
+ *   - 阶段 7 客户终点 = API 网关（出口）+ 客户终端方块
+ *   - 段间以 SVG 箭头连接
+ *
+ * 服务卡片字号：中文名 16 / 英文名 12 / 阶段 10 / 业务域 10
+ *
+ * 注：完整 `ServiceCard` 由 task_003_15 提供；此处内联一个简化版
+ *     (`ServiceCardInline`) 仅承担本切面所需的展示职责。
+ */
+
+import { Fragment } from 'react';
+import services from '../data/services.json';
+import { CHAIN, EXTERNAL_SOURCE_LABELS, type ChainStage } from '../data/chain';
+
+interface Service {
+  id: string;
+  name_zh: string;
+  name_en: string;
+  chain_stage: number | null;
+  chain_stage_label: string;
+  domain: string;
+  domain_label: string;
+  in_chain_concept: string | null;
+}
+
+const serviceList = services as Service[];
+const serviceById = new Map(serviceList.map((s) => [s.id, s]));
+
+/** 业务域 → 边框色（与 tailwind.config.js 的 domain.* 对应） */
+const domainBorderClass: Record<string, string> = {
+  infrastructure: 'border-domain-infra',
+  'data-asset': 'border-domain-data-asset',
+  'data-collection': 'border-domain-data-collect',
+  'business-app': 'border-domain-biz-app',
+  platform: 'border-domain-platform',
+};
+
+// ─────────────────────────────────────────────────────────────────
+// 服务卡片（内联简化版；task_003_15 后切到独立 <ServiceCard/>）
+// ─────────────────────────────────────────────────────────────────
+
+function ServiceCardInline({
+  service,
+  isGold,
+}: {
+  service: Service;
+  isGold: boolean;
+}) {
+  const containerCls = isGold
+    ? 'border-[1.5px] border-concept-gold bg-concept-gold-soft'
+    : `border-[1.5px] ${domainBorderClass[service.domain] ?? 'border-slate-300'} bg-white`;
+
+  return (
+    <div
+      className={`rounded-node ${containerCls} shadow-node px-3 py-2.5 w-full`}
+      data-service-id={service.id}
+    >
+      <div
+        className={`text-svc-zh leading-tight ${
+          isGold ? 'font-semibold text-slate-900' : 'font-medium text-slate-800'
+        }`}
+      >
+        {service.name_zh}
+      </div>
+      <div className="text-svc-en text-slate-500 leading-tight mt-0.5">
+        {service.name_en}
+      </div>
+      <div className="text-svc-meta text-slate-500 leading-tight mt-1.5">
+        阶段{service.chain_stage ?? '—'} {service.chain_stage_label}
+        {isGold && (
+          <span className="text-concept-gold font-medium ml-1">★ 金框</span>
+        )}
+      </div>
+      <div className="text-svc-meta text-slate-400 leading-tight mt-0.5">
+        · {service.domain_label}
+      </div>
+    </div>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────────
+// 外部数据源卡片（阶段 1）
+// ─────────────────────────────────────────────────────────────────
+
+function ExternalSourceCard({ sources }: { sources: string[] }) {
+  return (
+    <div className="rounded-node border border-dashed border-slate-300 bg-slate-100 shadow-node px-3 py-2.5 w-full">
+      <div className="text-svc-zh font-medium text-slate-600 leading-tight">
+        外部数据源
+      </div>
+      <div className="text-svc-en text-slate-400 leading-tight mt-0.5">
+        External Platforms
+      </div>
+      <div className="text-svc-meta text-slate-500 leading-tight mt-1.5 space-y-0.5">
+        {sources.map((src) => (
+          <div key={src}>· {EXTERNAL_SOURCE_LABELS[src] ?? src}</div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────────
+// 客户终端方块（阶段 7 附加方块）
+// ─────────────────────────────────────────────────────────────────
+
+function CustomerTerminalCard() {
+  return (
+    <div className="rounded-node border border-slate-400 bg-slate-200 shadow-node px-3 py-2.5 w-full">
+      <div className="text-svc-zh font-semibold text-slate-700 leading-tight">
+        客户终端
+      </div>
+      <div className="text-svc-en text-slate-500 leading-tight mt-0.5">
+        Customer
+      </div>
+      <div className="text-svc-meta text-slate-600 leading-tight mt-1.5">
+        App · Web · 第三方
+      </div>
+    </div>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────────
+// 段间箭头
+// ─────────────────────────────────────────────────────────────────
+
+function StageArrow() {
+  return (
+    <div
+      className="flex items-center justify-center px-0.5 self-center shrink-0"
+      aria-hidden="true"
+    >
+      <svg width="26" height="14" viewBox="0 0 26 14" fill="none">
+        <path
+          d="M1 7 H20 M15 2 L21 7 L15 12"
+          stroke="#94A3B8"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </div>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────────
+// 单列（一个阶段）
+// ─────────────────────────────────────────────────────────────────
+
+function StageColumn({ stage }: { stage: ChainStage }) {
+  const stageNumCls = stage.isGoldConcept
+    ? 'text-concept-gold'
+    : stage.isExternal
+    ? 'text-slate-400'
+    : 'text-slate-500';
+
+  const labelCls = stage.isGoldConcept
+    ? 'text-slate-900 font-semibold'
+    : 'text-slate-700 font-medium';
+
+  const dataStateCls = stage.isGoldConcept
+    ? 'text-concept-gold font-medium'
+    : stage.isExternal
+    ? 'text-slate-400'
+    : 'text-slate-600';
+
+  return (
+    <div className="flex flex-col items-stretch min-w-[140px] flex-1">
+      {/* 顶部：阶段编号 + 阶段名 */}
+      <div className="text-center pb-3">
+        <div className={`text-xs font-mono ${stageNumCls}`}>[{stage.stage}]</div>
+        <div className={`text-sm mt-0.5 ${labelCls}`}>{stage.label}</div>
+      </div>
+
+      {/* 中部：承载方块（外部数据源 / 服务卡片们 / 客户终端） */}
+      <div className="flex-1">
+        {stage.isExternal && stage.externalSources ? (
+          <ExternalSourceCard sources={stage.externalSources} />
+        ) : (
+          <div className="flex flex-col gap-2">
+            {stage.services.map((id) => {
+              const svc = serviceById.get(id);
+              if (!svc) return null;
+              return (
+                <ServiceCardInline
+                  key={id}
+                  service={svc}
+                  isGold={!!stage.isGoldConcept}
+                />
+              );
+            })}
+            {stage.isCustomer && <CustomerTerminalCard />}
+          </div>
+        )}
+      </div>
+
+      {/* 底部：数据形态 */}
+      <div className="text-center pt-3 mt-1 border-t border-dashed border-slate-200">
+        <div className="text-svc-meta text-slate-400 leading-tight">数据形态</div>
+        <div className={`text-svc-en leading-tight mt-0.5 ${dataStateCls}`}>
+          {stage.dataState}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────────
+// 主组件
+// ─────────────────────────────────────────────────────────────────
+
+export function DataFlowChain() {
+  return (
+    <section className="w-full" aria-label="数据流转 7 段链路">
+      {/* 顶部 Banner（DESIGN.md §3.3） */}
+      <div className="mb-6 rounded-node bg-white border border-slate-200 px-5 py-4 shadow-node">
+        <div className="text-base font-semibold text-slate-800">
+          整个中台就干一件事：让数据从中游走到下游时，变得越来越值钱。
+        </div>
+        <p className="text-sm text-slate-500 mt-1.5 leading-relaxed">
+          原始 → 采集 → 调度 → 标准化 → 标签化 → 业务应用 → 客户，
+          每走一步就多一份价值。
+          <span className="text-concept-gold font-medium">
+            「舆情判断」= 阶段 5（标签化）+ 阶段 6（业务应用）两个金框环节
+          </span>
+          ，CEO 一眼可见。
+        </p>
+      </div>
+
+      {/* 7 段横排 */}
+      <div className="flex flex-row items-stretch gap-2 overflow-x-auto pb-4">
+        {CHAIN.map((stage, idx) => (
+          <Fragment key={stage.stage}>
+            <StageColumn stage={stage} />
+            {idx < CHAIN.length - 1 && <StageArrow />}
+          </Fragment>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export default DataFlowChain;
