@@ -66,17 +66,17 @@ export function ChainBreadcrumb({
 
   return (
     <nav
-      className="bg-slate-100 border-b border-slate-200 px-6 py-1.5 shrink-0"
+      className="bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 px-6 py-1.5 shrink-0"
       aria-label="当前位置面包屑"
       data-testid="chain-breadcrumb"
     >
-      <ol className="flex flex-wrap items-center gap-x-1 gap-y-0.5 text-[11px] text-slate-500">
+      <ol className="flex flex-wrap items-center gap-x-1 gap-y-0.5 text-[11px] text-slate-500 dark:text-slate-400">
         {segments.map((seg, idx) => {
           const isCurrent = idx === lastIdx;
           return (
             <li key={idx} className="flex items-center gap-x-1">
               {idx > 0 && (
-                <span aria-hidden="true" className="text-slate-300 select-none">
+                <span aria-hidden="true" className="text-slate-300 dark:text-slate-600 select-none">
                   /
                 </span>
               )}
@@ -87,8 +87,8 @@ export function ChainBreadcrumb({
                 className={[
                   'rounded px-1 py-0.5 transition-colors leading-tight',
                   isCurrent
-                    ? 'text-[#D4AF37] font-semibold bg-amber-50/60'
-                    : 'text-slate-500 hover:text-slate-800 hover:bg-slate-200/60',
+                    ? 'text-[#D4AF37] font-semibold bg-amber-50/60 dark:bg-amber-900/40'
+                    : 'text-slate-500 hover:text-slate-800 hover:bg-slate-200/60 dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-slate-700',
                   !onClose ? 'cursor-default' : 'cursor-pointer',
                 ].join(' ')}
                 aria-current={isCurrent ? 'page' : undefined}
