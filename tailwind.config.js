@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: 'class', // 配合 useTheme hook 切换 <html class="dark">
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
