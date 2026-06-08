@@ -154,13 +154,13 @@ export function OnboardingCard({ setFacet, onDismiss }: OnboardingCardProps) {
       className={[
         'fixed right-6 bottom-6 z-40',
         'w-[280px]',
-        'rounded-node border border-slate-200 bg-white shadow-node',
+        'rounded-node border border-slate-200 bg-white dark:bg-slate-800 dark:border-slate-700 shadow-node',
         'px-4 py-4',
       ].join(' ')}
     >
       {/* 标题 + 关闭 X */}
       <header className="flex items-start justify-between gap-2">
-        <h2 className="text-base font-semibold text-slate-800 leading-snug">
+        <h2 className="text-base font-semibold text-slate-800 dark:text-slate-100 leading-snug">
           CEO 4 步走
         </h2>
         <button
@@ -172,6 +172,7 @@ export function OnboardingCard({ setFacet, onDismiss }: OnboardingCardProps) {
             'shrink-0 -mt-1 -mr-1',
             'w-6 h-6 inline-flex items-center justify-center',
             'rounded text-slate-400 hover:text-slate-700 hover:bg-slate-100',
+            'dark:text-slate-500 dark:hover:text-slate-200 dark:hover:bg-slate-700',
             'text-base leading-none',
             'focus:outline-none focus:ring-2 focus:ring-concept-gold',
           ].join(' ')}
@@ -180,7 +181,7 @@ export function OnboardingCard({ setFacet, onDismiss }: OnboardingCardProps) {
         </button>
       </header>
 
-      <p className="text-svc-en text-slate-500 mt-1">
+      <p className="text-svc-en text-slate-500 dark:text-slate-400 mt-1">
         从你最熟悉的业务链开始，一步步看到组织与技术
       </p>
 
@@ -209,10 +210,10 @@ export function OnboardingCard({ setFacet, onDismiss }: OnboardingCardProps) {
               {step.ordinal}
             </span>
             <div className="min-w-0">
-              <p className="text-sm font-medium text-slate-800 leading-snug">
+              <p className="text-sm font-medium text-slate-800 dark:text-slate-100 leading-snug">
                 {step.name}
               </p>
-              <p className="text-svc-meta text-slate-500 leading-snug">
+              <p className="text-svc-meta text-slate-500 dark:text-slate-400 leading-snug">
                 {step.caption}
               </p>
             </div>
@@ -251,9 +252,11 @@ export function OnboardingCard({ setFacet, onDismiss }: OnboardingCardProps) {
             'inline-flex items-center justify-center',
             'px-3 py-1.5 rounded-node',
             'border border-slate-300 bg-white text-slate-600 text-sm',
+            'dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200',
             'hover:bg-slate-50 active:bg-slate-100',
+            'dark:hover:bg-slate-600 dark:active:bg-slate-500',
             'disabled:opacity-50 disabled:cursor-not-allowed',
-            'focus:outline-none focus:ring-2 focus:ring-slate-300',
+            'focus:outline-none focus:ring-2 focus:ring-slate-300 dark:focus:ring-slate-500',
           ].join(' ')}
         >
           跳过
