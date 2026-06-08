@@ -14,11 +14,12 @@
  *
  * 三种状态：
  *   - 默认：根据 `service.domain` 走对应业务域边框色（白底）
- *   - isGold=true：舆情判断金框版（ring-2 ring-concept-gold + 浅金底 + ★ 标识）
+ *   - isGold=true：舆情判断金框版（border-concept-gold + 浅金底 + ★ 标识）
  *   - isCustomer=true：客户终点（灰底）
+ *   - isHighlighted=true：跨切面选中态（外环 ring-2 ring-concept-gold）—— task_006_02
  *
  * 外部可控制点：
- *   - isGold / isCustomer 由父级（链路图、域图等）按业务规则传入
+ *   - isGold / isCustomer / isHighlighted 由父级（链路图、域图等）按业务规则传入
  *   - onClick 由父级注入（默认空函数，组件本身不维护选中态）
  */
 
@@ -46,6 +47,12 @@ interface ServiceCardProps {
   isGold?: boolean;
   /** 是否为客户终点（如 API 网关作为出口通道时） */
   isCustomer?: boolean;
+  /**
+   * 是否被跨切面高亮（task_006_02 / DESIGN.md §9.1）。
+   * 启用后外环加 `ring-2 ring-concept-gold ring-offset-2 ring-offset-white`，
+   * 与 in_chain_concept 的"金框业务概念"叠加时仍可辨识（外环 + 内边）。
+   */
+  isHighlighted?: boolean;
   /** L0 悬停 tooltip 文案（DESIGN.md §4.2，原生 HTML title） */
   title?: string;
   /** 点击节点（父级通常用来开 Drawer / 高亮联动） */
@@ -79,6 +86,7 @@ export function ServiceCard({
   service,
   isGold: isGoldProp,
   isCustomer = false,
+  isHighlighted = false,
   title,
   onClick,
 }: ServiceCardProps) {
@@ -88,29 +96,35 @@ export function ServiceCard({
   // 优先级：金框 > 客户终点（灰底）> 业务域边框（白底）
   let containerCls: string;
   if (isGold) {
-    containerCls = 'border-[1.5px] border-concept-gold bg-concept-gold-soft';
+    containerCls = 'border-[1.5px] border-concept-gold bg-concept-gold-soft dark:bg-amber-900/40';
   } else if (isCustomer) {
-    containerCls = 'border-[1.5px] border-slate-400 bg-slate-200';
+    containerCls = 'border-[1.5px] border-slate-400 bg-slate-200 dark:bg-slate-700 dark:border-slate-500';
   } else {
     containerCls = `border-[1.5px] ${
-      domainBorderClass[service.domain] ?? 'border-slate-300'
-    } bg-white`;
+      domainBorderClass[service.domain] ?? 'border-slate-300 dark:border-slate-600'
+    } bg-white dark:bg-slate-800`;
   }
+
+  // ─── 跨切面高亮（task_006_02）────────────────────────────
+  // 金边外环叠加在最外层；与金框业务概念可共存（金框 = 内边 + 底色，外环 = 视觉锚点）
+  const highlightCls = isHighlighted
+    ? 'ring-2 ring-concept-gold ring-offset-2 ring-offset-canvas'
+    : '';
 
   // ─── 中文名：金框版加粗（更显眼）────────────────────────────
   const zhCls = isGold
-    ? 'text-svc-zh font-semibold text-slate-900'
+    ? 'text-svc-zh font-semibold text-slate-900 dark:text-slate-100'
     : isCustomer
-    ? 'text-svc-zh font-semibold text-slate-700'
-    : 'text-svc-zh font-medium text-slate-800';
+    ? 'text-svc-zh font-semibold text-slate-700 dark:text-slate-200'
+    : 'text-svc-zh font-medium text-slate-800 dark:text-slate-100';
 
   // ─── 链阶段行：默认走 slate-500；金框版把"金框"标识用金色提到尾部 ─
   const stageCls = isGold
-    ? 'text-svc-meta text-slate-500'
-    : 'text-svc-meta text-slate-500';
+    ? 'text-svc-meta text-slate-500 dark:text-slate-400'
+    : 'text-svc-meta text-slate-500 dark:text-slate-400';
 
   // ─── 业务域行：最小灰，永远是 slate-400 ─────────────────────
-  const domainCls = 'text-svc-meta text-slate-400';
+  const domainCls = 'text-svc-meta text-slate-400 dark:text-slate-500';
 
   const handleClick = () => onClick?.(service.id);
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
@@ -122,13 +136,14 @@ export function ServiceCard({
 
   return (
     <div
-      className={`rounded-node ${containerCls} shadow-node px-3 py-2.5 w-full ${
+      className={`rounded-node ${containerCls} ${highlightCls} shadow-node px-3 py-2.5 w-full ${
         onClick ? 'cursor-pointer hover:shadow-md transition-shadow' : ''
       } focus:outline-none focus:ring-2 focus:ring-slate-400`}
       title={title}
       data-service-id={service.id}
       data-gold={isGold ? 'true' : undefined}
       data-customer={isCustomer ? 'true' : undefined}
+      data-highlighted={isHighlighted ? 'true' : undefined}
       role={onClick ? 'button' : undefined}
       tabIndex={onClick ? 0 : undefined}
       onClick={onClick ? handleClick : undefined}
@@ -137,7 +152,7 @@ export function ServiceCard({
         onClick
           ? `查看 ${service.name_zh} 详情${
               isGold ? `（${GOLD_CONCEPT_COLORS.connectorLabel}）` : ''
-            }`
+            }${isHighlighted ? ' · 当前选中' : ''}`
           : undefined
       }
     >
@@ -145,7 +160,7 @@ export function ServiceCard({
       <div className={`${zhCls} leading-tight`}>{service.name_zh}</div>
 
       {/* 2. 英文名 12px 灰 */}
-      <div className="text-svc-en text-slate-500 leading-tight mt-0.5">
+      <div className="text-svc-en text-slate-500 dark:text-slate-400 leading-tight mt-0.5">
         {service.name_en}
       </div>
 
