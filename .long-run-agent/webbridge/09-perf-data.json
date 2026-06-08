@@ -1,0 +1,69 @@
+{
+  "ok": true,
+  "errors": [],
+  "baseUrl": "http://localhost:5187/",
+  "measuredAt": "2026-06-08T09:22:17.159Z",
+  "loadMetrics": {
+    "fcp": 44,
+    "lcp": 44,
+    "dcl": 12.5,
+    "load": 12.5,
+    "jsBytes": 72757,
+    "cssBytes": 5756,
+    "totalBytes": 78513,
+    "longTaskCount": 0,
+    "ttiHeuristic": 12.5,
+    "longTaskAfterDclCount": 0,
+    "longTaskAfterDclTotalMs": 0
+  },
+  "facetTimings": {
+    "roles": {
+      "samples": [
+        17,
+        16,
+        17,
+        17,
+        16
+      ],
+      "median": 17,
+      "min": 16,
+      "max": 17
+    },
+    "value": {
+      "samples": [
+        17,
+        17,
+        16,
+        17,
+        18
+      ],
+      "median": 17,
+      "min": 16,
+      "max": 18
+    },
+    "domain": {
+      "samples": [
+        16,
+        17,
+        16,
+        17,
+        16
+      ],
+      "median": 16,
+      "min": 16,
+      "max": 17
+    },
+    "arch": {
+      "samples": [
+        17,
+        16,
+        17,
+        17,
+        16
+      ],
+      "median": 17,
+      "min": 16,
+      "max": 17
+    }
+  }
+}
