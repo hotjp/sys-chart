@@ -12,6 +12,7 @@ import {
   FutureEfficiencyCard,
   type Scenario,
 } from './components/FutureEfficiencyCard';
+import { DomainMap } from './components/DomainMap';
 
 // 切面 3「未来提效」数据：task_004_05 落地；不存在时降级为 []
 // （防御写法：正常情况下 Vite 静态 JSON 导入会在文件缺失时编译失败，
@@ -50,6 +51,14 @@ function App() {
     setService(id);
   };
 
+  // 切面 3 卡片步骤 chip 点击：回到切面 1（数据流转）。
+  // 阶段 N 的"滚动到阶段"行为由 DataFlowChain 后续任务接入（DESIGN.md §6.3）。
+  // 当前简化版本：只切 facet，service + level 保持不变（核心不变式）。
+  // stage 参数已透传到位，DataFlowChain 可在后续消费。
+  const handleStageChipClick = (_stage: number) => {
+    setFacet('chain');
+  };
+
   // 当前选中的服务（完整对象，传给 Drawer；为 null 时 Drawer 隐藏）
   const activeService: DrillService | null = service
     ? serviceList.find((s) => s.id === service) ?? null
@@ -85,6 +94,8 @@ function App() {
         </>
       ) : facet === 'roles' ? (
         <RoleServiceMatrix onServiceSelect={handleSelectService} />
+      ) : facet === 'domain' ? (
+        <DomainMap onServiceSelect={handleSelectService} />
       ) : facet === 'value' ? (
         <section
           id="facet-panel-value"
@@ -105,12 +116,7 @@ function App() {
                 <FutureEfficiencyCard
                   key={s.id}
                   scenario={s}
-                  onStageClick={() => {
-                    /* 阶段 chip 点击：当前在切面 3 上点击，回切到切面 1 链路对应阶段
-                       （完整的滚动到阶段的逻辑在后续切面 1 强化任务中接入，
-                        此处先切 facet，保留 service+level） */
-                    setFacet('chain');
-                  }}
+                  onStageClick={handleStageChipClick}
                 />
               ))}
             </div>

@@ -56,9 +56,20 @@ interface FutureEfficiencyCardProps {
 /**
  * 阶段 chip 颜色：与 chain.ts 7 阶段按 dataState 视觉锚点保持视觉一致。
  * 这里只取中性色调（slate），避免与链路图"金框/客户"等强语义冲突。
+ *
+ * - `interactive=true`  → 可点击跳切面 1（hover/focus 状态更明显）
+ * - `interactive=false` → 纯展示 chip（无 hover 反馈，避免误导）
  */
-function stageChipCls(): string {
-  return 'inline-flex items-center gap-1 rounded-full border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-700 hover:border-slate-400 hover:bg-slate-50';
+function stageChipCls(interactive: boolean): string {
+  const base =
+    'inline-flex items-center gap-1 rounded-full border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-700';
+  if (!interactive) {
+    return base;
+  }
+  return (
+    base +
+    ' cursor-pointer transition-colors hover:border-amber-400 hover:bg-amber-50 hover:text-amber-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400'
+  );
 }
 
 /**
@@ -76,8 +87,14 @@ export function FutureEfficiencyCard({
   const toggle = () => setExpanded((v) => !v);
 
   const handleStageChipClick = (stage: number) => {
+    // 透传给父级（App.tsx），由父级决定切面/滚动行为；
+    // 这里不做任何 facet 切换，纯组件层只负责"上报"语义。
     onStageClick?.(stage);
   };
+
+  // 阶段 chip 是否可点击：仅当父级注入 onStageClick 时才视为可交互；
+  // 这样无 onStageClick 的用法（如 Storybook 隔离渲染）下，chip 不会"假可点"。
+  const chipInteractive = typeof onStageClick === 'function';
 
   return (
     <article
@@ -178,28 +195,40 @@ export function FutureEfficiencyCard({
                 key={`${step.stage}-${idx}`}
                 className="flex items-start gap-3 rounded-md border border-slate-100 bg-white px-3 py-2"
               >
-                {/* 阶段 chip：可点击跳到切面 1 链路对应阶段 */}
-                <button
-                  type="button"
-                  onClick={() => handleStageChipClick(step.stage)}
-                  className={[
-                    stageChipCls(),
-                    onStageClick
-                      ? 'cursor-pointer'
-                      : 'cursor-default',
-                  ].join(' ')}
-                  title={
-                    onStageClick
-                      ? `跳到切面 1 · 阶段${step.stage}`
-                      : `阶段${step.stage}`
-                  }
-                  aria-label={`阶段${step.stage} ${step.stageLabel}`}
-                >
-                  <span className="text-slate-400">阶段</span>
-                  <span className="text-slate-700">{step.stage}</span>
-                  <span className="text-slate-500">·</span>
-                  <span className="text-slate-700">{step.stageLabel}</span>
-                </button>
+                {/* 阶段 chip：可点击跳到切面 1 链路对应阶段
+                    （DESIGN.md §6.3："每一步点开可看到是切面 1 数据流的哪一阶段"） */}
+                {chipInteractive ? (
+                  <button
+                    type="button"
+                    onClick={() => handleStageChipClick(step.stage)}
+                    className={stageChipCls(true)}
+                    title={`跳到切面 1 · 阶段${step.stage} ${step.stageLabel}`}
+                    aria-label={`跳到切面 1 · 阶段${step.stage} ${step.stageLabel}`}
+                    data-scenario-step-chip
+                    data-stage={step.stage}
+                  >
+                    <span className="text-slate-400">阶段</span>
+                    <span className="text-slate-700">{step.stage}</span>
+                    <span className="text-slate-500">·</span>
+                    <span className="text-slate-700">{step.stageLabel}</span>
+                    {/* 跳切面提示箭头：让 CEO 一眼看出"点了会跳" */}
+                    <span aria-hidden="true" className="ml-0.5 text-amber-500">
+                      ↗
+                    </span>
+                  </button>
+                ) : (
+                  <span
+                    className={stageChipCls(false)}
+                    aria-label={`阶段${step.stage} ${step.stageLabel}`}
+                    data-scenario-step-chip
+                    data-stage={step.stage}
+                  >
+                    <span className="text-slate-400">阶段</span>
+                    <span className="text-slate-700">{step.stage}</span>
+                    <span className="text-slate-500">·</span>
+                    <span className="text-slate-700">{step.stageLabel}</span>
+                  </span>
+                )}
                 {/* 动作描述 */}
                 <p className="flex-1 text-[13px] leading-relaxed text-slate-700">
                   {step.action}
