@@ -52,6 +52,14 @@ function App() {
   const { service, level, facet, setService, setLevel, setFacet } =
     useServiceState();
 
+  // 首屏 onboarding（task_006_05）：
+  // localStorage 'sys_chart_onboarded' = '1' → 不渲染 OnboardingCard
+  // 客户端挂载时读 localStorage（避免 SSR 阶段取值）
+  const [onboarded, setOnboarded] = useState(false);
+  useEffect(() => {
+    setOnboarded(isOnboarded());
+  }, []);
+
   // 点击服务节点：写入 service + level=1（Drawer 默认 L1 业务）
   // 同时透传给 DataFlowChain 作为节点点击回调
   const handleSelectService = (id: string) => {
@@ -195,6 +203,14 @@ function App() {
           onChangeLevel={setLevel}
           onChangeFacet={setFacet}
           onClose={() => setService(null)}
+        />
+      )}
+
+      {/* 首屏 onboarding 浮卡：未 onboarded 时显示，"开始"做 4 步串场，"跳过"/"X" 关闭并写入 localStorage（task_006_05） */}
+      {!onboarded && (
+        <OnboardingCard
+          setFacet={setFacet}
+          onDismiss={() => setOnboarded(true)}
         />
       )}
     </div>
