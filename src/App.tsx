@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import services from './data/services.json';
 import { useServiceState } from './hooks/useServiceState';
 import { DataFlowChain } from './components/DataFlowChain';
@@ -14,6 +15,11 @@ import {
 } from './components/FutureEfficiencyCard';
 import { DomainMap } from './components/DomainMap';
 import { MermaidLayeredGraph } from './components/MermaidLayeredGraph';
+import { GlobalSearch } from './components/GlobalSearch';
+import {
+  OnboardingCard,
+  isOnboarded,
+} from './components/OnboardingCard';
 
 // 切面 3「未来提效」数据：task_004_05 落地；不存在时降级为 []
 // （防御写法：正常情况下 Vite 静态 JSON 导入会在文件缺失时编译失败，
@@ -67,6 +73,8 @@ function App() {
 
   return (
     <div className="min-h-full px-8 py-10">
+      {/* 全局搜索：Cmd+K / Ctrl+K 唤起（task_006_04） */}
+      <GlobalSearch />
       <header className="mb-8">
         <h1 className="text-2xl font-semibold text-slate-800">
           sys-chart 骨架 v0
