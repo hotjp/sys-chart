@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build output
+output/
+dist/
+build/
+
+# Vite cache
+.vite/
+*.local
+
+# Editor
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*.swo
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Test artifacts
+coverage/
+playwright-report/
+test-results/
+.long-run-agent/webbridge/screenshots/
+
+# Env
+.env
+.env.local
+.env.*.local

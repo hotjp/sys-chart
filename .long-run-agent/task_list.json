@@ -1,0 +1,1761 @@
+{
+  "project_name": "sys-chart",
+  "created_at": "2026-06-08T10:03:28.928945",
+  "tasks": [
+    {
+      "id": "task_001",
+      "description": "Phase 0 脚手架：初始化项目骨架",
+      "template": "task",
+      "priority": "P1",
+      "status": "pending",
+      "parent_id": null,
+      "output_req": "4k",
+      "context_hint": "4k",
+      "task_file": "tasks/task_001.md",
+      "created_at": "2026-06-08T13:49:43.423273",
+      "updated_at": "2026-06-08T13:49:43.423276",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_002",
+      "description": "Phase 1 文档解析器：从 docs/*.md 自动抽取服务元数据",
+      "template": "task",
+      "priority": "P1",
+      "status": "pending",
+      "parent_id": null,
+      "output_req": "16k",
+      "context_hint": "16k",
+      "task_file": "tasks/task_002.md",
+      "created_at": "2026-06-08T13:49:43.537055",
+      "updated_at": "2026-06-08T13:49:43.537061",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_003",
+      "description": "Phase 2 核心主链路：数据流转 + 5 级下钻（最高优先级）",
+      "template": "task",
+      "priority": "P0",
+      "status": "pending",
+      "parent_id": null,
+      "output_req": "32k",
+      "context_hint": "32k",
+      "task_file": "tasks/task_003.md",
+      "created_at": "2026-06-08T13:49:43.649059",
+      "updated_at": "2026-06-08T13:49:43.649064",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_004",
+      "description": "Phase 3 切面 2（多角色多场景）+ 切面 3（未来提效场景）",
+      "template": "task",
+      "priority": "P1",
+      "status": "pending",
+      "parent_id": null,
+      "output_req": "32k",
+      "context_hint": "32k",
+      "task_file": "tasks/task_004.md",
+      "created_at": "2026-06-08T13:49:43.774662",
+      "updated_at": "2026-06-08T13:49:43.774668",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_005",
+      "description": "Phase 4 切面 4（业务域划分）+ 切面 5（架构总览）",
+      "template": "task",
+      "priority": "P1",
+      "status": "pending",
+      "parent_id": null,
+      "output_req": "32k",
+      "context_hint": "32k",
+      "task_file": "tasks/task_005.md",
+      "created_at": "2026-06-08T13:49:43.893919",
+      "updated_at": "2026-06-08T13:49:43.893924",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_006",
+      "description": "Phase 5 打磨：跨切面穿越 + 暗色模式 + 全局搜索 + 首屏引导",
+      "template": "task",
+      "priority": "P2",
+      "status": "pending",
+      "parent_id": null,
+      "output_req": "16k",
+      "context_hint": "16k",
+      "task_file": "tasks/task_006.md",
+      "created_at": "2026-06-08T13:49:44.011638",
+      "updated_at": "2026-06-08T13:49:44.011644",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_007",
+      "description": "Phase 6 可维护性：docs watch + 新服务一键接入",
+      "template": "task",
+      "priority": "P2",
+      "status": "pending",
+      "parent_id": null,
+      "output_req": "8k",
+      "context_hint": "8k",
+      "task_file": "tasks/task_007.md",
+      "created_at": "2026-06-08T13:49:44.121205",
+      "updated_at": "2026-06-08T13:49:44.121211",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_008",
+      "description": "验收测试：解析器单测 + 集成测试 + 验收清单 9 条对照",
+      "template": "task",
+      "priority": "P0",
+      "status": "pending",
+      "parent_id": null,
+      "output_req": "16k",
+      "context_hint": "16k",
+      "task_file": "tasks/task_008.md",
+      "created_at": "2026-06-08T13:49:44.233330",
+      "updated_at": "2026-06-08T13:49:44.233335",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_009",
+      "description": "Web 桥工具检查与优化：端到端可视检查 + 交互验证 + 修复 + 性能",
+      "template": "task",
+      "priority": "P1",
+      "status": "pending",
+      "parent_id": null,
+      "output_req": "16k",
+      "context_hint": "16k",
+      "task_file": "tasks/task_009.md",
+      "created_at": "2026-06-08T13:49:44.348567",
+      "updated_at": "2026-06-08T13:49:44.348573",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_001_01",
+      "description": "初始化 Vite + React + Tailwind 项目骨架",
+      "template": "task",
+      "priority": "P1",
+      "status": "pending",
+      "parent_id": "task_001",
+      "output_req": "4k",
+      "context_hint": "4k",
+      "task_file": "tasks/task_001_01.md",
+      "created_at": "2026-06-08T13:50:16.389118",
+      "updated_at": "2026-06-08T13:50:16.389127",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_001_02",
+      "description": "拷贝 docs/*.md 到 src/raw-docs/ 并校验",
+      "template": "task",
+      "priority": "P1",
+      "status": "pending",
+      "parent_id": "task_001",
+      "output_req": "4k",
+      "context_hint": "4k",
+      "task_file": "tasks/task_001_02.md",
+      "created_at": "2026-06-08T13:50:16.506354",
+      "updated_at": "2026-06-08T13:50:16.506362",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_001_03",
+      "description": "编写 services.json 初版（手填 chain_stage）",
+      "template": "task",
+      "priority": "P1",
+      "status": "pending",
+      "parent_id": "task_001",
+      "output_req": "4k",
+      "context_hint": "4k",
+      "task_file": "tasks/task_001_03.md",
+      "created_at": "2026-06-08T13:50:16.620938",
+      "updated_at": "2026-06-08T13:50:16.620944",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_001_04",
+      "description": "本地预览最简骨架（服务列表占位）",
+      "template": "task",
+      "priority": "P1",
+      "status": "pending",
+      "parent_id": "task_001",
+      "output_req": "4k",
+      "context_hint": "4k",
+      "task_file": "tasks/task_001_04.md",
+      "created_at": "2026-06-08T13:50:16.735230",
+      "updated_at": "2026-06-08T13:50:16.735236",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_002_01",
+      "description": "实现 Markdown 解析器：提取服务名/定位/能力/技术栈/依赖",
+      "template": "task",
+      "priority": "P1",
+      "status": "pending",
+      "parent_id": "task_002",
+      "output_req": "8k",
+      "context_hint": "8k",
+      "task_file": "tasks/task_002_01.md",
+      "created_at": "2026-06-08T13:50:16.850528",
+      "updated_at": "2026-06-08T13:50:16.850537",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_002_02",
+      "description": "解析器自动生成 services.json 基础字段",
+      "template": "task",
+      "priority": "P1",
+      "status": "pending",
+      "parent_id": "task_002",
+      "output_req": "4k",
+      "context_hint": "4k",
+      "task_file": "tasks/task_002_02.md",
+      "created_at": "2026-06-08T13:50:16.968646",
+      "updated_at": "2026-06-08T13:50:16.968658",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_002_03",
+      "description": "手填 role_in_midplatform / access_value / chain_stage 业务判断字段",
+      "template": "task",
+      "priority": "P1",
+      "status": "pending",
+      "parent_id": "task_002",
+      "output_req": "4k",
+      "context_hint": "4k",
+      "task_file": "tasks/task_002_03.md",
+      "created_at": "2026-06-08T13:51:02.564654",
+      "updated_at": "2026-06-08T13:51:02.564662",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_002_04",
+      "description": "实现 key_flows 半自动抽取（流程章节 + 人工校对）",
+      "template": "task",
+      "priority": "P2",
+      "status": "pending",
+      "parent_id": "task_002",
+      "output_req": "4k",
+      "context_hint": "4k",
+      "task_file": "tasks/task_002_04.md",
+      "created_at": "2026-06-08T13:51:02.680394",
+      "updated_at": "2026-06-08T13:51:02.680399",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_003_01",
+      "description": "7 段式 DataFlowChain 组件（默认入口）",
+      "template": "task",
+      "priority": "P0",
+      "status": "pending",
+      "parent_id": "task_003",
+      "output_req": "8k",
+      "context_hint": "8k",
+      "task_file": "tasks/task_003_01.md",
+      "created_at": "2026-06-08T13:51:02.794648",
+      "updated_at": "2026-06-08T13:51:02.794653",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_003_02",
+      "description": "阶段 5+6 双金框'舆情判断'高亮",
+      "template": "task",
+      "priority": "P0",
+      "status": "pending",
+      "parent_id": "task_003",
+      "output_req": "4k",
+      "context_hint": "4k",
+      "task_file": "tasks/task_003_02.md",
+      "created_at": "2026-06-08T13:51:02.910429",
+      "updated_at": "2026-06-08T13:51:02.910435",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_003_03",
+      "description": "阶段 7 客户终点显式方块 + 出口箭头",
+      "template": "task",
+      "priority": "P0",
+      "status": "pending",
+      "parent_id": "task_003",
+      "output_req": "4k",
+      "context_hint": "4k",
+      "task_file": "tasks/task_003_03.md",
+      "created_at": "2026-06-08T13:51:03.025832",
+      "updated_at": "2026-06-08T13:51:03.025838",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_003_04",
+      "description": "切面 1 顶部 WhyBanner 价值话术",
+      "template": "task",
+      "priority": "P0",
+      "status": "pending",
+      "parent_id": "task_003",
+      "output_req": "4k",
+      "context_hint": "4k",
+      "task_file": "tasks/task_003_04.md",
+      "created_at": "2026-06-08T13:51:03.141256",
+      "updated_at": "2026-06-08T13:51:03.141262",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_003_05",
+      "description": "Drawer L1 业务视图（默认显示）",
+      "template": "task",
+      "priority": "P0",
+      "status": "pending",
+      "parent_id": "task_003",
+      "output_req": "8k",
+      "context_hint": "8k",
+      "task_file": "tasks/task_003_05.md",
+      "created_at": "2026-06-08T13:51:03.252961",
+      "updated_at": "2026-06-08T13:51:03.252967",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_003_06",
+      "description": "Drawer L2 关系视图（上下游连线）",
+      "template": "task",
+      "priority": "P0",
+      "status": "pending",
+      "parent_id": "task_003",
+      "output_req": "4k",
+      "context_hint": "4k",
+      "task_file": "tasks/task_003_06.md",
+      "created_at": "2026-06-08T13:51:03.370338",
+      "updated_at": "2026-06-08T13:51:03.370343",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_003_07",
+      "description": "Drawer L3 技术视图（栈/时序/端口）",
+      "template": "task",
+      "priority": "P0",
+      "status": "pending",
+      "parent_id": "task_003",
+      "output_req": "4k",
+      "context_hint": "4k",
+      "task_file": "tasks/task_003_07.md",
+      "created_at": "2026-06-08T13:51:41.530260",
+      "updated_at": "2026-06-08T13:51:41.530266",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_003_08",
+      "description": "Drawer L4 文档跳转（新开 Tab）",
+      "template": "task",
+      "priority": "P0",
+      "status": "pending",
+      "parent_id": "task_003",
+      "output_req": "2k",
+      "context_hint": "2k",
+      "task_file": "tasks/task_003_08.md",
+      "created_at": "2026-06-08T13:51:41.650870",
+      "updated_at": "2026-06-08T13:51:41.650883",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_003_09",
+      "description": "L0 悬停 tooltip 自动生成",
+      "template": "task",
+      "priority": "P0",
+      "status": "pending",
+      "parent_id": "task_003",
+      "output_req": "4k",
+      "context_hint": "4k",
+      "task_file": "tasks/task_003_09.md",
+      "created_at": "2026-06-08T13:51:41.772642",
+      "updated_at": "2026-06-08T13:51:41.772648",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_003_10",
+      "description": "URL 保留 level 状态（?level=0~4）",
+      "template": "task",
+      "priority": "P0",
+      "status": "pending",
+      "parent_id": "task_003",
+      "output_req": "4k",
+      "context_hint": "4k",
+      "task_file": "tasks/task_003_10.md",
+      "created_at": "2026-06-08T13:51:41.890294",
+      "updated_at": "2026-06-08T13:51:41.890299",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_003_11",
+      "description": "顶部 5 切面 Tab 导航（默认 chain）",
+      "template": "task",
+      "priority": "P0",
+      "status": "pending",
+      "parent_id": "task_003",
+      "output_req": "4k",
+      "context_hint": "4k",
+      "task_file": "tasks/task_003_11.md",
+      "created_at": "2026-06-08T13:51:42.005642",
+      "updated_at": "2026-06-08T13:51:42.005648",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_003_12",
+      "description": "切面切换保留 service+level 状态",
+      "template": "task",
+      "priority": "P0",
+      "status": "pending",
+      "parent_id": "task_003",
+      "output_req": "4k",
+      "context_hint": "4k",
+      "task_file": "tasks/task_003_12.md",
+      "created_at": "2026-06-08T13:51:42.120127",
+      "updated_at": "2026-06-08T13:51:42.120137",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_003_13",
+      "description": "Drawer 顶部 ChainBreadcrumb 面包屑",
+      "template": "task",
+      "priority": "P0",
+      "status": "pending",
+      "parent_id": "task_003",
+      "output_req": "2k",
+      "context_hint": "2k",
+      "task_file": "tasks/task_003_13.md",
+      "created_at": "2026-06-08T13:51:42.236200",
+      "updated_at": "2026-06-08T13:51:42.236205",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_003_14",
+      "description": "下钻层级色阶 L1浅 → L2中 → L3深",
+      "template": "task",
+      "priority": "P1",
+      "status": "pending",
+      "parent_id": "task_003",
+      "output_req": "2k",
+      "context_hint": "2k",
+      "task_file": "tasks/task_003_14.md",
+      "created_at": "2026-06-08T13:51:42.357449",
+      "updated_at": "2026-06-08T13:51:42.357454",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_003_15",
+      "description": "服务节点统一格式（中文16/英文12/链路10/域10）",
+      "template": "task",
+      "priority": "P1",
+      "status": "pending",
+      "parent_id": "task_003",
+      "output_req": "2k",
+      "context_hint": "2k",
+      "task_file": "tasks/task_003_15.md",
+      "created_at": "2026-06-08T13:52:11.805864",
+      "updated_at": "2026-06-08T13:52:11.805871",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_004_01",
+      "description": "角色×服务矩阵 RoleServiceMatrix 组件",
+      "template": "task",
+      "priority": "P1",
+      "status": "pending",
+      "parent_id": "task_004",
+      "output_req": "4k",
+      "context_hint": "4k",
+      "task_file": "tasks/task_004_01.md",
+      "created_at": "2026-06-08T13:52:11.925396",
+      "updated_at": "2026-06-08T13:52:11.925403",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_004_02",
+      "description": "角色典型场景入口（跳切面3）",
+      "template": "task",
+      "priority": "P2",
+      "status": "pending",
+      "parent_id": "task_004",
+      "output_req": "2k",
+      "context_hint": "2k",
+      "task_file": "tasks/task_004_02.md",
+      "created_at": "2026-06-08T13:52:12.043927",
+      "updated_at": "2026-06-08T13:52:12.043933",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_004_03",
+      "description": "切面 2 顶部 WhyBanner",
+      "template": "task",
+      "priority": "P1",
+      "status": "pending",
+      "parent_id": "task_004",
+      "output_req": "2k",
+      "context_hint": "2k",
+      "task_file": "tasks/task_004_03.md",
+      "created_at": "2026-06-08T13:52:12.165797",
+      "updated_at": "2026-06-08T13:52:12.165802",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_004_04",
+      "description": "未来提效卡 FutureEfficiencyCard 组件",
+      "template": "task",
+      "priority": "P1",
+      "status": "pending",
+      "parent_id": "task_004",
+      "output_req": "4k",
+      "context_hint": "4k",
+      "task_file": "tasks/task_004_04.md",
+      "created_at": "2026-06-08T13:52:12.288838",
+      "updated_at": "2026-06-08T13:52:12.288844",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_004_05",
+      "description": "4 张'过去 vs 未来'对比卡内容",
+      "template": "task",
+      "priority": "P1",
+      "status": "pending",
+      "parent_id": "task_004",
+      "output_req": "4k",
+      "context_hint": "4k",
+      "task_file": "tasks/task_004_05.md",
+      "created_at": "2026-06-08T13:52:12.406548",
+      "updated_at": "2026-06-08T13:52:12.406554",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_004_06",
+      "description": "卡片展开完整流程对比（每步关联链路阶段）",
+      "template": "task",
+      "priority": "P1",
+      "status": "pending",
+      "parent_id": "task_004",
+      "output_req": "4k",
+      "context_hint": "4k",
+      "task_file": "tasks/task_004_06.md",
+      "created_at": "2026-06-08T13:52:12.525655",
+      "updated_at": "2026-06-08T13:52:12.525661",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_004_07",
+      "description": "切面 3 顶部 WhyBanner",
+      "template": "task",
+      "priority": "P1",
+      "status": "pending",
+      "parent_id": "task_004",
+      "output_req": "2k",
+      "context_hint": "2k",
+      "task_file": "tasks/task_004_07.md",
+      "created_at": "2026-06-08T13:52:12.640040",
+      "updated_at": "2026-06-08T13:52:12.640046",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_005_01",
+      "description": "业务域方块图 DomainMap 组件（5 大色块）",
+      "template": "task",
+      "priority": "P1",
+      "status": "pending",
+      "parent_id": "task_005",
+      "output_req": "4k",
+      "context_hint": "4k",
+      "task_file": "tasks/task_005_01.md",
+      "created_at": "2026-06-08T13:52:43.449256",
+      "updated_at": "2026-06-08T13:52:43.449261",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_005_02",
+      "description": "5 业务域配色映射（与 11.3 表一致）",
+      "template": "task",
+      "priority": "P1",
+      "status": "pending",
+      "parent_id": "task_005",
+      "output_req": "2k",
+      "context_hint": "2k",
+      "task_file": "tasks/task_005_02.md",
+      "created_at": "2026-06-08T13:52:43.571035",
+      "updated_at": "2026-06-08T13:52:43.571040",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_005_03",
+      "description": "切面 4 顶部 WhyBanner",
+      "template": "task",
+      "priority": "P1",
+      "status": "pending",
+      "parent_id": "task_005",
+      "output_req": "2k",
+      "context_hint": "2k",
+      "task_file": "tasks/task_005_03.md",
+      "created_at": "2026-06-08T13:52:43.691436",
+      "updated_at": "2026-06-08T13:52:43.691442",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_005_04",
+      "description": "架构分层图 MermaidLayeredGraph（4 层）",
+      "template": "task",
+      "priority": "P1",
+      "status": "pending",
+      "parent_id": "task_005",
+      "output_req": "8k",
+      "context_hint": "8k",
+      "task_file": "tasks/task_005_04.md",
+      "created_at": "2026-06-08T13:52:43.843749",
+      "updated_at": "2026-06-08T13:52:43.843755",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_005_05",
+      "description": "API 网关双视角说明（业务出口 vs 技术入口）",
+      "template": "task",
+      "priority": "P2",
+      "status": "pending",
+      "parent_id": "task_005",
+      "output_req": "2k",
+      "context_hint": "2k",
+      "task_file": "tasks/task_005_05.md",
+      "created_at": "2026-06-08T13:52:43.990259",
+      "updated_at": "2026-06-08T13:52:43.990280",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_005_06",
+      "description": "切面 5 顶部 WhyBanner（为什么分层）",
+      "template": "task",
+      "priority": "P1",
+      "status": "pending",
+      "parent_id": "task_005",
+      "output_req": "2k",
+      "context_hint": "2k",
+      "task_file": "tasks/task_005_06.md",
+      "created_at": "2026-06-08T13:52:44.129534",
+      "updated_at": "2026-06-08T13:52:44.129545",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_006_01",
+      "description": "跨切面穿越链接（Drawer'在别的视图里看它'）",
+      "template": "task",
+      "priority": "P1",
+      "status": "pending",
+      "parent_id": "task_006",
+      "output_req": "4k",
+      "context_hint": "4k",
+      "task_file": "tasks/task_006_01.md",
+      "created_at": "2026-06-08T13:52:44.281362",
+      "updated_at": "2026-06-08T13:52:44.281369",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_006_02",
+      "description": "跨切面节点高亮保留",
+      "template": "task",
+      "priority": "P1",
+      "status": "pending",
+      "parent_id": "task_006",
+      "output_req": "2k",
+      "context_hint": "2k",
+      "task_file": "tasks/task_006_02.md",
+      "created_at": "2026-06-08T13:52:44.417769",
+      "updated_at": "2026-06-08T13:52:44.417775",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_006_03",
+      "description": "暗色模式切换（Header 开关）",
+      "template": "task",
+      "priority": "P2",
+      "status": "pending",
+      "parent_id": "task_006",
+      "output_req": "4k",
+      "context_hint": "4k",
+      "task_file": "tasks/task_006_03.md",
+      "created_at": "2026-06-08T13:53:11.378312",
+      "updated_at": "2026-06-08T13:53:11.378321",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_006_04",
+      "description": "全局搜索（Cmd+K 唤起）",
+      "template": "task",
+      "priority": "P2",
+      "status": "pending",
+      "parent_id": "task_006",
+      "output_req": "4k",
+      "context_hint": "4k",
+      "task_file": "tasks/task_006_04.md",
+      "created_at": "2026-06-08T13:53:11.505089",
+      "updated_at": "2026-06-08T13:53:11.505097",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_006_05",
+      "description": "CEO 4 步走首屏 onboarding 卡片",
+      "template": "task",
+      "priority": "P2",
+      "status": "pending",
+      "parent_id": "task_006",
+      "output_req": "4k",
+      "context_hint": "4k",
+      "task_file": "tasks/task_006_05.md",
+      "created_at": "2026-06-08T13:53:11.627248",
+      "updated_at": "2026-06-08T13:53:11.627256",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_007_01",
+      "description": "watch docs/ 自动重跑解析器",
+      "template": "task",
+      "priority": "P2",
+      "status": "pending",
+      "parent_id": "task_007",
+      "output_req": "4k",
+      "context_hint": "4k",
+      "task_file": "tasks/task_007_01.md",
+      "created_at": "2026-06-08T13:53:11.747217",
+      "updated_at": "2026-06-08T13:53:11.747223",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_007_02",
+      "description": "新增服务一键接入文档（README 步骤）",
+      "template": "task",
+      "priority": "P2",
+      "status": "pending",
+      "parent_id": "task_007",
+      "output_req": "2k",
+      "context_hint": "2k",
+      "task_file": "tasks/task_007_02.md",
+      "created_at": "2026-06-08T13:53:11.864704",
+      "updated_at": "2026-06-08T13:53:11.864710",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_008_01",
+      "description": "解析器单元测试套件（vitest）",
+      "template": "task",
+      "priority": "P0",
+      "status": "pending",
+      "parent_id": "task_008",
+      "output_req": "4k",
+      "context_hint": "4k",
+      "task_file": "tasks/task_008_01.md",
+      "created_at": "2026-06-08T13:53:11.984890",
+      "updated_at": "2026-06-08T13:53:11.984897",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_008_02",
+      "description": "5 切面切换 + 5 级下钻集成测试（playwright）",
+      "template": "task",
+      "priority": "P0",
+      "status": "pending",
+      "parent_id": "task_008",
+      "output_req": "4k",
+      "context_hint": "4k",
+      "task_file": "tasks/task_008_02.md",
+      "created_at": "2026-06-08T13:53:12.108443",
+      "updated_at": "2026-06-08T13:53:12.108449",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_008_03",
+      "description": "V1 验收清单 9 条逐条对照",
+      "template": "task",
+      "priority": "P0",
+      "status": "pending",
+      "parent_id": "task_008",
+      "output_req": "2k",
+      "context_hint": "2k",
+      "task_file": "tasks/task_008_03.md",
+      "created_at": "2026-06-08T13:53:53.064649",
+      "updated_at": "2026-06-08T13:53:53.064655",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_008_04",
+      "description": "静态部署测试（npx serve output/）",
+      "template": "task",
+      "priority": "P0",
+      "status": "pending",
+      "parent_id": "task_008",
+      "output_req": "2k",
+      "context_hint": "2k",
+      "task_file": "tasks/task_008_04.md",
+      "created_at": "2026-06-08T13:53:53.195617",
+      "updated_at": "2026-06-08T13:53:53.195623",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_009_01",
+      "description": "Web桥 - 检查首屏 7 段数据流图渲染",
+      "template": "task",
+      "priority": "P1",
+      "status": "pending",
+      "parent_id": "task_009",
+      "output_req": "2k",
+      "context_hint": "2k",
+      "task_file": "tasks/task_009_01.md",
+      "created_at": "2026-06-08T13:53:53.319523",
+      "updated_at": "2026-06-08T13:53:53.319529",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_009_02",
+      "description": "Web桥 - 检查 Drawer 5 级下钻交互",
+      "template": "task",
+      "priority": "P1",
+      "status": "pending",
+      "parent_id": "task_009",
+      "output_req": "2k",
+      "context_hint": "2k",
+      "task_file": "tasks/task_009_02.md",
+      "created_at": "2026-06-08T13:53:53.446630",
+      "updated_at": "2026-06-08T13:53:53.446637",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_009_03",
+      "description": "Web桥 - 检查 5 切面 Tab 切换+URL 状态",
+      "template": "task",
+      "priority": "P1",
+      "status": "pending",
+      "parent_id": "task_009",
+      "output_req": "2k",
+      "context_hint": "2k",
+      "task_file": "tasks/task_009_03.md",
+      "created_at": "2026-06-08T13:53:53.572215",
+      "updated_at": "2026-06-08T13:53:53.572220",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_009_04",
+      "description": "Web桥 - 检查舆情判断双金框视觉",
+      "template": "task",
+      "priority": "P1",
+      "status": "pending",
+      "parent_id": "task_009",
+      "output_req": "2k",
+      "context_hint": "2k",
+      "task_file": "tasks/task_009_04.md",
+      "created_at": "2026-06-08T13:53:53.697254",
+      "updated_at": "2026-06-08T13:53:53.697260",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_009_05",
+      "description": "Web桥 - 检查暗色模式全站覆盖",
+      "template": "task",
+      "priority": "P2",
+      "status": "pending",
+      "parent_id": "task_009",
+      "output_req": "2k",
+      "context_hint": "2k",
+      "task_file": "tasks/task_009_05.md",
+      "created_at": "2026-06-08T13:53:53.821191",
+      "updated_at": "2026-06-08T13:53:53.821198",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_009_06",
+      "description": "Web桥 - 检查 CEO 4 步走首屏引导",
+      "template": "task",
+      "priority": "P2",
+      "status": "pending",
+      "parent_id": "task_009",
+      "output_req": "2k",
+      "context_hint": "2k",
+      "task_file": "tasks/task_009_06.md",
+      "created_at": "2026-06-08T13:53:53.943416",
+      "updated_at": "2026-06-08T13:53:53.943422",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_009_07",
+      "description": "Web桥 - 端到端可用性测试 + 截图归档",
+      "template": "task",
+      "priority": "P1",
+      "status": "pending",
+      "parent_id": "task_009",
+      "output_req": "4k",
+      "context_hint": "4k",
+      "task_file": "tasks/task_009_07.md",
+      "created_at": "2026-06-08T13:53:54.068424",
+      "updated_at": "2026-06-08T13:53:54.068430",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_009_08",
+      "description": "Web桥 - 修复发现的视觉/交互问题",
+      "template": "task",
+      "priority": "P1",
+      "status": "pending",
+      "parent_id": "task_009",
+      "output_req": "4k",
+      "context_hint": "4k",
+      "task_file": "tasks/task_009_08.md",
+      "created_at": "2026-06-08T13:53:54.199735",
+      "updated_at": "2026-06-08T13:53:54.199742",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    },
+    {
+      "id": "task_009_09",
+      "description": "Web桥 - 性能/资源加载优化检查",
+      "template": "task",
+      "priority": "P2",
+      "status": "pending",
+      "parent_id": "task_009",
+      "output_req": "4k",
+      "context_hint": "4k",
+      "task_file": "tasks/task_009_09.md",
+      "created_at": "2026-06-08T13:53:54.325383",
+      "updated_at": "2026-06-08T13:53:54.325388",
+      "dependencies": [],
+      "dependency_type": "all",
+      "deadline": null,
+      "ralph": {
+        "iteration": 0,
+        "max_iterations": 7,
+        "quality_checks": {
+          "tests_passed": false,
+          "lint_passed": false,
+          "acceptance_met": false
+        },
+        "issues": [],
+        "optimization_history": []
+      }
+    }
+  ]
+}
