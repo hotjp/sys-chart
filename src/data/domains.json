@@ -1,0 +1,49 @@
+{
+  "domains": [
+    {
+      "id": "data-collect",
+      "label": "数据采集域",
+      "color": "#F59E0B",
+      "bgClass": "bg-amber-500",
+      "ringClass": "ring-amber-500",
+      "tagline": "任务怎么派",
+      "serviceIds": ["crawler-platform", "public-opinion-scheduler"]
+    },
+    {
+      "id": "data-asset",
+      "label": "数据资产域",
+      "color": "#3B82F6",
+      "bgClass": "bg-blue-500",
+      "ringClass": "ring-blue-500",
+      "tagline": "数据怎么沉淀",
+      "serviceIds": ["tag-sense", "data-service"]
+    },
+    {
+      "id": "business-app",
+      "label": "业务应用域",
+      "color": "#10B981",
+      "bgClass": "bg-emerald-500",
+      "ringClass": "ring-emerald-500",
+      "tagline": "对外怎么用",
+      "serviceIds": ["opinion-service", "phone-control"]
+    },
+    {
+      "id": "infrastructure",
+      "label": "基础设施域",
+      "color": "#475569",
+      "bgClass": "bg-slate-600",
+      "ringClass": "ring-slate-600",
+      "tagline": "所有请求必经",
+      "serviceIds": ["api-gateway", "auth-center"]
+    },
+    {
+      "id": "platform",
+      "label": "平台管理域",
+      "color": "#8B5CF6",
+      "bgClass": "bg-violet-500",
+      "ringClass": "ring-violet-500",
+      "tagline": "平台自己用",
+      "serviceIds": ["auth-admin-console"]
+    }
+  ]
+}
