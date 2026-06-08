@@ -14,9 +14,7 @@
  *   - 段间以 SVG 箭头连接
  *
  * 服务卡片字号：中文名 16 / 英文名 12 / 阶段 10 / 业务域 10
- *
- * 注：完整 `ServiceCard` 由 task_003_15 提供；此处内联一个简化版
- *     (`ServiceCardInline`) 仅承担本切面所需的展示职责。
+ * （节点统一格式见 ./ServiceCard，遵循 DESIGN.md §12.3）
  */
 
 import { Fragment } from 'react';
@@ -29,84 +27,10 @@ import {
   isGoldStage,
   type ChainStage,
 } from '../data/chain';
-
-interface Service {
-  id: string;
-  name_zh: string;
-  name_en: string;
-  chain_stage: number | null;
-  chain_stage_label: string;
-  domain: string;
-  domain_label: string;
-  in_chain_concept: string | null;
-}
+import { ServiceCard, type Service } from './ServiceCard';
 
 const serviceList = services as Service[];
 const serviceById = new Map(serviceList.map((s) => [s.id, s]));
-
-/** 业务域 → 边框色（与 tailwind.config.js 的 domain.* 对应） */
-const domainBorderClass: Record<string, string> = {
-  infrastructure: 'border-domain-infra',
-  'data-asset': 'border-domain-data-asset',
-  'data-collection': 'border-domain-data-collect',
-  'business-app': 'border-domain-biz-app',
-  platform: 'border-domain-platform',
-};
-
-// ─────────────────────────────────────────────────────────────────
-// 服务卡片（内联简化版；task_003_15 后切到独立 <ServiceCard/>）
-// ─────────────────────────────────────────────────────────────────
-
-function ServiceCardInline({
-  service,
-  isGold,
-  onSelect,
-}: {
-  service: Service;
-  isGold: boolean;
-  onSelect: (id: string) => void;
-}) {
-  const containerCls = isGold
-    ? 'border-[1.5px] border-concept-gold bg-concept-gold-soft'
-    : `border-[1.5px] ${domainBorderClass[service.domain] ?? 'border-slate-300'} bg-white`;
-
-  return (
-    <div
-      className={`rounded-node ${containerCls} shadow-node px-3 py-2.5 w-full cursor-pointer hover:shadow-md transition-shadow focus:outline-none focus:ring-2 focus:ring-slate-400`}
-      data-service-id={service.id}
-      role="button"
-      tabIndex={0}
-      onClick={() => onSelect(service.id)}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          onSelect(service.id);
-        }
-      }}
-      aria-label={`查看 ${service.name_zh} 详情`}
-    >
-      <div
-        className={`text-svc-zh leading-tight ${
-          isGold ? 'font-semibold text-slate-900' : 'font-medium text-slate-800'
-        }`}
-      >
-        {service.name_zh}
-      </div>
-      <div className="text-svc-en text-slate-500 leading-tight mt-0.5">
-        {service.name_en}
-      </div>
-      <div className="text-svc-meta text-slate-500 leading-tight mt-1.5">
-        阶段{service.chain_stage ?? '—'} {service.chain_stage_label}
-        {isGold && (
-          <span className="text-concept-gold font-medium ml-1">★ 金框</span>
-        )}
-      </div>
-      <div className="text-svc-meta text-slate-400 leading-tight mt-0.5">
-        · {service.domain_label}
-      </div>
-    </div>
-  );
-}
 
 // ─────────────────────────────────────────────────────────────────
 // 外部数据源卡片（阶段 1）
@@ -136,7 +60,7 @@ function ExternalSourceCard({ sources }: { sources: string[] }) {
 // 内层：CustomerTerminalCard — App / Web / 第三方
 // 阶段 7 视觉（DESIGN.md §3.1 / §3.2）：
 //   - 上方阶段名"客户"由 StageColumn 顶部统一渲染
-//   - 中间是 API 网关服务卡（ServiceCardInline，infrastructure 深灰边）
+//   - 中间是 API 网关服务卡（ServiceCard，infrastructure 深灰边）
 //   - 下方一条粗箭头（→）从 API 网关指向本方块
 //   - 本方块外再套一层虚线浅灰框，表示"出口外"（已离开中台）
 // ─────────────────────────────────────────────────────────────────
@@ -317,11 +241,11 @@ function StageColumn({
               const svc = serviceById.get(id);
               if (!svc) return null;
               return (
-                <ServiceCardInline
+                <ServiceCard
                   key={id}
                   service={svc}
                   isGold={isGold}
-                  onSelect={onSelect}
+                  onClick={onSelect}
                 />
               );
             })}

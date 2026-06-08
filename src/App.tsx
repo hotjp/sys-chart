@@ -2,6 +2,7 @@ import services from './data/services.json';
 import { useServiceState } from './hooks/useServiceState';
 import { DataFlowChain } from './components/DataFlowChain';
 import { FacetTabBar } from './components/FacetTabBar';
+import { WhyBanner } from './components/WhyBanner';
 import {
   ServiceDrillDrawer,
   type DrillService,
@@ -60,7 +61,13 @@ function App() {
 
       {/* 主画布：切面 1 默认渲染 DataFlowChain（7 段链路）；其他切面暂留占位卡片 */}
       {facet === 'chain' ? (
-        <DataFlowChain onSelectService={handleSelectService} />
+        <>
+          <WhyBanner
+            tone="gold"
+            text="整个中台就干一件事：让数据从中游走到下游时，变得越来越值钱。原始 → 采集 → 调度 → 标准化 → 标签化 → 业务应用 → 客户，每走一步就多一份价值。搭好之后，新业务接入只需要接 API，不用自己爬、自己清洗、自己打标。"
+          />
+          <DataFlowChain onSelectService={handleSelectService} />
+        </>
       ) : (
         <div
           className="rounded-node border border-dashed border-slate-300 bg-white shadow-node px-6 py-10 text-center"
