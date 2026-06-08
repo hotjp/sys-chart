@@ -9,7 +9,8 @@
  *   - 阶段 5 + 6 双金框（"舆情判断"业务概念，金 #D4AF37 / 浅金 #FEF3C7）
  *     —— 由 services.json 的 `in_chain_concept === '舆情判断'` 字段驱动
  *   - 阶段 5 与 阶段 6 之间用「舆情判断 ★ 业务概念」金色连线标注
- *   - 阶段 7 客户终点 = API 网关（出口）+ 客户终端方块
+ *   - 阶段 7 客户终点 = API 网关（出口通道）+ 粗箭头 + 客户终端方块
+ *     客户终端方块外套浅灰虚线框表示"出口外"（已离开中台）
  *   - 段间以 SVG 箭头连接
  *
  * 服务卡片字号：中文名 16 / 英文名 12 / 阶段 10 / 业务域 10
@@ -131,7 +132,40 @@ function ExternalSourceCard({ sources }: { sources: string[] }) {
 
 // ─────────────────────────────────────────────────────────────────
 // 客户终端方块（阶段 7 附加方块）
+// 外层：浅灰底虚线框"出口外"，明示"数据离开中台触达客户终端"
+// 内层：CustomerTerminalCard — App / Web / 第三方
+// 阶段 7 视觉（DESIGN.md §3.1 / §3.2）：
+//   - 上方阶段名"客户"由 StageColumn 顶部统一渲染
+//   - 中间是 API 网关服务卡（ServiceCardInline，infrastructure 深灰边）
+//   - 下方一条粗箭头（→）从 API 网关指向本方块
+//   - 本方块外再套一层虚线浅灰框，表示"出口外"（已离开中台）
 // ─────────────────────────────────────────────────────────────────
+
+function CustomerExitArrow() {
+  return (
+    <div
+      className="flex items-center justify-center w-full py-1"
+      aria-hidden="true"
+      data-role="customer-exit-arrow"
+    >
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 22 22"
+        fill="none"
+        className="shrink-0"
+      >
+        <path
+          d="M11 2 L11 17 M4 11 L11 18 L18 11"
+          stroke="#475569"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </div>
+  );
+}
 
 function CustomerTerminalCard() {
   return (
@@ -145,6 +179,20 @@ function CustomerTerminalCard() {
       <div className="text-svc-meta text-slate-600 leading-tight mt-1.5">
         App · Web · 第三方
       </div>
+    </div>
+  );
+}
+
+/** 阶段 7 客户终点区：粗箭头 + 虚线浅灰"出口外"框 + CustomerTerminalCard */
+function CustomerTerminalBlock() {
+  return (
+    <div
+      className="rounded-node border-[1.5px] border-dashed border-slate-300 bg-slate-50/60 px-2.5 py-2 w-full"
+      data-role="customer-exit-frame"
+      aria-label="客户终点 出口外"
+    >
+      <CustomerExitArrow />
+      <CustomerTerminalCard />
     </div>
   );
 }
@@ -277,7 +325,7 @@ function StageColumn({
                 />
               );
             })}
-            {stage.isCustomer && <CustomerTerminalCard />}
+            {stage.isCustomer && <CustomerTerminalBlock />}
           </div>
         )}
       </div>
