@@ -19,9 +19,11 @@
  *       关键流程：keyFlows 数组的 steps 渲染有序列表
  *       端口：HTTP / Metrics / Pprof 三个数字，等宽字体
  *       底部"收起 L3"按钮折叠回 L2
- *   - L4 入口按钮（占位，保持 disabled，下一 task 接）
+ *   - L4 区块（点击触发：window.open 打开 docs/<file>.md 原始文档，新 Tab）
+ *       无 sourceDoc 时按钮置灰 + hover 提示"暂无原始文档"
  *
- * 本任务（task_003_07）交付 L1 + L2 + L3，L4 入口按钮仍占位。
+ * 本任务（task_003_07）交付 L1 + L2 + L3；
+ * 本任务（task_003_08）补 L4 入口：点击 → window.open 新开 Tab 指向 src/raw-docs/<file>.md。
  *
  * 渐进披露 level 语义：
  *   level >= 2 → L2 展开
@@ -98,6 +100,30 @@ const serviceById = new Map<string, DrillService>(
   serviceList.map((s) => [s.id, s]),
 );
 
+/**
+ * 服务 id → 原始文档文件名映射（L4 跳转用）。
+ *
+ * 来源：src/raw-docs/ 实际文件名（与 docs/*.md 一致）。
+ * 约束：services.json 暂未落 sourceDoc 字段（任务边界外），故在此处一次性映射。
+ * 约定：与 service.id 一致的部分用小写连字符；只有 api-gateway 走全大写历史名，
+ *       public-opinion-scheduler 把连字符替换为下划线。
+ */
+const SERVICE_SOURCE_DOC: Record<string, string> = {
+  'api-gateway': 'GATEWAY_BEST_PRACTICES.md',
+  'auth-center': 'auth-center.md',
+  'crawler-platform': 'crawler-platform.md',
+  'data-service': 'data-service.md',
+  'opinion-service': 'opinion-service.md',
+  'phone-control': 'phone-control.md',
+  'public-opinion-scheduler': 'public_opinion_scheduler.md',
+  'tag-sense': 'tag-sense.md',
+};
+
+/** 解析服务对应的原始文档文件名；无对应文档返回 null（按钮置灰 + hover 提示）。 */
+function getServiceSourceDoc(serviceId: string): string | null {
+  return SERVICE_SOURCE_DOC[serviceId] ?? null;
+}
+
 /** 把 ChainPositionNode 解析为中文展示名（外部数据源走 EXTERNAL_SOURCE_LABELS）。 */
 function resolveNodeName(node: ChainPositionNode): string {
   if (node.isExternal) {
@@ -154,6 +180,26 @@ export function ServiceDrillDrawer({
   const hasKeyFlows = keyFlows.length > 0;
   const hasPorts = !!ports && (ports.http != null || ports.metrics != null || ports.pprof != null);
   const hasAnyL3 = hasTechStack || hasKeyFlows || hasPorts;
+
+  // L4 文档跳转：解析 service.id → 原始文档文件名（DESIGN.md §4.3 / §4.4）
+  // - 有 sourceDoc：按钮可点，hover 提示"将打开 docs/<file>.md 原始文档（新 Tab）"
+  // - 无 sourceDoc：按钮置灰，hover 提示"暂无原始文档"
+  const l4SourceDoc = getServiceSourceDoc(service.id);
+  const l4Disabled = !l4SourceDoc;
+  const l4Tooltip = l4SourceDoc
+    ? `将打开 docs/${l4SourceDoc} 原始文档（新 Tab）`
+    : '暂无原始文档';
+  const l4Subtitle = l4SourceDoc
+    ? `L4 文档 · ${l4SourceDoc}`
+    : 'L4 文档 · 暂无原始文档';
+
+  // 点击 → 新开 Tab 指向原始文档（Vite dev 模式：/src/raw-docs/ 直出 .md）
+  // 用 window.open + noopener,noreferrer 防安全漏洞
+  const handleOpenL4 = () => {
+    if (!l4SourceDoc) return;
+    const url = `/src/raw-docs/${l4SourceDoc}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
 
   return (
     <aside
@@ -455,15 +501,13 @@ export function ServiceDrillDrawer({
             <DrillEntryButton
               level={4}
               title="看原始设计文档"
-              subtitle="L4 文档 · docs/{service}.md"
-              active={level === 4}
-              disabled
-              onClick={() => onChangeLevel(4)}
+              subtitle={l4Subtitle}
+              active={false}
+              disabled={l4Disabled}
+              tooltip={l4Tooltip}
+              onClick={handleOpenL4}
             />
           </div>
-          <p className="text-svc-meta text-slate-400 mt-3 text-center">
-            L4 文档入口下一波任务接入
-          </p>
         </section>
       </div>
     </aside>
@@ -708,6 +752,8 @@ interface DrillEntryButtonProps {
   active: boolean;
   disabled: boolean;
   onClick: () => void;
+  /** 自定义 hover tooltip；未传则按 disabled 状态用默认提示。 */
+  tooltip?: string;
 }
 
 function DrillEntryButton({
@@ -717,6 +763,7 @@ function DrillEntryButton({
   active,
   disabled,
   onClick,
+  tooltip,
 }: DrillEntryButtonProps) {
   const baseCls =
     'flex flex-col items-start text-left px-3 py-2 rounded border transition-colors';
@@ -726,14 +773,18 @@ function DrillEntryButton({
     ? 'border-slate-700 bg-slate-50 cursor-pointer'
     : 'border-slate-200 bg-white hover:border-slate-400 hover:bg-slate-50 cursor-pointer';
 
+  // 自定义 tooltip 优先；缺省时按 L{n} 入口占位/展开 兜底
+  const fallbackTitle = disabled ? `L${level} 入口（不可用）` : `展开 L${level}`;
+  const htmlTitle = tooltip ?? fallbackTitle;
+
   return (
     <button
       type="button"
       onClick={onClick}
       disabled={disabled}
-      title={disabled ? `L${level} 入口（下一任务接入）` : `展开 L${level}`}
+      title={htmlTitle}
       className={`${baseCls} ${stateCls}`}
-      aria-label={`${title}${disabled ? '（占位）' : ''}`}
+      aria-label={`${title}${disabled ? '（不可用）' : ''}`}
     >
       <span className="text-sm font-medium text-slate-700">{title}</span>
       <span className="text-svc-meta text-slate-400 mt-0.5">{subtitle}</span>
