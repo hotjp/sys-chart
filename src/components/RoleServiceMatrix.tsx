@@ -161,8 +161,11 @@ function ServiceColumnHeader({
         'flex flex-col items-center justify-center',
         'h-14 px-2 rounded-md',
         'bg-white border border-slate-200 shadow-node',
+        'dark:bg-slate-800 dark:border-slate-700',
         'hover:bg-slate-50 hover:border-slate-300',
+        'dark:hover:bg-slate-700 dark:hover:border-slate-600',
         'focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-1',
+        'dark:focus-visible:ring-offset-slate-900',
         'transition-colors',
         // 跨切面高亮（task_006_02）：金边外环标识当前选中服务列
         isHighlighted
@@ -170,10 +173,10 @@ function ServiceColumnHeader({
           : '',
       ].join(' ')}
     >
-      <span className="text-svc-zh font-medium text-slate-800 leading-tight">
+      <span className="text-svc-zh font-medium text-slate-800 dark:text-slate-100 leading-tight">
         {service.name_zh}
       </span>
-      <span className="text-svc-meta text-slate-400 leading-tight mt-0.5">
+      <span className="text-svc-meta text-slate-400 dark:text-slate-500 leading-tight mt-0.5">
         {service.name_en}
       </span>
     </button>
@@ -193,12 +196,13 @@ function RoleRowHeader({ role }: { role: Role }) {
         'flex flex-col items-start justify-center',
         'h-12 px-3 rounded-md',
         'bg-slate-100 border border-slate-200',
+        'dark:bg-slate-800 dark:border-slate-700',
       ].join(' ')}
     >
-      <span className="text-svc-zh font-medium text-slate-800 leading-tight">
+      <span className="text-svc-zh font-medium text-slate-800 dark:text-slate-100 leading-tight">
         {role.name_zh}
       </span>
-      <span className="text-svc-meta text-slate-400 leading-tight mt-0.5">
+      <span className="text-svc-meta text-slate-400 dark:text-slate-500 leading-tight mt-0.5">
         {role.name_en}
       </span>
     </div>
