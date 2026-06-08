@@ -6,8 +6,10 @@
  *   - 阶段 5/6 共同构成"舆情判断"业务概念 → 金框高亮
  *   - 阶段 7 客户终点（出口通道 + 客户终端）
  *
- * 本文件硬编码业务链；不会随 docs 变化。后续 task_003_02 会让
- * `isGoldConcept` 由 services.json 的 `in_chain_concept` 字段驱动。
+ * 金框高亮（isGoldStage）由 services.json 中
+ * `in_chain_concept === '舆情判断'` 字段驱动：阶段里只要有一个服务
+ * 命中，金框就亮。后续 services.json 增减"舆情判断"覆盖服务时，
+ * 链路图会自动跟着亮，不需要再动本文件。
  */
 
 export interface ChainStage {
@@ -23,8 +25,6 @@ export interface ChainStage {
   dataState: string;
   /** 是否为外部（非中台）阶段，渲染时灰底虚线 */
   isExternal?: boolean;
-  /** 是否属于"舆情判断"业务概念，渲染时金框高亮 */
-  isGoldConcept?: boolean;
   /** 是否为客户终点，渲染时额外追加客户终端方块 */
   isCustomer?: boolean;
 }
@@ -61,14 +61,12 @@ export const CHAIN: ChainStage[] = [
     label: '标签化',
     services: ['tag-sense'],
     dataState: '标签化数据',
-    isGoldConcept: true,
   },
   {
     stage: 6,
     label: '业务应用',
     services: ['opinion-service'],
     dataState: '业务可调用',
-    isGoldConcept: true,
   },
   {
     stage: 7,
@@ -86,3 +84,35 @@ export const EXTERNAL_SOURCE_LABELS: Record<string, string> = {
   xiaohongshu: '小红书',
   douban: '豆瓣',
 };
+
+/** 业务概念名称（金框 + 阶段间连线标注共用） */
+export const GOLD_CONCEPT_NAME = '舆情判断';
+
+/** 业务概念配色（金 #D4AF37 / 浅金 #FEF3C7） */
+export const GOLD_CONCEPT_COLORS = {
+  /** 阶段 5+6 之间的连线标注文字 */
+  connectorLabel: `${GOLD_CONCEPT_NAME} ★ 业务概念`,
+  /** 浅金底（卡片底色，对应 tailwind bg-[#FEF3C7]） */
+  softBg: '#FEF3C7',
+  /** 金色描边（卡片/连线主色，对应 tailwind ring-[#D4AF37]） */
+  gold: '#D4AF37',
+} as const;
+
+interface ServiceLike {
+  id: string;
+  in_chain_concept?: string | null;
+}
+
+/**
+ * 判断一个阶段是否需要金框高亮：
+ * 遍历该 stage 承载的所有服务，只要任一服务的
+ * `in_chain_concept === GOLD_CONCEPT_NAME`，就返回 true。
+ *
+ * 这样 services.json 后续增减"舆情判断"覆盖服务时，链路图自动跟着亮。
+ */
+export function isGoldStage(stage: ChainStage, services: ServiceLike[]): boolean {
+  const goldSet = new Set(stage.services);
+  return services.some(
+    (svc) => goldSet.has(svc.id) && svc.in_chain_concept === GOLD_CONCEPT_NAME,
+  );
+}
