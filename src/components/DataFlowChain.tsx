@@ -41,21 +41,29 @@ const serviceById = new Map(serviceList.map((s) => [s.id, s]));
 
 // ─────────────────────────────────────────────────────────────────
 // 外部数据源卡片（阶段 1）
+// h-full 撑满列高，与服务卡片高度对齐（B1）
 // ─────────────────────────────────────────────────────────────────
 
 function ExternalSourceCard({ sources }: { sources: string[] }) {
   return (
-    <div className="rounded-node border border-dashed border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 shadow-node px-3 py-2.5 w-full">
+    <div className="rounded-node border border-dashed border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 shadow-node px-3 py-2.5 w-full h-full flex flex-col">
       <div className="text-svc-zh font-medium text-slate-600 dark:text-slate-200 leading-tight">
         外部数据源
       </div>
       <div className="text-svc-en text-slate-400 dark:text-slate-400 leading-tight mt-0.5">
         External Platforms
       </div>
-      <div className="text-svc-meta text-slate-500 leading-tight mt-1.5 space-y-0.5">
+      <div className="text-svc-meta text-slate-500 dark:text-slate-400 leading-snug mt-1.5 space-y-0.5">
         {sources.map((src) => (
           <div key={src}>· {EXTERNAL_SOURCE_LABELS[src] ?? src}</div>
         ))}
+      </div>
+      {/* 与服务卡片 4 行结构对齐：B1 高度统一 */}
+      <div className="text-svc-meta text-slate-500 dark:text-slate-400 leading-tight mt-auto pt-2">
+        阶段 1 原始
+      </div>
+      <div className="text-svc-meta text-slate-400 dark:text-slate-500 leading-tight mt-0.5">
+        · 外部数据
       </div>
     </div>
   );
@@ -66,30 +74,33 @@ function ExternalSourceCard({ sources }: { sources: string[] }) {
 // 外层：浅灰底虚线框"出口外"，明示"数据离开中台触达客户终端"
 // 内层：CustomerTerminalCard — App / Web / 第三方
 // 阶段 7 视觉（DESIGN.md §3.1 / §3.2）：
-//   - 上方阶段名"客户"由 StageColumn 顶部统一渲染
+//   - 上方阶段名"出口"由 StageColumn 顶部统一渲染
 //   - 中间是 API 网关服务卡（ServiceCard，infrastructure 深灰边）
-//   - 下方一条粗箭头（→）从 API 网关指向本方块
-//   - 本方块外再套一层虚线浅灰框，表示"出口外"（已离开中台）
+//   - 下方一条细箭头 + "离开中台"注释指向本方块（C2/C3 修复）
+//   - 本方块外再套一层虚线浅灰框，整体向右下偏移表达"出口外"（D1）
 // ─────────────────────────────────────────────────────────────────
 
 function CustomerExitArrow() {
   return (
     <div
-      className="flex items-center justify-center w-full py-1"
+      className="flex flex-col items-center justify-center w-full py-0.5"
       aria-hidden="true"
       data-role="customer-exit-arrow"
     >
+      <span className="text-[9px] tracking-wider text-slate-400 dark:text-slate-500 mb-0.5">
+        离开中台
+      </span>
       <svg
         width="22"
-        height="22"
-        viewBox="0 0 22 22"
+        height="12"
+        viewBox="0 0 22 12"
         fill="none"
         className="shrink-0"
       >
         <path
-          d="M11 2 L11 17 M4 11 L11 18 L18 11"
-          stroke="#475569"
-          strokeWidth="2"
+          d="M1 6 H17 M12 1 L18 6 L12 11"
+          stroke="#94A3B8"
+          strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
@@ -114,11 +125,12 @@ function CustomerTerminalCard() {
   );
 }
 
-/** 阶段 7 客户终点区：粗箭头 + 虚线浅灰"出口外"框 + CustomerTerminalCard */
+/** 阶段 7 客户终点区：细箭头 + 虚线浅灰"出口外"框 + CustomerTerminalCard
+ *  与上方 API 网关卡片左右对齐（D1 撤销偏移："出口外"语义靠虚线边框 + "离开中台"注释表达） */
 function CustomerTerminalBlock() {
   return (
     <div
-      className="rounded-node border-[1.5px] border-dashed border-slate-300 dark:border-slate-600 bg-slate-50/60 dark:bg-slate-900/40 px-2.5 py-2 w-full"
+      className="rounded-node border-[1.5px] border-dashed border-slate-300 dark:border-slate-600 bg-slate-50/40 dark:bg-slate-900/30 px-2.5 py-2 w-full"
       data-role="customer-exit-frame"
       aria-label="客户终点 出口外"
     >
@@ -164,30 +176,31 @@ function GoldConceptConnector() {
       data-gold-concept={GOLD_CONCEPT_NAME}
       aria-label={`${GOLD_CONCEPT_NAME} 业务概念连线`}
     >
+      {/* C1 修复：减小 pill 高度（py-1→py-0.5、字号 11→10），与普通箭头视觉重心对齐 */}
       <div
-        className="flex items-center gap-1 rounded-full border-[1.5px] bg-amber-100 dark:bg-amber-900/40 px-2.5 py-1 shadow-node transition-colors"
+        className="flex items-center gap-1 rounded-full border bg-amber-50 dark:bg-amber-900/30 px-2 py-0.5 shadow-sm transition-colors"
         style={{
           borderColor: GOLD_CONCEPT_COLORS.gold,
         }}
       >
         <span
-          className="text-[11px] font-semibold tracking-wide whitespace-nowrap"
+          className="text-[10px] font-semibold tracking-wide whitespace-nowrap"
           style={{ color: GOLD_CONCEPT_COLORS.gold }}
         >
           {GOLD_CONCEPT_COLORS.connectorLabel}
         </span>
         <svg
-          width="22"
-          height="12"
-          viewBox="0 0 22 12"
+          width="20"
+          height="10"
+          viewBox="0 0 20 10"
           fill="none"
           aria-hidden="true"
           className="shrink-0"
         >
           <path
-            d="M1 6 H17 M12 1 L18 6 L12 11"
+            d="M1 5 H15 M11 1 L16 5 L11 9"
             stroke={GOLD_CONCEPT_COLORS.gold}
-            strokeWidth="1.8"
+            strokeWidth="1.6"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
@@ -212,31 +225,32 @@ function StageColumn({
   highlightedId: string | null;
   onSelect: (id: string) => void;
 }) {
+  // A2 修复：外部阶段编号 slate-400 → slate-500（避免与金框色块混在一起看不清）
   const stageNumCls = isGold
     ? 'text-concept-gold'
     : stage.isExternal
-    ? 'text-slate-400'
+    ? 'text-slate-500'
     : 'text-slate-500';
 
   const labelCls = isGold
     ? 'text-slate-900 font-semibold'
     : 'text-slate-700 font-medium';
 
-  const dataStateCls = isGold
-    ? 'text-concept-gold font-medium'
-    : stage.isExternal
-    ? 'text-slate-400'
-    : 'text-slate-600';
+  // E2 修复：金框阶段底部"数据形态"改用普通灰色，避免与卡片金边形成二次强调
+  const dataStateCls =
+    stage.isExternal
+      ? 'text-slate-500'
+      : 'text-slate-700 font-medium';
 
   return (
     <div
       className="flex flex-col items-stretch min-w-[140px] flex-1"
       data-stage={stage.stage}
     >
-      {/* 顶部：阶段编号 + 阶段名 */}
-      <div className="text-center pb-3">
-        <div className={`text-xs font-mono ${stageNumCls}`}>[{stage.stage}]</div>
-        <div className={`text-sm mt-0.5 ${labelCls}`}>{stage.label}</div>
+      {/* A1 修复：阶段编号 [N] + 阶段名 同行排（items-baseline 保持基线对齐） */}
+      <div className="flex items-baseline justify-center gap-1.5 pb-3">
+        <span className={`text-xs font-mono ${stageNumCls}`}>[{stage.stage}]</span>
+        <span className={`text-sm ${labelCls}`}>{stage.label}</span>
       </div>
 
       {/* 中部：承载方块（外部数据源 / 服务卡片们 / 客户终端） */}
@@ -244,7 +258,7 @@ function StageColumn({
         {stage.isExternal && stage.externalSources ? (
           <ExternalSourceCard sources={stage.externalSources} />
         ) : (
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2 h-full">
             {stage.services.map((id) => {
               const svc = serviceById.get(id);
               if (!svc) return null;
@@ -264,10 +278,12 @@ function StageColumn({
         )}
       </div>
 
-      {/* 底部：数据形态 */}
-      <div className="text-center pt-3 mt-1 border-t border-dashed border-slate-200">
-        <div className="text-svc-meta text-slate-400 leading-tight">数据形态</div>
-        <div className={`text-svc-en leading-tight mt-0.5 ${dataStateCls}`}>
+      {/* E1 修复：底部"数据形态"主次分明 —— 标签小灰、值中等权重 */}
+      <div className="text-center pt-3 mt-2 border-t border-dashed border-slate-200/80 dark:border-slate-700/60">
+        <div className="text-[9px] uppercase tracking-[0.12em] text-slate-400 dark:text-slate-500 leading-tight">
+          数据形态
+        </div>
+        <div className={`text-xs leading-tight mt-1 ${dataStateCls}`}>
           {stage.dataState}
         </div>
       </div>
@@ -293,7 +309,7 @@ export function DataFlowChain({
   const { highlightedId } = useHighlightedService();
 
   return (
-    <section className="w-full" aria-label="数据流转 7 段链路">
+    <section className="w-full mt-6" aria-label="数据流转 7 段链路">
       {/* 顶部 Banner 由父级 App.tsx 统一渲染（避免重复） */}
 
       {/* 7 段横排 */}

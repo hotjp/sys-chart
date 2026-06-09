@@ -73,17 +73,27 @@ export function FacetTabBar({ facet, setFacet }: FacetTabBarProps) {
                 : 'bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-800 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-slate-100',
             ].join(' ')}
           >
-            <span className="flex items-baseline gap-1.5">
-              <span>切面 {FACETS.findIndex((x) => x.key === f.key) + 1}</span>
-              <span aria-hidden="true" className="opacity-50">·</span>
+            <span className="flex items-center gap-2">
+              {/* G2 修复：阶段编号做方块徽章，与名称主体区分 */}
+              <span
+                className={[
+                  'inline-flex items-center justify-center rounded text-[10px] font-bold leading-none px-1.5 py-0.5',
+                  isActive
+                    ? 'bg-amber-400 text-slate-900'
+                    : 'bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-300',
+                ].join(' ')}
+              >
+                {FACETS.findIndex((x) => x.key === f.key) + 1}
+              </span>
               <span>{f.label}</span>
             </span>
 
-            {/* 当前 Tab 底部金色下划线（舆情判断 / 业务概念视觉锚点一致：#D4AF37） */}
+            {/* G1 修复：底部金色下划线在深色底上看不见 —— 改用更亮的 amber-300 + 2px */}
             {isActive && (
               <span
                 aria-hidden="true"
-                className="absolute left-2 right-2 -bottom-px h-0.5 bg-concept-gold rounded-full"
+                className="absolute left-2 right-2 -bottom-[2px] h-[2px] rounded-full"
+                style={{ backgroundColor: '#FCD34D' }}
               />
             )}
           </button>

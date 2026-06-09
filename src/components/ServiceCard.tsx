@@ -94,9 +94,11 @@ export function ServiceCard({
 
   // ─── 容器边框 / 底色 ───────────────────────────────────────
   // 优先级：金框 > 客户终点（灰底）> 业务域边框（白底）
+  // 金框版：白底 + 金色描边 + 左侧 3px 金条作为视觉锚点（弱化原"整片金底"过重感）
   let containerCls: string;
   if (isGold) {
-    containerCls = 'border-[1.5px] border-concept-gold bg-concept-gold-soft dark:bg-amber-900/40';
+    containerCls =
+      'border border-r-[1.5px] border-t-[1.5px] border-b-[1.5px] border-concept-gold border-l-[3px] bg-white dark:bg-slate-800';
   } else if (isCustomer) {
     containerCls = 'border-[1.5px] border-slate-400 bg-slate-200 dark:bg-slate-700 dark:border-slate-500';
   } else {
@@ -118,10 +120,8 @@ export function ServiceCard({
     ? 'text-svc-zh font-semibold text-slate-700 dark:text-slate-200'
     : 'text-svc-zh font-medium text-slate-800 dark:text-slate-100';
 
-  // ─── 链阶段行：默认走 slate-500；金框版把"金框"标识用金色提到尾部 ─
-  const stageCls = isGold
-    ? 'text-svc-meta text-slate-500 dark:text-slate-400'
-    : 'text-svc-meta text-slate-500 dark:text-slate-400';
+  // ─── 链阶段行：默认走 slate-500 ──────────────────────────────
+  const stageCls = 'text-svc-meta text-slate-500 dark:text-slate-400';
 
   // ─── 业务域行：最小灰，永远是 slate-400 ─────────────────────
   const domainCls = 'text-svc-meta text-slate-400 dark:text-slate-500';
@@ -136,7 +136,7 @@ export function ServiceCard({
 
   return (
     <div
-      className={`rounded-node ${containerCls} ${highlightCls} shadow-node px-3 py-2.5 w-full ${
+      className={`relative rounded-node ${containerCls} ${highlightCls} shadow-node px-3 py-2.5 w-full h-full flex flex-col ${
         onClick ? 'cursor-pointer hover:shadow-md transition-shadow' : ''
       } focus:outline-none focus:ring-2 focus:ring-slate-400`}
       title={title}
@@ -156,6 +156,21 @@ export function ServiceCard({
           : undefined
       }
     >
+      {/* 金框版右上角徽章：「★ 金框」pill（B3 修复：原嵌在阶段行尾部、读起来别扭） */}
+      {isGold && (
+        <span
+          className="absolute -top-1.5 right-2 inline-flex items-center gap-0.5 rounded-full border bg-amber-50 dark:bg-amber-900/50 px-1.5 py-px text-[9px] font-semibold tracking-wide shadow-sm"
+          style={{
+            borderColor: GOLD_CONCEPT_COLORS.gold,
+            color: GOLD_CONCEPT_COLORS.gold,
+          }}
+          aria-hidden="true"
+        >
+          <span>★</span>
+          <span>金框</span>
+        </span>
+      )}
+
       {/* 1. 中文名 16px */}
       <div className={`${zhCls} leading-tight`}>{service.name_zh}</div>
 
@@ -164,21 +179,13 @@ export function ServiceCard({
         {service.name_en}
       </div>
 
-      {/* 3. 链阶段 10px 更小灰（链阶段名 / 金框版附 ★ 标识） */}
+      {/* 3. 链阶段 10px 更小灰（链阶段名） */}
       <div className={`${stageCls} leading-tight mt-1.5`}>
         阶段{service.chain_stage ?? '—'} {service.chain_stage_label}
-        {isGold && (
-          <span
-            className="font-medium ml-1"
-            style={{ color: GOLD_CONCEPT_COLORS.gold }}
-          >
-            ★ 金框
-          </span>
-        )}
       </div>
 
-      {/* 4. 业务域 10px 最小灰 */}
-      <div className={`${domainCls} leading-tight mt-0.5`}>
+      {/* 4. 业务域 10px 最小灰 —— mt-auto 推到底部，让卡片视觉填充 */}
+      <div className={`${domainCls} leading-tight mt-auto pt-1`}>
         · {service.domain_label}
       </div>
     </div>

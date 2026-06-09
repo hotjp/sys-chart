@@ -9,52 +9,35 @@
  *       🏷️ 所属业务域：{domain_label}
  *       🎯 中台角色：{role_in_midplatform}
  *       ✨ 接入它能省什么：{access_value.map 渲染 bullet}
- *   - L2 区块（中色 bg-[#E2E8F0]，点 L2 入口展开）：
- *       横向三段：上游服务名 → 当前服务（高亮）→ 下游服务名
- *       上方"上游 / （当前） / 下游"标签
- *       中间连线带 (dataState) 数据形态过渡文字
- *       底部"收起 L2"按钮折叠回 L1
  *   - L3 区块（深色 bg-slate-900 text-slate-100，等宽字体 font-mono，13~14px）：
  *       技术栈：techStack 按 类别 + 值 渲染列表
  *       关键流程：keyFlows 数组的 steps 渲染有序列表
  *       端口：HTTP / Metrics / Pprof 三个数字，等宽字体
- *       底部"收起 L3"按钮折叠回 L2
+ *       底部"收起 L3"按钮折叠回 L1
  *   - L4 区块（点击触发：window.open 打开 docs/<file>.md 原始文档，新 Tab）
  *       无 sourceDoc 时按钮置灰 + hover 提示"暂无原始文档"
  *
- * 本任务（task_003_07）交付 L1 + L2 + L3；
- * 本任务（task_003_08）补 L4 入口：点击 → window.open 新开 Tab 指向 src/raw-docs/<file>.md。
- *
  * 渐进披露 level 语义：
- *   level >= 2 → L2 展开
- *   level >= 3 → L3 展开（L2 也保持展开）
+ *   level >= 3 → L3 展开
+ *   （L2 关系视图已删除：上下游关系直接看主图切面 1，无需在 480px 抽屉里重画）
  *
  * 本任务（task_003_14）补下钻层级色阶与圆点视觉（DESIGN.md §4.5）：
  *   - L1 浅色区块  bg-canvas       (#F8FAFC)
- *   - L2 中色区块  bg-slate-200    (#E2E8F0)
  *   - L3 深色区块  bg-slate-900    (#1E293B) + text-slate-100
- *   - L1/L2/L3 区块头 + 入口按钮：DrillLevelDot 渲染圆点
+ *   - L1/L3 区块头 + 入口按钮：DrillLevelDot 渲染圆点
  *       currentLevel >= level → 实心圆（当前层级）
  *       currentLevel <  level → 空心圆（未展开）
  *   - L4 入口按钮不显示圆点（无 level 状态，触发新 Tab 跳文档）
  */
 
-import { Fragment, lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import type { DrillLevel, FacetKey } from '../hooks/useServiceState';
-import services from '../data/services.json';
 
 // MarkdownViewer 按需加载：marked (~30KB) 与本组件仅在用户首次点 L4 时下载
 // 不影响首屏与 chain/roles/domain/arch 切面切换的体积预算
 const MarkdownViewer = lazy(() =>
   import('./MarkdownViewer').then((m) => ({ default: m.MarkdownViewer })),
 );
-import {
-  CHAIN,
-  EXTERNAL_SOURCE_LABELS,
-  getChainPosition,
-  type ChainPosition,
-  type ChainPositionNode,
-} from '../data/chain';
 import { ChainBreadcrumb } from './ChainBreadcrumb';
 import {
   getCrossFacetLinks,
@@ -121,12 +104,6 @@ interface ServiceDrillDrawerProps {
 
 const STAGE_TOTAL = 7;
 
-// 服务查找表：用于把 getChainPosition 返回的 rawId 解析为展示名
-const serviceList = services as DrillService[];
-const serviceById = new Map<string, DrillService>(
-  serviceList.map((s) => [s.id, s]),
-);
-
 /**
  * 服务 id → 原始文档文件名映射（L4 跳转用）。
  *
@@ -151,14 +128,6 @@ function getServiceSourceDoc(serviceId: string): string | null {
   return SERVICE_SOURCE_DOC[serviceId] ?? null;
 }
 
-/** 把 ChainPositionNode 解析为中文展示名（外部数据源走 EXTERNAL_SOURCE_LABELS）。 */
-function resolveNodeName(node: ChainPositionNode): string {
-  if (node.isExternal) {
-    return EXTERNAL_SOURCE_LABELS[node.displayId] ?? node.displayId;
-  }
-  return serviceById.get(node.displayId)?.name_zh ?? node.displayId;
-}
-
 export function ServiceDrillDrawer({
   service,
   level,
@@ -181,23 +150,14 @@ export function ServiceDrillDrawer({
     ? `阶段${service.chain_stage} ${service.chain_stage_label}`
     : service.chain_stage_label;
 
-  // L2 关系视图数据：不在 CHAIN 中的服务返回 null
-  const position: ChainPosition | null = hasChainStage
-    ? getChainPosition(service.id, CHAIN)
-    : null;
+  // L2 关系视图已删除：上下游关系直接看主图切面 1，不在 480px 抽屉里重画
 
-  // 渐进披露：level >= 2 → L2 展开；level >= 3 → L3 展开（L2 也保持展开）
-  const l2Expanded = level >= 2;
+  // 渐进披露：level >= 3 → L3 展开
   const l3Expanded = level >= 3;
 
-  // L2 入口按钮：在 L2/L3 → 1（收起），在 L1 → 2（展开）
-  const toggleL2 = () => {
-    onChangeLevel(l2Expanded ? 1 : 2);
-  };
-
-  // L3 入口按钮：展开时回退到 L2（保留 L2 展开），未展开时跳到 L3
+  // L3 入口按钮：展开时回退到 L1，未展开时跳到 L3
   const toggleL3 = () => {
-    onChangeLevel(l3Expanded ? 2 : 3);
+    onChangeLevel(l3Expanded ? 1 : 3);
   };
 
   // L3 技术视图数据可用性（DESIGN.md §10.1）
@@ -303,7 +263,7 @@ export function ServiceDrillDrawer({
         </section>
       )}
 
-      {/* 主体：L1 业务视图（默认）+ L2 关系视图（展开） */}
+      {/* 主体：L1 业务视图（默认）+ L3 技术视图（展开） */}
       <div className="flex-1 overflow-y-auto">
         {/* L1 区块：浅色背景 */}
         <section
@@ -391,47 +351,6 @@ export function ServiceDrillDrawer({
             </div>
           </div>
         </section>
-
-        {/* L2 关系区块：中色背景（仅展开时渲染） */}
-        {l2Expanded && (
-          <section
-            id="l2-relations"
-            className="bg-slate-200 dark:bg-slate-700 px-6 py-5 border-t border-slate-300 dark:border-slate-600"
-            aria-label="L2 关系"
-            data-level="2"
-          >
-            <div className="flex items-center gap-2 mb-3">
-              {/* L2 仅在 level >= 2 渲染区块；进入时 currentLevel >= 2 → 实心圆点 */}
-              <DrillLevelDot level={2} currentLevel={level} tone="dark" />
-              <span className="text-sm font-semibold text-slate-700 dark:text-slate-100">
-                L2 关系
-              </span>
-              <span className="text-svc-meta text-slate-500 dark:text-slate-300 ml-1">
-                · 已展开
-              </span>
-            </div>
-
-            {position ? (
-              <L2RelationView position={position} />
-            ) : (
-              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                该服务不在 7 段数据流链路中（chain_stage 为空），
-                没有上下游关系可以展示。
-              </p>
-            )}
-
-            <div className="mt-4 flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={toggleL2}
-                className="text-sm px-3 py-1.5 rounded border border-slate-400 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-500 dark:bg-slate-600 dark:text-slate-100 dark:hover:bg-slate-500 transition-colors"
-                aria-label="收起 L2"
-              >
-                ▲ 收起 L2
-              </button>
-            </div>
-          </section>
-        )}
 
         {/* L3 技术区块：深色背景 + 等宽字体（仅展开时渲染） */}
         {l3Expanded && (
@@ -560,21 +479,12 @@ export function ServiceDrillDrawer({
           </section>
         )}
 
-        {/* 底部：L2 / L3 / L4 入口按钮 */}
+        {/* 底部：L3 / L4 入口按钮 */}
         <section
           className="px-6 py-5 border-t border-slate-200 dark:border-slate-700"
           aria-label="下钻入口"
         >
           <div className="rounded-node border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/40 p-3 flex flex-col gap-2">
-            <DrillEntryButton
-              level={2}
-              currentLevel={level}
-              title={l2Expanded ? '收起 L2 关系' : '看它在数据流里怎么连'}
-              subtitle="L2 关系 · 上下游依赖"
-              active={l2Expanded}
-              disabled={false}
-              onClick={toggleL2}
-            />
             <DrillEntryButton
               level={3}
               currentLevel={level}
@@ -623,235 +533,8 @@ export function ServiceDrillDrawer({
 }
 
 // ─────────────────────────────────────────────────────────────────
-// L2 关系视图（横向三段：上游 → 当前 → 下游）
+// DrillEntryButton — L3 / L4 入口按钮（DESIGN.md §4.5）
 // ─────────────────────────────────────────────────────────────────
-
-interface L2NodeCardProps {
-  node: ChainPositionNode;
-  isCurrent?: boolean;
-  /** 卡片右上角小标签（如"上游" / "下游"） */
-  roleLabel?: string;
-}
-
-function L2NodeCard({ node, isCurrent = false, roleLabel }: L2NodeCardProps) {
-  const name = resolveNodeName(node);
-  const enName = node.isExternal ? 'External' : '';
-  const isGold = !node.isExternal && node.stage === 5; // 阶段 5 当前节点高亮
-
-  return (
-    <div
-      className={[
-        'rounded border px-2.5 py-1.5 min-w-[88px] text-center bg-white dark:bg-slate-800',
-        isCurrent
-          ? 'border-slate-700 ring-2 ring-slate-700/30 dark:border-slate-300 dark:ring-slate-300/30'
-          : isGold
-          ? 'border-concept-gold bg-concept-gold-soft dark:bg-amber-900/40'
-          : node.isExternal
-          ? 'border-dashed border-slate-400 bg-slate-50 dark:border-slate-500 dark:bg-slate-700'
-          : 'border-slate-300 dark:border-slate-600',
-      ].join(' ')}
-      data-stage={node.stage}
-      data-role={isCurrent ? 'current' : node.isExternal ? 'external' : 'service'}
-    >
-      {roleLabel && (
-        <div className="text-svc-meta text-slate-500 dark:text-slate-400 leading-tight">
-          {roleLabel}
-        </div>
-      )}
-      <div className="text-svc-zh font-semibold text-slate-800 dark:text-slate-100 leading-tight truncate">
-        {name}
-      </div>
-      <div className="text-svc-meta text-slate-500 dark:text-slate-400 leading-tight mt-0.5">
-        阶段{node.stage} · {node.stageLabel}
-      </div>
-      {enName && (
-        <div className="text-[10px] text-slate-400 dark:text-slate-500 leading-tight mt-0.5 truncate">
-          {enName}
-        </div>
-      )}
-    </div>
-  );
-}
-
-/** 段间箭头：左边 dataState + → + 右边 dataState */
-function RelationArrow({ label }: { label: string }) {
-  return (
-    <div
-      className="flex flex-col items-center justify-center px-1 shrink-0"
-      aria-hidden="true"
-    >
-      <div className="text-svc-meta text-slate-500 leading-none">({label})</div>
-      <svg width="34" height="14" viewBox="0 0 34 14" fill="none">
-        <path
-          d="M1 7 H28 M23 2 L29 7 L23 12"
-          stroke="#475569"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    </div>
-  );
-}
-
-/**
- * 一组同阶段节点（用于 stage 1 外部数据源：4 个源叠在一列）
- * 默认按列排版，名字纵向堆叠，顶部小标题"外部数据源 (n)"
- */
-function L2NodeColumn({
-  nodes,
-  columnLabel,
-}: {
-  nodes: ChainPositionNode[];
-  columnLabel: string;
-}) {
-  if (nodes.length === 0) {
-    return (
-      <div className="rounded border border-dashed border-slate-400 bg-slate-50 dark:border-slate-500 dark:bg-slate-700 px-2.5 py-2 min-w-[88px] text-center">
-        <div className="text-svc-meta text-slate-500 dark:text-slate-400 leading-tight">
-          {columnLabel}
-        </div>
-        <div className="text-svc-zh text-slate-500 dark:text-slate-400 leading-tight mt-1">
-          （无）
-        </div>
-      </div>
-    );
-  }
-
-  // 单节点：直接用 L2NodeCard
-  if (nodes.length === 1) {
-    return <L2NodeCard node={nodes[0]} roleLabel={columnLabel} />;
-  }
-
-  // 多节点：纵向堆叠
-  return (
-    <div
-      className="rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2 py-1.5 min-w-[100px]"
-      data-column-kind={nodes[0].isExternal ? 'external' : 'service'}
-    >
-      <div className="text-svc-meta text-slate-500 dark:text-slate-400 leading-tight text-center">
-        {columnLabel}
-      </div>
-      <div className="mt-1 flex flex-col gap-1">
-        {nodes.map((n) => (
-          <div
-            key={n.id}
-            className={[
-              'rounded px-2 py-1 text-center',
-              n.isExternal
-                ? 'border border-dashed border-slate-400 bg-slate-50 dark:border-slate-500 dark:bg-slate-700'
-                : 'border border-slate-300 bg-white dark:border-slate-600 dark:bg-slate-800',
-            ].join(' ')}
-            data-stage={n.stage}
-          >
-            <div className="text-[13px] font-medium text-slate-800 dark:text-slate-100 leading-tight">
-              {resolveNodeName(n)}
-            </div>
-            <div className="text-svc-meta text-slate-500 dark:text-slate-400 leading-tight mt-0.5">
-              阶段{n.stage} · {n.stageLabel}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function L2RelationView({ position }: { position: ChainPosition }) {
-  // 箭头上的数据形态文字：
-  // - 进入当前：上一阶段（upstream 最后一节点的 stage）的 dataState
-  // - 离开当前：当前阶段的 dataState
-  const incomingDataState = position.upstream.length
-    ? position.upstream[position.upstream.length - 1].dataState
-    : null;
-  const outgoingDataState =
-    position.downstream.length > 0 ? position.current.dataState : null;
-
-  // 上游 / 下游"列"按 stage 聚合：相同 stage 的节点归到同一列
-  // 阶段 1 外部数据源：4 个源合在一列
-  // 其它阶段：单服务单列
-  const upstreamColumnKind = position.upstream.length
-    ? position.upstream[0].isExternal
-      ? 'external'
-      : 'service'
-    : 'empty';
-  const downstreamColumnKind = position.downstream.length
-    ? position.downstream[0].isExternal
-      ? 'external'
-      : 'service'
-    : 'empty';
-
-  // 上游 / 下游"列"标题
-  const upstreamColumnTitle =
-    upstreamColumnKind === 'external'
-      ? `外部数据源 (${position.upstream.length})`
-      : position.upstream.length > 1
-      ? `上游 · 阶段${position.upstream[0].stage} ${position.upstream[0].stageLabel}`
-      : '上游';
-  const downstreamColumnTitle =
-    downstreamColumnKind === 'external'
-      ? `外部数据源 (${position.downstream.length})`
-      : position.downstream.length > 1
-      ? `下游 · 阶段${position.downstream[0].stage} ${position.downstream[0].stageLabel}`
-      : '下游';
-
-  return (
-    <div className="text-sm leading-relaxed text-slate-700 dark:text-slate-200" data-testid="l2-relations">
-      {/* 横向三段：上游列 → 当前卡 → 下游列 */}
-      <div className="flex items-center gap-1 flex-wrap">
-        <L2NodeColumn
-          nodes={position.upstream}
-          columnLabel={upstreamColumnTitle}
-        />
-        {incomingDataState ? (
-          <RelationArrow label={incomingDataState} />
-        ) : (
-          <div className="text-svc-meta text-slate-400 dark:text-slate-500 px-1">（起点）</div>
-        )}
-        <L2NodeCard node={position.current} isCurrent roleLabel="（当前）" />
-        {outgoingDataState ? (
-          <RelationArrow label={outgoingDataState} />
-        ) : (
-          <div className="text-svc-meta text-slate-400 dark:text-slate-500 px-1">（终点）</div>
-        )}
-        <L2NodeColumn
-          nodes={position.downstream}
-          columnLabel={downstreamColumnTitle}
-        />
-      </div>
-
-      {/* 底部说明：上 / 下游聚合标签 */}
-      <div className="mt-3 text-svc-meta text-slate-600 dark:text-slate-300 space-y-1">
-        {position.upstream.length > 0 && (
-          <div>
-            <span className="text-slate-500 dark:text-slate-400">上游：</span>
-            {position.upstream.map((n, idx) => (
-              <Fragment key={n.id}>
-                {idx > 0 && <span className="text-slate-400 dark:text-slate-500"> · </span>}
-                <span>
-                  {resolveNodeName(n)}（阶段{n.stage} {n.stageLabel}）
-                </span>
-              </Fragment>
-            ))}
-          </div>
-        )}
-        {position.downstream.length > 0 && (
-          <div>
-            <span className="text-slate-500 dark:text-slate-400">下游：</span>
-            {position.downstream.map((n, idx) => (
-              <Fragment key={n.id}>
-                {idx > 0 && <span className="text-slate-400 dark:text-slate-500"> · </span>}
-                <span>
-                  {resolveNodeName(n)}（阶段{n.stage} {n.stageLabel}）
-                </span>
-              </Fragment>
-            ))}
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
 
 interface DrillEntryButtonProps {
   level: DrillLevel;

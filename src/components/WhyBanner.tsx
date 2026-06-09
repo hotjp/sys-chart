@@ -102,14 +102,14 @@ export function WhyBanner({ text, tone = 'gold', bullets, summary }: WhyBannerPr
       style={{ borderLeftColor: styles.accent }}
     >
       <p
-        className="text-base leading-relaxed text-slate-800 dark:text-slate-100"
+        className="text-[15px] leading-[1.75] text-slate-800 dark:text-slate-100"
         data-why-banner-text="true"
       >
         {text}
       </p>
       {hasBullets && (
         <ul
-          className="mt-3 space-y-1.5 pl-5 text-base leading-relaxed text-slate-800 dark:text-slate-100 list-disc marker:text-slate-400 dark:marker:text-slate-500"
+          className="mt-2.5 space-y-1.5 pl-5 text-[15px] leading-[1.75] text-slate-800 dark:text-slate-100 list-disc marker:text-slate-400 dark:marker:text-slate-500"
           data-why-banner-bullets="true"
         >
           {bullets!.map((item, idx) => (
@@ -120,8 +120,9 @@ export function WhyBanner({ text, tone = 'gold', bullets, summary }: WhyBannerPr
         </ul>
       )}
       {summary && (
+        // F1 修复：text 与 summary 间距 mt-3 → mt-2.5；summary 用金色字强调业务概念
         <p
-          className="mt-3 text-base leading-relaxed font-medium text-slate-800 dark:text-slate-100"
+          className="mt-2.5 text-[14px] leading-[1.7] font-medium text-slate-700 dark:text-slate-200"
           data-why-banner-summary="true"
         >
           {summary}

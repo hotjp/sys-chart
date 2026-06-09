@@ -227,7 +227,7 @@ export function GlobalSearch({ shortcutHint }: GlobalSearchProps) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="fixed top-4 right-6 z-40 inline-flex items-center gap-2 rounded-md border border-slate-200 bg-white/90 dark:border-slate-700 dark:bg-slate-800/90 px-3 py-1.5 text-xs text-slate-600 dark:text-slate-300 shadow-node backdrop-blur hover:bg-white hover:text-slate-800 dark:hover:bg-slate-700 dark:hover:text-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+        className="fixed top-10 right-20 z-40 inline-flex items-center gap-2 rounded-md border border-slate-200 bg-white/90 dark:border-slate-700 dark:bg-slate-800/90 px-3 py-1.5 text-xs text-slate-600 dark:text-slate-300 shadow-node backdrop-blur hover:bg-white hover:text-slate-800 dark:hover:bg-slate-700 dark:hover:text-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
         aria-label="打开全局搜索"
         data-testid="global-search-trigger"
       >

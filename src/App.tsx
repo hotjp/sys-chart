@@ -83,21 +83,27 @@ function App() {
           <h1 className="text-2xl font-semibold text-slate-800 dark:text-slate-100">
             通明星球 · 中台业务全景
           </h1>
-          <p className="text-svc-en text-slate-500 dark:text-slate-400 mt-1">
-            共 {serviceCount} 个服务 · 5 切面 · 5 级下钻
-          </p>
-          <p className="text-svc-en text-slate-500 dark:text-slate-300 mt-1">
-            URL state · service=<span data-testid="url-service">{service ?? '∅'}</span>{' '}
-            · level=<span data-testid="url-level">{level}</span> · facet=
-            <span data-testid="url-facet">{facet}</span>
-            <span className="ml-3" data-testid="theme-state">
-              theme=<span data-theme={theme}>{theme}</span>
-            </span>
+          {/* H2 修复：副标题加 font-medium + 略提色，避免被当成脚注 */}
+          <p className="text-sm font-medium text-slate-500 dark:text-slate-400 mt-1.5">
+            共 <span className="text-slate-700 dark:text-slate-200 font-semibold">{serviceCount}</span> 个服务 · 5 切面 · 5 级下钻
           </p>
         </div>
         {/* 暗色模式开关：Header 右上角（task_006_03） */}
         <ThemeToggle theme={theme} onToggle={toggleTheme} />
       </header>
+
+      {/* H1 修复：URL state 调试行从 Header 抽出到独立小条，靠右、缩小、淡色 monospace */}
+      <div
+        className="mb-4 -mt-4 flex justify-end"
+        data-testid="url-state-bar"
+      >
+        <p className="text-[10px] font-mono text-slate-300 dark:text-slate-600 tracking-tight">
+          URL · service=<span data-testid="url-service" className="text-slate-500 dark:text-slate-400">{service ?? '∅'}</span>
+          {' · '}level=<span data-testid="url-level" className="text-slate-500 dark:text-slate-400">{level}</span>
+          {' · '}facet=<span data-testid="url-facet" className="text-slate-500 dark:text-slate-400">{facet}</span>
+          {' · '}theme=<span data-theme={theme} className="text-slate-500 dark:text-slate-400">{theme}</span>
+        </p>
+      </div>
 
       {/* 切面切换：保留 service + level（FacetTabBar 内部已接 setFacet） */}
       <FacetTabBar facet={facet} setFacet={setFacet} />
@@ -107,8 +113,8 @@ function App() {
         <>
           <WhyBanner
             tone="gold"
-            text="整个中台就干一件事：让数据从中游走到下游时，变得越来越值钱。原始 → 采集 → 调度 → 标准化 → 标签化 → 业务应用 → 客户，每走一步就多一份价值。搭好之后，新业务接入只需要接 API，不用自己爬、自己清洗、自己打标。"
-            summary="「舆情判断」= 阶段 5（标签化）+ 阶段 6（业务应用）两个金框环节，一眼可见。"
+            text="整个中台就干一件事：让数据从中游走到下游时，变得越来越值钱。原始 → 采集 → 调度 → 标准化 → 标签化 → 业务应用 → 出口，每走一步就多一份价值。搭好之后，新业务接入只需要接 API，不用自己爬、自己清洗、自己打标。"
+            summary="「舆情判断」= 阶段 5 标签化 + 阶段 6 业务应用，看金框即可。"
           />
           <DataFlowChain onSelectService={handleSelectService} />
         </>
@@ -118,7 +124,7 @@ function App() {
         <>
           <WhyBanner
             tone="gray"
-            text="9 个服务不是拍脑袋拆的，是按业务域组织的——5 个域、5 个团队、5 条业务线，互不拖后腿。谁要改什么、影响范围多大，看图就知道。"
+            text="9 个服务按业务域归位，对应 5 域、5 团队、5 业务线——各管一摊、独立演进。改动落在哪、影响范围多大，图上一目了然。"
           />
           <DomainMap onServiceSelect={handleSelectService} />
         </>
