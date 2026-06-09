@@ -39,6 +39,7 @@ interface Service {
   in_chain_concept: string | null;
   role_in_midplatform: string;
   access_value: string[];
+  owner?: string;
 }
 
 const serviceList = services as Service[];

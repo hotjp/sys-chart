@@ -66,6 +66,8 @@ export interface DrillService {
   in_chain_concept: string | null;
   role_in_midplatform: string;
   access_value: string[];
+  /** 当前负责人（可选；缺失时不显示该行） */
+  owner?: string;
   // L3 技术视图字段（来自 services.json，可选；DESIGN.md §10.1）
   techStack?: TechStackItem[];
   keyFlows?: KeyFlow[];
@@ -334,6 +336,19 @@ export function ServiceDrillDrawer({
               <span className="font-medium text-slate-800 dark:text-slate-100">所属业务域：</span>
               <span className="text-slate-700 dark:text-slate-200">{service.domain_label}</span>
             </div>
+
+            {/* 👤 当前负责人（可选字段；缺失则整行不渲染） */}
+            {service.owner && (
+              <div>
+                <span aria-hidden="true" className="mr-1.5">
+                  👤
+                </span>
+                <span className="font-medium text-slate-800 dark:text-slate-100">
+                  当前负责人：
+                </span>
+                <span className="text-slate-700 dark:text-slate-200">{service.owner}</span>
+              </div>
+            )}
 
             {/* 🎯 中台角色 */}
             <div>
