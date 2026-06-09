@@ -12,12 +12,11 @@
  *   - 复用 useServiceState 会带来双订阅（setService 调用两次），不如直接读 URL。
  *
  * 与 useServiceState 的同步保证：
- *   - useServiceState 用 useEffect 写 URL（render 后才落盘），
- *     所以"setService → 下一次 render"之间会有一帧的延迟。
- *   - 本 hook 用 useEffect（无依赖）每次 render 后都重读一次 URL，
- *     触发自身一次 re-render 把 highlight 同步到位；
- *     对人眼是 1 帧延迟（~16ms），不可感知。
+ *   - useServiceState.setService / setLevel / setFacet 现在在 updater 内同步 writeToUrl，
+ *     所以"setService → 同一帧重渲染"之间没有延迟；
+ *     本 hook 在新一次 render 时读 URL 就能拿到新 service。
  *   - popstate 监听器处理浏览器前进/后退。
+ *   - 无依赖 useEffect 仍然保留，作为最终兜底（防止未来某个路径绕过 setter）。
  *
  * 不写 state mutation、不依赖 useServiceState、不修改 URL —— 纯只读。
  */

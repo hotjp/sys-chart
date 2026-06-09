@@ -55,37 +55,47 @@ export function useServiceState(): ServiceState {
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
-  // 任何 state 变化都同步到 URL
+  // 任何 state 变化都同步到 URL（兜底：处理 popstate 等绕过 setter 的场景）
+  // 注意：setService/setLevel/setFacet 已内嵌同步 writeToUrl，避免 1 帧延迟
   useEffect(() => {
     writeToUrl(state);
   }, [state]);
 
   const setService = useCallback((id: string | null) => {
     setState((prev) => {
-      if (id === null) {
+      const next: UrlState = id === null
         // 清空选中，回到首屏
-        return { ...prev, service: null, level: 0 };
-      }
-      // 选中新服务：level 从 0 升到 1
-      return { ...prev, service: id, level: 1 as DrillLevel };
+        ? { ...prev, service: null, level: 0 as DrillLevel }
+        // 选中新服务：level 从 0 升到 1
+        : { ...prev, service: id, level: 1 as DrillLevel };
+      // 同步写 URL：消除 useHighlightedService 的 1 帧延迟
+      // （子 useEffect 在父 useEffect 之前跑，异步写会让子读不到新 service）
+      // writeToUrl 是幂等的，setState updater 多次执行无副作用
+      writeToUrl(next);
+      return next;
     });
   }, []);
 
   const setLevel = useCallback((level: DrillLevel) => {
     setState((prev) => {
-      const nextLevel = clampLevel(level);
+      const nextLevel: DrillLevel = clampLevel(level);
       // level 回到 0 且没有 service 时，回到纯首屏
-      if (nextLevel === 0 && prev.service === null) {
-        return { ...prev, level: 0 };
-      }
-      return { ...prev, level: nextLevel };
+      const finalLevel: DrillLevel =
+        nextLevel === 0 && prev.service === null ? 0 : nextLevel;
+      const next: UrlState = { ...prev, level: finalLevel };
+      writeToUrl(next);
+      return next;
     });
   }, []);
 
   // 核心不变式：setFacet 只换 facet，service + level 一并保留
   // → 切到 arch 时 tag-sense 仍高亮、L3 仍展开，Drawer 不重开
   const setFacet = useCallback((facet: FacetKey) => {
-    setState((prev) => ({ ...prev, facet }));
+    setState((prev) => {
+      const next = { ...prev, facet };
+      writeToUrl(next);
+      return next;
+    });
   }, []);
 
   return {
