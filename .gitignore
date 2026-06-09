@@ -32,6 +32,19 @@ playwright-report/
 test-results/
 .long-run-agent/webbridge/screenshots/
 
+# TypeScript build output
+*.tsbuildinfo
+
+# Vite/TS compiled config & plugins (source is .ts)
+vite.config.js
+vite.config.d.ts
+vite-plugins/*.js
+vite-plugins/*.d.ts
+
+# LRA runtime output
+.long-run-agent/quality_report.json
+.long-run-agent/webbridge/*-dev.json
+
 # Env
 .env
 .env.local
