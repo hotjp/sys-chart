@@ -70,7 +70,7 @@ export const CHAIN: ChainStage[] = [
   },
   {
     stage: 7,
-    label: '出口',
+    label: '客户',
     services: ['api-gateway'],
     dataState: '客户已使用',
     isCustomer: true,
