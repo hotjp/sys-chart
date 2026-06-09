@@ -10,7 +10,7 @@
  * 数据来源：
  *   - 域配置：src/data/domains.json（id / label / color / tagline / serviceIds）
  *   - 服务元数据：src/data/services.json（name_zh / name_en / domain）
- *   - 顶部 WhyBanner 文案：DESIGN.md §7.2「9 个服务不是拍脑袋拆的，是按业务域组织的」
+ *   - 顶部 WhyBanner：由父级 App.tsx 统一渲染（避免重复）
  *
  * 与 useServiceState 的衔接：
  *   - 服务 bullet 点击 → onServiceSelect(id) → 父级 setService(id) → Drawer 弹出 L1 业务
@@ -20,7 +20,6 @@
 import { Fragment } from 'react';
 import services from '../data/services.json';
 import domainsData from '../data/domains.json';
-import { WhyBanner } from './WhyBanner';
 import { useHighlightedService } from '../hooks/useHighlightedService';
 
 interface ServiceLite {
@@ -160,12 +159,6 @@ export function DomainMap({
 
   return (
     <section className="w-full" aria-label="业务域划分 · 5 大色块">
-      {/* 顶部 Banner（DESIGN.md §7.2） */}
-      <WhyBanner
-        tone="blue"
-        text="9 个服务不是拍脑袋拆的，是按业务域组织的——5 个域、5 个团队、5 条业务线，互不拖后腿。谁要改什么、影响范围多大，看图就知道。"
-      />
-
       {/* 5 个大色块 flex 横排 */}
       <div
         className="mt-6 flex flex-row items-stretch gap-4 overflow-x-auto pb-2"

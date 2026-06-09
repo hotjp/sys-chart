@@ -27,7 +27,6 @@
 
 import services from '../data/services.json';
 import { LAYERS, SIDE_PANEL, type ArchitectureLayer } from '../data/architecture';
-import { WhyBanner } from './WhyBanner';
 import { useHighlightedService } from '../hooks/useHighlightedService';
 
 interface ServiceLite {
@@ -381,12 +380,6 @@ export function MermaidLayeredGraph({
       className="w-full relative"
       aria-label="架构总览 · 4 层 Mermaid 风分层图"
     >
-      {/* 顶部 Banner（DESIGN.md §8.2） */}
-      <WhyBanner
-        tone="gray"
-        text="为什么分层？分层的本质是「改一处不影响其他」——入口要换协议？只动 L5。权限策略要调整？只动 L3。新业务上线？只在 L4 加一个服务。存储要升级？只动 L1。每一层都能独立演进、独立扩容、独立替换。"
-      />
-
       {/* 4 层堆叠 + 层间箭头 */}
       <div
         className="mt-6 flex flex-col gap-0 max-w-[920px]"
