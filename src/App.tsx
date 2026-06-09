@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import services from './data/services.json';
 import { useServiceState } from './hooks/useServiceState';
 import { useTheme } from './hooks/useTheme';
@@ -18,10 +17,6 @@ import {
 import { DomainMap } from './components/DomainMap';
 import { MermaidLayeredGraph } from './components/MermaidLayeredGraph';
 import { GlobalSearch } from './components/GlobalSearch';
-import {
-  OnboardingCard,
-  isOnboarded,
-} from './components/OnboardingCard';
 
 // 切面 3「未来提效」数据：task_004_05 落地；不存在时降级为 []
 // （防御写法：正常情况下 Vite 静态 JSON 导入会在文件缺失时编译失败，
@@ -53,14 +48,6 @@ function App() {
   // URL 状态：?service=<id>&level=0~4&facet=chain|roles|value|domain|arch
   const { service, level, facet, setService, setLevel, setFacet } =
     useServiceState();
-
-  // 首屏 onboarding（task_006_05）：
-  // localStorage 'sys_chart_onboarded' = '1' → 不渲染 OnboardingCard
-  // 客户端挂载时读 localStorage（避免 SSR 阶段取值）
-  const [onboarded, setOnboarded] = useState(false);
-  useEffect(() => {
-    setOnboarded(isOnboarded());
-  }, []);
 
   // 暗色模式（task_006_03）：
   // - mount 时 useTheme 内部从 localStorage 读 → 立即把 <html> class 同步好
@@ -217,14 +204,6 @@ function App() {
           onChangeLevel={setLevel}
           onChangeFacet={setFacet}
           onClose={() => setService(null)}
-        />
-      )}
-
-      {/* 首屏 onboarding 浮卡：未 onboarded 时显示，"开始"做 4 步串场，"跳过"/"X" 关闭并写入 localStorage（task_006_05） */}
-      {!onboarded && (
-        <OnboardingCard
-          setFacet={setFacet}
-          onDismiss={() => setOnboarded(true)}
         />
       )}
     </div>
