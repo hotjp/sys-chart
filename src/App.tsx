@@ -81,10 +81,10 @@ function App() {
       <header className="mb-8 flex items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold text-slate-800 dark:text-slate-100">
-            sys-chart 骨架 v0
+            通明星球 · 中台业务全景
           </h1>
           <p className="text-svc-en text-slate-500 dark:text-slate-400 mt-1">
-            服务列表占位 · 共 {serviceCount} 个服务
+            共 {serviceCount} 个服务 · 5 切面 · 5 级下钻
           </p>
           <p className="text-svc-en text-slate-500 dark:text-slate-300 mt-1">
             URL state · service=<span data-testid="url-service">{service ?? '∅'}</span>{' '}
