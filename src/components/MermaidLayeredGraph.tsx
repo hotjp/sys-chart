@@ -436,7 +436,7 @@ export function MermaidLayeredGraph({
             </li>
           </ul>
           <p className="text-slate-600">
-            一句话：技术上同一道门，业务上来回都用。CEO
+            一句话：技术上同一道门，业务上来回都用。
             看不同切面时看到的位置不同，是视角差异，不是设计矛盾。
           </p>
         </div>

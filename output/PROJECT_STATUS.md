@@ -86,7 +86,7 @@
 
 | 路径 | 用途 |
 |------|------|
-| `output/RELEASE_NOTES.md` | V1 发布说明（CEO 友好） |
+| `output/RELEASE_NOTES.md` | V1 发布说明（通俗版） |
 | `output/acceptance/v1-checklist.md` | V1 验收 9 条对照 |
 | `.long-run-agent/webbridge/0*.md` | 8 份 Web 桥检查报告 |
 | `.long-run-agent/webbridge/screenshots/` | 28 张端到端截图 |

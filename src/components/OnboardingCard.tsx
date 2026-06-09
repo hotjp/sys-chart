@@ -149,7 +149,7 @@ export function OnboardingCard({ setFacet, onDismiss }: OnboardingCardProps) {
     <aside
       role="dialog"
       aria-modal="false"
-      aria-label="CEO 4 步走 onboarding 引导"
+      aria-label="4 步走 onboarding 引导"
       data-onboarding-card="true"
       className={[
         'fixed right-6 bottom-6 z-40',
@@ -161,7 +161,7 @@ export function OnboardingCard({ setFacet, onDismiss }: OnboardingCardProps) {
       {/* 标题 + 关闭 X */}
       <header className="flex items-start justify-between gap-2">
         <h2 className="text-base font-semibold text-slate-800 dark:text-slate-100 leading-snug">
-          CEO 4 步走
+          4 步走
         </h2>
         <button
           type="button"
