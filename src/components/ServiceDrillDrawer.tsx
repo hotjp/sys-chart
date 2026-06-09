@@ -39,9 +39,15 @@
  *   - L4 入口按钮不显示圆点（无 level 状态，触发新 Tab 跳文档）
  */
 
-import { Fragment } from 'react';
+import { Fragment, lazy, Suspense, useState } from 'react';
 import type { DrillLevel, FacetKey } from '../hooks/useServiceState';
 import services from '../data/services.json';
+
+// MarkdownViewer 按需加载：marked (~30KB) 与本组件仅在用户首次点 L4 时下载
+// 不影响首屏与 chain/roles/domain/arch 切面切换的体积预算
+const MarkdownViewer = lazy(() =>
+  import('./MarkdownViewer').then((m) => ({ default: m.MarkdownViewer })),
+);
 import {
   CHAIN,
   EXTERNAL_SOURCE_LABELS,
@@ -203,25 +209,25 @@ export function ServiceDrillDrawer({
   const hasPorts = !!ports && (ports.http != null || ports.metrics != null || ports.pprof != null);
   const hasAnyL3 = hasTechStack || hasKeyFlows || hasPorts;
 
-  // L4 文档跳转：解析 service.id → 原始文档文件名（DESIGN.md §4.3 / §4.4）
-  // - 有 sourceDoc：按钮可点，hover 提示"将打开 docs/<file>.md 原始文档（新 Tab）"
+  // L4 文档：解析 service.id → 原始文档文件名（DESIGN.md §4.3 / §4.4）
+  // - 有 sourceDoc：按钮可点，点击 → 打开内嵌 MarkdownViewer 模态
   // - 无 sourceDoc：按钮置灰，hover 提示"暂无原始文档"
   const l4SourceDoc = getServiceSourceDoc(service.id);
   const l4Disabled = !l4SourceDoc;
   const l4Tooltip = l4SourceDoc
-    ? `将打开 docs/${l4SourceDoc} 原始文档（新 Tab）`
+    ? `在弹窗里查看 docs/${l4SourceDoc} 原始文档`
     : '暂无原始文档';
   const l4Subtitle = l4SourceDoc
     ? `L4 文档 · ${l4SourceDoc}`
     : 'L4 文档 · 暂无原始文档';
 
-  // 点击 → 新开 Tab 指向原始文档（Vite dev 模式：/src/raw-docs/ 直出 .md）
-  // 用 window.open + noopener,noreferrer 防安全漏洞
+  // L4 模态：lazy 加载 MarkdownViewer；首次点击时拉取 chunk
+  const [l4Open, setL4Open] = useState(false);
   const handleOpenL4 = () => {
     if (!l4SourceDoc) return;
-    const url = `/src/raw-docs/${l4SourceDoc}`;
-    window.open(url, '_blank', 'noopener,noreferrer');
+    setL4Open(true);
   };
+  const handleCloseL4 = () => setL4Open(false);
 
   // 跨切面穿越链接（DESIGN.md §9.1）：列出 5 切面对当前 service 的可用性
   // - 当前 facet 高亮（金色），不可点
@@ -591,6 +597,27 @@ export function ServiceDrillDrawer({
           </div>
         </section>
       </div>
+
+      {/* L4 文档模态：按需加载，关闭后再次打开会重新拉取最新源文件 */}
+      {l4Open && l4SourceDoc && (
+        <Suspense
+          fallback={
+            <div
+              className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 text-white text-sm"
+              role="status"
+              aria-live="polite"
+            >
+              正在加载文档渲染器…
+            </div>
+          }
+        >
+          <MarkdownViewer
+            docFile={l4SourceDoc}
+            serviceName={service.name_zh}
+            onClose={handleCloseL4}
+          />
+        </Suspense>
+      )}
     </aside>
   );
 }

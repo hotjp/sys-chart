@@ -13,6 +13,7 @@
     "test": "node --experimental-strip-types --no-warnings --test src/utils/__tests__/useServiceState.test.ts src/parser/__tests__/mdParser.test.ts"
   },
   "dependencies": {
+    "marked": "^18.0.5",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^7.17.0"
