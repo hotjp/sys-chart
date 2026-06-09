@@ -17,3 +17,51 @@
       'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
   }
 }
+
+/* =============================================================
+ * 跨切面高亮脉冲动效（task_user 高亮定位）
+ * -------------------------------------------------------------
+ * 触发条件：业务跳转时 useHighlightedService 设置 data-highlighted="true"
+ * 视觉效果：在静态金框基础上叠加一层向外扩散并淡出的金色光晕，
+ *         让用户在 5 切面间跳转时能一眼定位到目标服务。
+ * 实现要点：
+ *   1. 用 ::after 伪元素（不与 Tailwind ring-2 的 box-shadow 冲突）
+ *   2. inset: -3px 让光晕略大于原元素 + 跟随圆角
+ *   3. prefers-reduced-motion 关闭动效（无障碍）
+ * ============================================================= */
+[data-highlighted='true'] {
+  position: relative;
+}
+
+[data-highlighted='true']::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  border: 2px solid #D4AF37;
+  pointer-events: none;
+  opacity: 0;
+  animation: highlight-pulse 1.6s ease-out infinite;
+}
+
+@keyframes highlight-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-highlighted='true']::after {
+    animation: none;
+    opacity: 0.6;
+  }
+}
