@@ -107,6 +107,7 @@ function App() {
           <WhyBanner
             tone="gold"
             text="整个中台就干一件事：让数据从中游走到下游时，变得越来越值钱。原始 → 采集 → 调度 → 标准化 → 标签化 → 业务应用 → 客户，每走一步就多一份价值。搭好之后，新业务接入只需要接 API，不用自己爬、自己清洗、自己打标。"
+            summary="「舆情判断」= 阶段 5（标签化）+ 阶段 6（业务应用）两个金框环节，CEO 一眼可见。"
           />
           <DataFlowChain onSelectService={handleSelectService} />
         </>
