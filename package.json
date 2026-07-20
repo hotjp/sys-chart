@@ -7,8 +7,9 @@
   "scripts": {
     "dev": "vite",
     "dev:full": "npm run parse && vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node scripts/postbuild.mjs",
     "preview": "vite preview",
+    "serve": "node dist/serve.mjs",
     "parse": "node scripts/parse-docs.mjs",
     "test": "node --experimental-strip-types --no-warnings --test src/utils/__tests__/useServiceState.test.ts src/parser/__tests__/mdParser.test.ts"
   },
